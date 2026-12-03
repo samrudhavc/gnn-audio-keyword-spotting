@@ -1,0 +1,117 @@
+config: !!python/object/apply:dotmap.DotMap
+  dictitems:
+    general: &id003 !!python/object/apply:dotmap.DotMap
+      dictitems:
+        data_dir: datasets/hdspikes
+        name: Spiking_Heidelberg_Digits
+        num_channels: 700
+        time_window: 1000000
+      state:
+        _dynamic: true
+        _map: !!python/object/apply:collections.OrderedDict
+        - - - name
+            - Spiking_Heidelberg_Digits
+          - - data_dir
+            - datasets/hdspikes
+          - - time_window
+            - 1000000
+          - - num_channels
+            - 700
+        _prevent_method_masking: false
+    graph: &id005 !!python/object/apply:dotmap.DotMap
+      dictitems:
+        channel_radius: 100
+        features: global
+        skip_channels: 10
+        time_radius: 20000
+      state:
+        _dynamic: true
+        _map: !!python/object/apply:collections.OrderedDict
+        - - - time_radius
+            - 20000
+          - - channel_radius
+            - 100
+          - - skip_channels
+            - 10
+          - - features
+            - global
+        _prevent_method_masking: false
+    model: &id007 !!python/object/apply:dotmap.DotMap
+      dictitems:
+        conv_bits: &id002
+        - 16
+        - 8
+        - 8
+        - 8
+        conv_channels: &id001
+        - 64
+        - 64
+        - 64
+        - 64
+        global_pooling: mean
+        linear_channels: 64
+        num_classes: 20
+      state:
+        _dynamic: true
+        _map: !!python/object/apply:collections.OrderedDict
+        - - - num_classes
+            - 20
+          - - conv_channels
+            - *id001
+          - - conv_bits
+            - *id002
+          - - linear_channels
+            - 64
+          - - global_pooling
+            - mean
+        _prevent_method_masking: false
+    preprocess: &id004 !!python/object/apply:dotmap.DotMap
+      dictitems:
+        create_val: true
+        val_split: 0.1
+      state:
+        _dynamic: true
+        _map: !!python/object/apply:collections.OrderedDict
+        - - - create_val
+            - true
+          - - val_split
+            - 0.1
+        _prevent_method_masking: false
+    train: &id006 !!python/object/apply:dotmap.DotMap
+      dictitems:
+        batch_size: 4
+        lr: 0.0002
+        num_epochs: 100
+        num_workers: 0
+        use_scheduler: true
+        weight_decay: 0.0001
+      state:
+        _dynamic: true
+        _map: !!python/object/apply:collections.OrderedDict
+        - - - batch_size
+            - 4
+          - - num_workers
+            - 0
+          - - num_epochs
+            - 100
+          - - lr
+            - 0.0002
+          - - weight_decay
+            - 0.0001
+          - - use_scheduler
+            - true
+        _prevent_method_masking: false
+  state:
+    _dynamic: true
+    _map: !!python/object/apply:collections.OrderedDict
+    - - - general
+        - *id003
+      - - preprocess
+        - *id004
+      - - graph
+        - *id005
+      - - train
+        - *id006
+      - - model
+        - *id007
+    _prevent_method_masking: false
