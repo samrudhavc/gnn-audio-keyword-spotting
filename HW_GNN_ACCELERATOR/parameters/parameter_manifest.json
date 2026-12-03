@@ -1,0 +1,206 @@
+{
+    "checkpoint": "checkpoints/quantized_from_local_float/best_model_quantized_from_float.ckpt",
+    "checkpoint_sha256": "4d18b2e26c5b61f989d0ac66c8f420c228cdf42158ec0770569fc8269ae1d339",
+    "convolution_layers": {
+        "conv1": {
+            "weight_file": "quantized_conv/conv1_weight.csv",
+            "bias_file": "quantized_conv/conv1_bias.csv",
+            "weight": {
+                "shape": [
+                    64,
+                    4
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -23694,
+                "max": 35851,
+                "sha256": "d63386f8d1843dbaab5fc8ec2f21f5b767a3954f679317dfadf179e5f7f8ab85"
+            },
+            "bias": {
+                "shape": [
+                    64
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -1439211648,
+                "max": 1076867968,
+                "sha256": "e28522538cce5b4bede0468bbdf4ed6a61a0dcd29b260384fc4b60484cf68973"
+            },
+            "quantization": {
+                "num_bits_model": 16,
+                "num_bits_scale": 32,
+                "qscale_in": 65537.0,
+                "qscale_w": 1174103.0,
+                "qscale_out": 307527104.0,
+                "qscale_m": 250.0,
+                "m": 5.820766091346741e-08,
+                "observer_input.scale": 1.5259021893143654e-05,
+                "observer_input.zero_point": 0.0,
+                "observer_weight.scale": 0.0002733671572059393,
+                "observer_weight.zero_point": 26496.0,
+                "observer_output.scale": 0.0716017335653305,
+                "observer_output.zero_point": 134.0
+            }
+        },
+        "conv2": {
+            "weight_file": "quantized_conv/conv2_weight.csv",
+            "bias_file": "quantized_conv/conv2_bias.csv",
+            "weight": {
+                "shape": [
+                    64,
+                    66
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -149,
+                "max": 80,
+                "sha256": "89d7fa1087d50dd9298fcba8344f4a459e30107398cc5349cec00974fbe2e509"
+            },
+            "bias": {
+                "shape": [
+                    64
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -7292,
+                "max": 6384,
+                "sha256": "ae0d53c934266225bd758c5390f45093a028318a1aff4876d13bf51656dcd34b"
+            },
+            "quantization": {
+                "num_bits_model": 8,
+                "num_bits_scale": 32,
+                "qscale_in": 307527104.0,
+                "qscale_w": 56266548.0,
+                "qscale_out": 394736640.0,
+                "qscale_m": 43835528.0,
+                "m": 0.010206254199147224,
+                "observer_input.scale": 0.0716017335653305,
+                "observer_input.zero_point": 134.0,
+                "observer_weight.scale": 0.01310057658702135,
+                "observer_weight.zero_point": 160.0,
+                "observer_output.scale": 0.09190678596496582,
+                "observer_output.zero_point": 141.0
+            }
+        },
+        "conv3": {
+            "weight_file": "quantized_conv/conv3_weight.csv",
+            "bias_file": "quantized_conv/conv3_bias.csv",
+            "weight": {
+                "shape": [
+                    64,
+                    66
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -98,
+                "max": 88,
+                "sha256": "66cda8dbc9bfa7216bb31163a8371e4ccf230b0c52ae7a482ef68e0ddfc7163a"
+            },
+            "bias": {
+                "shape": [
+                    64
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -3183,
+                "max": 6766,
+                "sha256": "99dd2c0c4c563c8ef746e4797164bf15a8aaa14bd3ac4a2f6fe642c251e3e0b7"
+            },
+            "quantization": {
+                "num_bits_model": 8,
+                "num_bits_scale": 32,
+                "qscale_in": 394736640.0,
+                "qscale_w": 33370728.0,
+                "qscale_out": 328226784.0,
+                "qscale_m": 40132764.0,
+                "m": 0.009344137273728848,
+                "observer_input.scale": 0.09190678596496582,
+                "observer_input.zero_point": 141.0,
+                "observer_weight.scale": 0.0077697280794382095,
+                "observer_weight.zero_point": 107.0,
+                "observer_output.scale": 0.07642125338315964,
+                "observer_output.zero_point": 142.0
+            }
+        },
+        "conv4": {
+            "weight_file": "quantized_conv/conv4_weight.csv",
+            "bias_file": "quantized_conv/conv4_bias.csv",
+            "weight": {
+                "shape": [
+                    64,
+                    66
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -98,
+                "max": 75,
+                "sha256": "8709e07b9b47530524bfaf549dccff03037db286485491a720ac09f064d85199"
+            },
+            "bias": {
+                "shape": [
+                    64
+                ],
+                "export_type": "signed_integer_decimal_csv",
+                "min": -3661,
+                "max": 4481,
+                "sha256": "7df35fdb6e3e5a58b23a3ec4fe8c348902ab8406b699bddc92785f7887355004"
+            },
+            "quantization": {
+                "num_bits_model": 8,
+                "num_bits_scale": 32,
+                "qscale_in": 328226784.0,
+                "qscale_w": 91294448.0,
+                "qscale_out": 542376640.0,
+                "qscale_m": 55248108.0,
+                "m": 0.012863452546298504,
+                "observer_input.scale": 0.07642125338315964,
+                "observer_input.zero_point": 142.0,
+                "observer_weight.scale": 0.02125614508986473,
+                "observer_weight.zero_point": 134.0,
+                "observer_output.scale": 0.12628190219402313,
+                "observer_output.zero_point": 134.0
+            }
+        }
+    },
+    "fully_connected_layers": {
+        "fc1": {
+            "weight": {
+                "shape": [
+                    64,
+                    64
+                ],
+                "export_type": "float32_decimal_csv",
+                "min": -0.5838050246238708,
+                "max": 0.5944526195526123,
+                "sha256": "9b484de458b32cb836b3690e7eaa2a9fc7579fe59c6561d06aa9eb544c06c546",
+                "file": "floating_point_fc/fc1_weight.csv"
+            },
+            "bias": {
+                "shape": [
+                    64
+                ],
+                "export_type": "float32_decimal_csv",
+                "min": -0.14606346189975739,
+                "max": 0.14216311275959015,
+                "sha256": "8dd29a274b4d914da5512fca8d98d756ba6ca2ed7bb59a0268d221a789f0a8d7",
+                "file": "floating_point_fc/fc1_bias.csv"
+            }
+        },
+        "fc2": {
+            "weight": {
+                "shape": [
+                    20,
+                    64
+                ],
+                "export_type": "float32_decimal_csv",
+                "min": -1.1990069150924683,
+                "max": 0.5641090273857117,
+                "sha256": "b670ebca08cdc4d2f00de6b35492161d3836ab4b83dbdc37730136b115d68a63",
+                "file": "floating_point_fc/fc2_weight.csv"
+            },
+            "bias": {
+                "shape": [
+                    20
+                ],
+                "export_type": "float32_decimal_csv",
+                "min": -0.13699842989444733,
+                "max": 0.12184040248394012,
+                "sha256": "ebd157bd00f49b753a4637229b7e299918d8b1f23682eca5bb4183bd03408901",
+                "file": "floating_point_fc/fc2_bias.csv"
+            }
+        }
+    }
+}
