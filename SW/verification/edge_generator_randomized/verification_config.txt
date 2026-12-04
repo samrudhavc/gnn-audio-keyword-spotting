@@ -1,0 +1,30 @@
+Test name: Randomized C++ Edge Generator vs Python Reference
+
+Random seed: 20261125
+Total tests: 500
+Minimum events per test: 1
+Maximum events per test: 500
+
+Result:
+Passed: 500
+Failed: 0
+
+Compared outputs:
+- C++ edge_index vs Python edge_index
+- C++ event_features vs Python event_features
+
+Python golden reference:
+data/dataset.py
+
+C++ implementation:
+data/edge_generator.cpp
+
+Randomized test script:
+test_edge_generator_random.py
+
+Compiled extension:
+edge_generator.cpython-311-x86_64-linux-gnu.so
+
+Purpose:
+The Python implementation is retained as the golden reference
+for future RTL functional and numerical comparisons.
