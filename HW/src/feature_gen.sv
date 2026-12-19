@@ -102,13 +102,13 @@ module feature_gen #(
     assign t_feature = temp_t_average[PRECISION_GEN-1] ? temp_t_average[PRECISION_GEN+:PRECISION_GEN] + 1 : temp_t_average[PRECISION_GEN+:PRECISION_GEN];
     assign f_feature = temp_f_average[PRECISION_GEN-1] ? temp_f_average[PRECISION_GEN+:PRECISION_GEN] + 1 : temp_f_average[PRECISION_GEN+:PRECISION_GEN];
     
-    div_t div_t ( //32 clock latency
+    div_t div_t (
         .aclk                   ( clk             ),
-        .s_axis_divisor_tdata   ( num_edges       ),//5bit
+        .s_axis_divisor_tdata   ( num_edges       ),
         .s_axis_divisor_tvalid  ( divisor_tvalid  ),
-        .s_axis_dividend_tdata  ( t_temp          ),//24bit
+        .s_axis_dividend_tdata  ( t_temp          ),
         .s_axis_dividend_tvalid ( dividend_tvalid ),
-        .m_axis_dout_tdata      ( t_average       ),//39 ~16 15~0
+        .m_axis_dout_tdata      ( t_average       ),
         .m_axis_dout_tvalid     ( t_avg_valid     )
     );
     

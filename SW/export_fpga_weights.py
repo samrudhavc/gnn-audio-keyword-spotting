@@ -8,8 +8,10 @@ import dotmap
 from models.recognition import LNRecognition
 
 
-CHECKPOINT = "checkpoints/best_model_calibrated.ckpt"
-OUTPUT_DIR = Path("fpga_export_calibrated")
+#CHECKPOINT = "checkpoints/best_model_calibrated.ckpt"
+CHECKPOINT = "checkpoints/quantized_from_local_float/best_model_quantized_from_float.ckpt"
+#OUTPUT_DIR = Path("fpga_export_calibrated")
+OUTPUT_DIR = Path("fpga_export_quantized_from_local_float")
 
 
 def checked_int(value, name):
@@ -172,23 +174,48 @@ def export_layer(conv, layer_number):
     }
 
 
+
 def main():
     with open("configs/digits.yaml", "r") as f:
         cfg = dotmap.DotMap(yaml.safe_load(f))
 
-    model = LNRecognition.load_from_checkpoint(
+    # Load the exact selected checkpoint directly.
+    checkpoint = torch.load(
         CHECKPOINT,
-        config=cfg,
         map_location="cpu",
         weights_only=False
     )
 
+    # Construct the normal model architecture.
+    model = LNRecognition(config=cfg)
+
+    # Create empty qlinear layers before loading the checkpoint.
+    # This is necessary because qlinear is created dynamically
+    # during quantization in the original model implementation.
+    for i in range(1, 5):
+        conv = getattr(model.model, f"conv{i}")
+        conv.qlinear = torch.nn.Linear(
+            conv.input_dim,
+            conv.output_dim,
+            bias=True
+        )
+
+    # Restore every saved parameter exactly as stored.
+    result = model.load_state_dict(
+        checkpoint["state_dict"],
+        strict=True
+    )
+
     model.eval()
 
-    with torch.no_grad():
-        model.model.quantize()
+    print("Checkpoint loaded:", result)
+    print("Epoch:", checkpoint.get("epoch"))
+    print("Global step:", checkpoint.get("global_step"))
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    # Do not call model.model.quantize() here.
+    # It would recalculate the stored quantization parameters.
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     report = []
 

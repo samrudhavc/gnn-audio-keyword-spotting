@@ -16,7 +16,7 @@ module top #(
    output logic                              out_valid
 );
 
-    localparam string MEMORY_DIR_PATH = "/home/pwz/Repo/gcnn-audio-fpga/HW/mem/";
+    localparam string MEMORY_DIR_PATH = "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-main/HW/mem/";
     localparam string INIT_PATH_CONV1 = {MEMORY_DIR_PATH, "conv_1_weights.mem"};
     localparam string INIT_PATH_CONV2 = {MEMORY_DIR_PATH, "conv_2_weights.mem"};
     localparam string INIT_PATH_CONV3 = {MEMORY_DIR_PATH, "conv_3_weights.mem"};
