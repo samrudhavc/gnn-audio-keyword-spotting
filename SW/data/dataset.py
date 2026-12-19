@@ -48,7 +48,9 @@ class SpikingDS(Dataset):
         data_file = self.files[index]
         data = torch.load(data_file, weights_only=False)
 
-        # data = self.apply_augmentations(data)
+        if self.train and self.config.train.get("use_augmentation", False):
+            data = self.random_remove_nodes(data)
+            data = self.random_shift_channel(data)
 
         data.pos[:, 0] = data.pos[:, 0] - data.pos[0, 0] # Start time from 0
         data.pos[:, 0] *= 1e6 # Convert to microseconds

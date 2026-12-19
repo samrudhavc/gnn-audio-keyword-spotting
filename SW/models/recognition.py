@@ -40,16 +40,20 @@ class LNRecognition(L.LightningModule):
 
         if self.config.train.use_scheduler:
             lr_scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer,
-                                                                    mode='max',
+                                                                    mode=self.config.train.get(
+                                                                        "scheduler_mode", "max"
+                                                                    ),
                                                                     factor=0.5,
-                                                                    patience=5 #,
+                                                                    patience=self.config.train.get("scheduler_patience", 5) #,
                                                                     # verbose=True
                                                                     )
             print(optimizer)
             print(lr_scheduler)
             return {'optimizer': optimizer, 
                     'lr_scheduler': lr_scheduler,
-                    'monitor': 'val_acc'}
+                    'monitor': self.config.train.get(
+                        "scheduler_monitor", "val_acc"
+                    )}
         print(optimizer)
         print("No scheduler used")
         return optimizer
