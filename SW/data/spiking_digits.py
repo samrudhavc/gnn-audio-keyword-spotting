@@ -50,7 +50,9 @@ class SpikingDigits(L.LightningDataModule):
         test_data = glob.glob(os.path.join(self.data_dir, 'processed/test/*'))
 
         if self.config.preprocess.create_val:
-            train_data = np.random.permutation(train_data)
+            train_data = np.random.default_rng(42).permutation(
+                sorted(train_data)
+            )
             n_val = int(len(train_data) * self.config.preprocess.val_split)
             val_data = train_data[:n_val]
             train_data = train_data[n_val:]
