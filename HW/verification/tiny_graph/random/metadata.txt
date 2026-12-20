@@ -1,0 +1,4 @@
+seed=20261125
+samples=20
+events=4671
+edges=19427
