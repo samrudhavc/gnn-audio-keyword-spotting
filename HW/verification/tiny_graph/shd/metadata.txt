@@ -1,0 +1,9 @@
+dataset=SHD
+split=test
+samples=1
+events=11273
+edges=159422
+input_scale=1.5259021893143654e-05
+torch_version=2.14.1+cu130
+extension_sha256=b987be5296a794564b02262d42cea546df6007bcdb4593e2d633820f275ba6e9
+sample=0,label=10,events=11273,edges=159422
