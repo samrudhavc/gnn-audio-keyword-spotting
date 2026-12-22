@@ -1,10 +1,26 @@
 # Tiny Conv1 fixed-point implementation and verification
 
+## Repository cleanup
+
+The verified Conv1 baseline and synthesis reports were committed previously as
+`ec982dd`. The generated XSim libraries, disposable Vivado project copies and
+older source backups were moved to the external dated backup; its
+`BACKUP_MANIFEST.txt` records original paths. The four Tiny weight memories,
+trained checkpoints, datasets, virtual environment, active Vivado projects,
+and the tracked numerical RTL and reference vectors were retained.
+
+The synthesis reports referenced below are post-synthesis estimates, not routed
+timing closure. Historical sections describe their status at the time they
+were written. Recreate a simulation working directory and recompile its XSim
+snapshot before using command examples that refer to removed generated builds.
+After cleanup, Vivado 2025.2 rebuilt the integrated active-reset test and
+passed 314 checks with zero errors. XSim failed to initialize in the sandbox;
+the same compiled snapshot passed when run outside it.
+
 ## 2026-12-22 baseline preservation and synthesis results
 
 The verified RTL, selected testbenches, reference scripts, Conv1 weights, and
-reference memories are staged explicitly for review; the baseline has not been
-committed. No arithmetic RTL was optimized. The integrated testbench now calls
+reference memories were committed in `ec982dd`. No arithmetic RTL was optimized. The integrated testbench calls
 `$finish` after its successful summary. Recompilation and elaboration with XSim
 2025.2 succeeded, but two `xsim integrated_finish -runall -testplusarg
 DIR=../integrated_directed -testplusarg N=32` attempts exited before simulation

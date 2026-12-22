@@ -36,6 +36,15 @@ SW/plt
 *.log
 *.wdb
 .Xil/
+# XSim-generated libraries and command metadata (source memories remain tracked)
+xsim.dir/
+xvlog.pb
+xelab.pb
+/xsim.ini
+/SW/xsim.ini
+/vivado_pid*.str
+hs_err_pid*.log
+/HW/verification/tiny_conv1_work/synthesis/*.dcp
 
 # Keep only selected results
 SW/results/*

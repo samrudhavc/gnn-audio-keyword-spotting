@@ -1,7 +1,7 @@
 # Tiny graph and Conv1 commit candidates
 
-The selected baseline, reference memories and synthesis reports are staged for review; this is not a staging
-command. Several graph RTL files, the MAC, the existing graph testbenches, and
+The baseline, reference memories and synthesis reports are already committed;
+this is not a staging command. Several graph RTL files, the MAC, the existing graph testbenches, and
 the Tiny checkpoint are already tracked and unchanged. Check `git status`
 again before any later commit.
 
@@ -66,4 +66,4 @@ or use `git add .`; select reviewed files explicitly. Existing large untracked
 directories and unrelated files require separate review and are not covered by
 this list.
 
-The selected reference memories and `synthesis_reports/{utilization,timing_summary,drc}.rpt` are included in the staged baseline. Generated synthesis checkpoints and logs remain excluded.
+The selected reference memories and `synthesis_reports/{utilization,timing_summary,drc}.rpt` are included in the committed baseline. Generated synthesis checkpoints and logs remain excluded.
