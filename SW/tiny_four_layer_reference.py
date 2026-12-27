@@ -19,8 +19,8 @@ WORK = ROOT.parent/'HW/verification/tiny_four_layer'
 BASE = ROOT.parent/'HW/verification/tiny_conv1_work'
 
 
-def load_model():
-    cfg = dotmap.DotMap(yaml.safe_load((ROOT/'configs/digits_tiny_aug.yaml').read_text()))
+def load_model(config_path):
+    cfg = dotmap.DotMap(yaml.safe_load(config_path.read_text()))
     state = torch.load(ROOT/'checkpoints/tiny_aug/quantized/best_model_tiny_quantized.ckpt', map_location='cpu', weights_only=False)['state_dict']
     model = LNRecognition(config=cfg)
     for i in range(1,5):
@@ -85,11 +85,14 @@ def write_rows(path, rows):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('datasets', nargs='*', default=['directed','random','sample_0','sample_1','sample_2'])
+    parser.add_argument('--config',type=Path,default=ROOT/'configs/digits_tiny_aug.yaml')
+    parser.add_argument('--base-dir',type=Path,default=BASE)
+    parser.add_argument('--output-dir',type=Path,default=WORK)
     args=parser.parse_args()
     torch.set_num_threads(1)
-    cfg, model=load_model()
+    cfg, model=load_model(args.config)
     for name in args.datasets:
-        folder=BASE/name
+        folder=args.base_dir/name
         events=read_words(folder/'events.mem'); edges=read_words(folder/'edges.mem')
         x=unpack(read_words(folder/'integer.mem'),8)
         conv1_integer=x
@@ -100,7 +103,7 @@ def main():
             for layer in range(2,5):
                 conv=getattr(model,f'conv{layer}')
                 x=fixed_layer(conv,x,source,target,dt,offset)
-                write_rows(WORK/name/f'conv{layer}.mem',x)
+                write_rows(args.output_dir/name/f'conv{layer}.mem',x)
                 actual.append(x)
         print(f'{name}: events={len(events)} graph_edges={len(source)-len(events)} layers={[tuple(v.shape) for v in actual]}',flush=True)
         if name.startswith('sample_'):

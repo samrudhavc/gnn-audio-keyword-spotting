@@ -47,6 +47,9 @@ hs_err_pid*.log
 /HW/verification/tiny_conv1_work/synthesis/*.dcp
 /HW/verification/tiny_four_layer/sim*/
 /HW/verification/tiny_four_layer/gui_project/
+/HW/verification/tiny_pool/sim*/
+/HW/verification/tiny_pool/build/
+/HW/verification/tiny_pool/gui_project/
 
 # Keep only selected results
 SW/results/*

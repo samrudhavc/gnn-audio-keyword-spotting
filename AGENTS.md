@@ -30,7 +30,7 @@ Implement and verify a quantized event-based GCNN accelerator on FPGA. Complete 
 - Aggregation: max
 - Global pooling: mean
 - Classifier: 64 → 64 → 20
-- Quantized software accuracy: 88.2923%
+- Tracked Tiny quantized checkpoint accuracy with the recovered historical absolute graph features: 88.2951% on all 2,264 SHD test samples (1,999 correct). The newer relative graph features give 7.0671% for this checkpoint and are not the trained representation. The earlier 88.2923% claim is not substantiated; see `HW/verification/tiny_pool/CHECKPOINT_PROVENANCE_INVESTIGATION.md` and `ABSOLUTE_FEATURE_RECOVERY_REPORT.md`.
 
 Checkpoint:
 SW/checkpoints/tiny_aug/quantized/best_model_tiny_quantized.ckpt
@@ -46,26 +46,50 @@ SW/checkpoints/tiny_aug/quantized/best_model_tiny_quantized.ckpt
 
 Preserve the verified graph generator modules.
 
-## Important numerical requirements
+## Numerical representation and implementation status
 
-The modified C++ edge generator uses mean relative temporal differences and mean absolute channel differences.
+The tracked Tiny checkpoints were trained with historical **absolute** graph
+node features: rounded means of connected-neighbor timestamps and channels,
+normalized by the full time window and channel count. The newer relative graph
+feature representation does not reproduce checkpoint behavior. Keep both
+representations available; use
+`SW/configs/digits_tiny_aug_absolute.yaml` and the isolated
+`absolute_cpp_53279b9` backend when reproducing the recovered checkpoint
+accuracy. Do not use the unused Python graph fallback as a numerical reference.
 
-Do not use the unused Python fallback as the numerical reference.
+Conv1 message inputs still contain the existing relative positional features
+in addition to the two source-node graph features. The Tiny model uses custom
+`MyPointNetConv` layers, not a conventional GCN. Preserve the verified
+relative-feature RTL baseline and its fixtures. The isolated absolute-feature
+RTL path is in `HW/src/*_absolute.sv` and its detailed results and caveats are
+in `HW/verification/tiny_pool/ABSOLUTE_FEATURE_RECOVERY_REPORT.md`.
 
-The software model uses custom MyPointNetConv layers, not a conventional GCN.
+Conv1 parameters remain: input dimension 4, output dimension 8, input zero
+point 0, weight zero point 27166, output zero point 123, and Q32 multiplier
+229. Verify feature ordering, positional encoding, one explicit self-loop,
+rounding, saturation, max aggregation, quantized ReLU, and sample-boundary
+context clearing against the checkpoint-derived integer reference.
 
-Inspect the actual software implementation and checkpoint before implementing arithmetic.
+## Current verified Tiny state
 
-Conv1 parameters:
-
-- Input dimension: 4
-- Output dimension: 8
-- Input zero point: 0
-- Weight zero point: 27166
-- Output zero point: 123
-- Q32 multiplier: 229
-
-Verify feature ordering, positional encoding, self-loops, rounding, saturation, max aggregation and quantized ReLU.
+- Absolute-feature software test accuracy on all 2,264 SHD test samples:
+  float 87.8975%, calibrated 88.3834%, saved quantized 88.2951%, and
+  hardware-aligned integer 88.2951%; integer/PyTorch prediction agreement is
+  2,264/2,264.
+- Absolute graph-to-pool RTL simulation: 4,546,955 checks over directed,
+  20 randomized samples, and three real SHD samples, with zero mismatches.
+- Absolute graph edge-slot scoreboard: 966,232 checks across the same directed,
+  randomized, and three SHD fixtures; all 21 edge slots per event, absolute
+  features, boundaries, and ready/busy behavior passed with zero errors.
+- Cumulative checks across the absolute-feature verification suites: 5,514,662,
+  zero errors.
+- Standalone absolute feature: 49 checks, zero errors. Active reset and
+  backpressure: 148 checks, zero errors. RTL pooled outputs through the host C
+  classifier: 1,278 checks, zero errors; maximum logit difference 7.6571e-6.
+- Direct CLI and Vivado batch XSim runtime has a native failure documented in
+  the recovery report. Vivado 2025.2 GUI project XSim is the verified path.
+- These are behavioral results. No full-test RTL simulation, synthesis,
+  timing closure, or ZCU104 deployment is claimed.
 
 ## Development rules
 
@@ -86,6 +110,7 @@ Verify feature ordering, positional encoding, self-loops, rounding, saturation, 
 
 ## Current implementation target
 
-Complete Tiny Graph Convolution Layer 1, including neighbour feature storage, message construction, positional encoding, self-loops, quantized MAC, max aggregation and ReLU.
-
-Complete and verify this layer before proceeding to Conv2.
+Preserve the verified Tiny graph and four-convolution baseline and keep
+generated verification artifacts reproducible. Do not start Base, pooling/
+classifier hardware, or physical deployment work without an explicit task. Do
+not alter verified convolution arithmetic to chase floating-point artifacts.

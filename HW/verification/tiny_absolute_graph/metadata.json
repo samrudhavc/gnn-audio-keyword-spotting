@@ -1,0 +1,515 @@
+{
+  "feature_implementation": "absolute_cpp_53279b9",
+  "historical_source_commit": "53279b9",
+  "current_relative_extension_untouched": true,
+  "absolute_extension_path": "/tmp/tiny_edge_generator_absolute_53279b9/tiny_edge_generator_absolute_53279b9.so",
+  "absolute_extension_sha256": "06e534c62c62e471de2ba9c1ac0e6a6710780f5f28ebd732e96de379d95bdd71",
+  "quantized_checkpoint_sha256": "944c4e7319411d8d687dd57ff41a99f33e90ecdac4ea39928f29a725e88e60e7",
+  "configuration": "configs/digits_tiny_aug_absolute.yaml",
+  "samples": [
+    {
+      "name": "directed_00",
+      "sample_index": 0,
+      "label": -1,
+      "events": 24,
+      "connected_edges": 217,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "directed_01",
+      "sample_index": 1,
+      "label": -1,
+      "events": 2,
+      "connected_edges": 1,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "directed_02",
+      "sample_index": 2,
+      "label": -1,
+      "events": 2,
+      "connected_edges": 0,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "directed_03",
+      "sample_index": 3,
+      "label": -1,
+      "events": 1,
+      "connected_edges": 0,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "directed_04",
+      "sample_index": 4,
+      "label": -1,
+      "events": 3,
+      "connected_edges": 2,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_00",
+      "sample_index": 0,
+      "label": -1,
+      "events": 433,
+      "connected_edges": 202,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_01",
+      "sample_index": 1,
+      "label": -1,
+      "events": 285,
+      "connected_edges": 361,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_02",
+      "sample_index": 2,
+      "label": -1,
+      "events": 6,
+      "connected_edges": 1,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_03",
+      "sample_index": 3,
+      "label": -1,
+      "events": 108,
+      "connected_edges": 103,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_04",
+      "sample_index": 4,
+      "label": -1,
+      "events": 399,
+      "connected_edges": 3666,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_05",
+      "sample_index": 5,
+      "label": -1,
+      "events": 16,
+      "connected_edges": 4,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_06",
+      "sample_index": 6,
+      "label": -1,
+      "events": 83,
+      "connected_edges": 91,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_07",
+      "sample_index": 7,
+      "label": -1,
+      "events": 383,
+      "connected_edges": 331,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_08",
+      "sample_index": 8,
+      "label": -1,
+      "events": 40,
+      "connected_edges": 35,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_09",
+      "sample_index": 9,
+      "label": -1,
+      "events": 381,
+      "connected_edges": 3810,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_10",
+      "sample_index": 10,
+      "label": -1,
+      "events": 282,
+      "connected_edges": 166,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_11",
+      "sample_index": 11,
+      "label": -1,
+      "events": 390,
+      "connected_edges": 563,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_12",
+      "sample_index": 12,
+      "label": -1,
+      "events": 68,
+      "connected_edges": 48,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_13",
+      "sample_index": 13,
+      "label": -1,
+      "events": 110,
+      "connected_edges": 103,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_14",
+      "sample_index": 14,
+      "label": -1,
+      "events": 493,
+      "connected_edges": 4705,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_15",
+      "sample_index": 15,
+      "label": -1,
+      "events": 79,
+      "connected_edges": 37,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_16",
+      "sample_index": 16,
+      "label": -1,
+      "events": 115,
+      "connected_edges": 167,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_17",
+      "sample_index": 17,
+      "label": -1,
+      "events": 365,
+      "connected_edges": 299,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_18",
+      "sample_index": 18,
+      "label": -1,
+      "events": 163,
+      "connected_edges": 154,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "random_19",
+      "sample_index": 19,
+      "label": -1,
+      "events": 472,
+      "connected_edges": 4581,
+      "feature_rows_differing_from_pytorch_quantization": 0,
+      "feature_scalar_mismatches": 0,
+      "max_abs_feature_quantized_difference": 0,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "sample_0",
+      "sample_index": 0,
+      "label": 10,
+      "events": 11273,
+      "connected_edges": 159422,
+      "feature_rows_differing_from_pytorch_quantization": 11,
+      "feature_scalar_mismatches": 11,
+      "max_abs_feature_quantized_difference": 1,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "sample_1",
+      "sample_index": 1,
+      "label": 11,
+      "events": 9386,
+      "connected_edges": 136625,
+      "feature_rows_differing_from_pytorch_quantization": 2,
+      "feature_scalar_mismatches": 2,
+      "max_abs_feature_quantized_difference": 1,
+      "integer_mean_rows_differing_from_historical_float_mean": 0,
+      "integer_mean_scalar_differences": 0,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    },
+    {
+      "name": "sample_2",
+      "sample_index": 2,
+      "label": 7,
+      "events": 10424,
+      "connected_edges": 138353,
+      "feature_rows_differing_from_pytorch_quantization": 13,
+      "feature_scalar_mismatches": 13,
+      "max_abs_feature_quantized_difference": 1,
+      "integer_mean_rows_differing_from_historical_float_mean": 7,
+      "integer_mean_scalar_differences": 7,
+      "hardware_q_rows_differing_from_historical_q": 0,
+      "feature_order": [
+        "absolute_mean_timestamp/time_window",
+        "absolute_mean_channel/num_channels"
+      ],
+      "conv1_output_channels": 8
+    }
+  ]
+}

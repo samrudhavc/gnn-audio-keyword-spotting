@@ -1,0 +1,6611 @@
+{
+  "checkpoint_sha256": "944c4e7319411d8d687dd57ff41a99f33e90ecdac4ea39928f29a725e88e60e7",
+  "qscale_in_q32": 65537,
+  "zero_point": 0,
+  "float32_scale": 1.5259021893143654e-05,
+  "rtl_integer_formula": "round_to_nearest_even(mean * 65535 / denominator), clamp 0..65535",
+  "axes": [
+    {
+      "feature": "absolute_mean_timestamp",
+      "valid_mean_min": 0,
+      "valid_mean_max": 1000000,
+      "denominator": 1000000,
+      "values_checked": 1000001,
+      "float32_mean_recovery_mismatches": 0,
+      "rtl_rational_mismatch_count": 1304,
+      "mismatch_delta_counts": {
+        "-1": 651,
+        "1": 653
+      },
+      "mismatches": [
+        {
+          "mean": 9514,
+          "pytorch_quantized": 624,
+          "rtl_rational": 623
+        },
+        {
+          "mean": 16701,
+          "pytorch_quantized": 1094,
+          "rtl_rational": 1095
+        },
+        {
+          "mean": 42916,
+          "pytorch_quantized": 2812,
+          "rtl_rational": 2813
+        },
+        {
+          "mean": 45037,
+          "pytorch_quantized": 2952,
+          "rtl_rational": 2951
+        },
+        {
+          "mean": 47570,
+          "pytorch_quantized": 3118,
+          "rtl_rational": 3117
+        },
+        {
+          "mean": 57290,
+          "pytorch_quantized": 3754,
+          "rtl_rational": 3755
+        },
+        {
+          "mean": 59411,
+          "pytorch_quantized": 3894,
+          "rtl_rational": 3893
+        },
+        {
+          "mean": 69131,
+          "pytorch_quantized": 4530,
+          "rtl_rational": 4531
+        },
+        {
+          "mean": 71252,
+          "pytorch_quantized": 4670,
+          "rtl_rational": 4669
+        },
+        {
+          "mean": 71664,
+          "pytorch_quantized": 4696,
+          "rtl_rational": 4697
+        },
+        {
+          "mean": 73785,
+          "pytorch_quantized": 4836,
+          "rtl_rational": 4835
+        },
+        {
+          "mean": 80972,
+          "pytorch_quantized": 5306,
+          "rtl_rational": 5307
+        },
+        {
+          "mean": 83093,
+          "pytorch_quantized": 5446,
+          "rtl_rational": 5445
+        },
+        {
+          "mean": 83505,
+          "pytorch_quantized": 5472,
+          "rtl_rational": 5473
+        },
+        {
+          "mean": 85626,
+          "pytorch_quantized": 5612,
+          "rtl_rational": 5611
+        },
+        {
+          "mean": 94934,
+          "pytorch_quantized": 6222,
+          "rtl_rational": 6221
+        },
+        {
+          "mean": 95346,
+          "pytorch_quantized": 6248,
+          "rtl_rational": 6249
+        },
+        {
+          "mean": 107187,
+          "pytorch_quantized": 7024,
+          "rtl_rational": 7025
+        },
+        {
+          "mean": 109720,
+          "pytorch_quantized": 7190,
+          "rtl_rational": 7191
+        },
+        {
+          "mean": 111841,
+          "pytorch_quantized": 7330,
+          "rtl_rational": 7329
+        },
+        {
+          "mean": 121149,
+          "pytorch_quantized": 7940,
+          "rtl_rational": 7939
+        },
+        {
+          "mean": 121561,
+          "pytorch_quantized": 7966,
+          "rtl_rational": 7967
+        },
+        {
+          "mean": 123682,
+          "pytorch_quantized": 8106,
+          "rtl_rational": 8105
+        },
+        {
+          "mean": 125391,
+          "pytorch_quantized": 8218,
+          "rtl_rational": 8217
+        },
+        {
+          "mean": 126627,
+          "pytorch_quantized": 8298,
+          "rtl_rational": 8299
+        },
+        {
+          "mean": 132990,
+          "pytorch_quantized": 8716,
+          "rtl_rational": 8715
+        },
+        {
+          "mean": 133402,
+          "pytorch_quantized": 8742,
+          "rtl_rational": 8743
+        },
+        {
+          "mean": 135523,
+          "pytorch_quantized": 8882,
+          "rtl_rational": 8881
+        },
+        {
+          "mean": 135935,
+          "pytorch_quantized": 8908,
+          "rtl_rational": 8909
+        },
+        {
+          "mean": 138056,
+          "pytorch_quantized": 9048,
+          "rtl_rational": 9047
+        },
+        {
+          "mean": 138468,
+          "pytorch_quantized": 9074,
+          "rtl_rational": 9075
+        },
+        {
+          "mean": 144831,
+          "pytorch_quantized": 9492,
+          "rtl_rational": 9491
+        },
+        {
+          "mean": 145243,
+          "pytorch_quantized": 9518,
+          "rtl_rational": 9519
+        },
+        {
+          "mean": 146067,
+          "pytorch_quantized": 9572,
+          "rtl_rational": 9573
+        },
+        {
+          "mean": 147364,
+          "pytorch_quantized": 9658,
+          "rtl_rational": 9657
+        },
+        {
+          "mean": 147776,
+          "pytorch_quantized": 9684,
+          "rtl_rational": 9685
+        },
+        {
+          "mean": 149897,
+          "pytorch_quantized": 9824,
+          "rtl_rational": 9823
+        },
+        {
+          "mean": 150309,
+          "pytorch_quantized": 9850,
+          "rtl_rational": 9851
+        },
+        {
+          "mean": 152842,
+          "pytorch_quantized": 10016,
+          "rtl_rational": 10017
+        },
+        {
+          "mean": 156672,
+          "pytorch_quantized": 10268,
+          "rtl_rational": 10267
+        },
+        {
+          "mean": 157908,
+          "pytorch_quantized": 10348,
+          "rtl_rational": 10349
+        },
+        {
+          "mean": 159205,
+          "pytorch_quantized": 10434,
+          "rtl_rational": 10433
+        },
+        {
+          "mean": 162150,
+          "pytorch_quantized": 10626,
+          "rtl_rational": 10627
+        },
+        {
+          "mean": 164271,
+          "pytorch_quantized": 10766,
+          "rtl_rational": 10765
+        },
+        {
+          "mean": 164683,
+          "pytorch_quantized": 10792,
+          "rtl_rational": 10793
+        },
+        {
+          "mean": 171046,
+          "pytorch_quantized": 11210,
+          "rtl_rational": 11209
+        },
+        {
+          "mean": 171458,
+          "pytorch_quantized": 11236,
+          "rtl_rational": 11237
+        },
+        {
+          "mean": 173579,
+          "pytorch_quantized": 11376,
+          "rtl_rational": 11375
+        },
+        {
+          "mean": 173991,
+          "pytorch_quantized": 11402,
+          "rtl_rational": 11403
+        },
+        {
+          "mean": 175288,
+          "pytorch_quantized": 11488,
+          "rtl_rational": 11487
+        },
+        {
+          "mean": 176112,
+          "pytorch_quantized": 11542,
+          "rtl_rational": 11541
+        },
+        {
+          "mean": 176524,
+          "pytorch_quantized": 11568,
+          "rtl_rational": 11569
+        },
+        {
+          "mean": 182887,
+          "pytorch_quantized": 11986,
+          "rtl_rational": 11985
+        },
+        {
+          "mean": 184123,
+          "pytorch_quantized": 12066,
+          "rtl_rational": 12067
+        },
+        {
+          "mean": 185420,
+          "pytorch_quantized": 12152,
+          "rtl_rational": 12151
+        },
+        {
+          "mean": 185832,
+          "pytorch_quantized": 12178,
+          "rtl_rational": 12179
+        },
+        {
+          "mean": 187953,
+          "pytorch_quantized": 12318,
+          "rtl_rational": 12317
+        },
+        {
+          "mean": 188365,
+          "pytorch_quantized": 12344,
+          "rtl_rational": 12345
+        },
+        {
+          "mean": 194728,
+          "pytorch_quantized": 12762,
+          "rtl_rational": 12761
+        },
+        {
+          "mean": 195964,
+          "pytorch_quantized": 12842,
+          "rtl_rational": 12843
+        },
+        {
+          "mean": 197261,
+          "pytorch_quantized": 12928,
+          "rtl_rational": 12927
+        },
+        {
+          "mean": 197673,
+          "pytorch_quantized": 12954,
+          "rtl_rational": 12955
+        },
+        {
+          "mean": 200206,
+          "pytorch_quantized": 13120,
+          "rtl_rational": 13121
+        },
+        {
+          "mean": 202327,
+          "pytorch_quantized": 13260,
+          "rtl_rational": 13259
+        },
+        {
+          "mean": 202739,
+          "pytorch_quantized": 13286,
+          "rtl_rational": 13287
+        },
+        {
+          "mean": 207805,
+          "pytorch_quantized": 13618,
+          "rtl_rational": 13619
+        },
+        {
+          "mean": 209102,
+          "pytorch_quantized": 13704,
+          "rtl_rational": 13703
+        },
+        {
+          "mean": 212047,
+          "pytorch_quantized": 13896,
+          "rtl_rational": 13897
+        },
+        {
+          "mean": 214168,
+          "pytorch_quantized": 14036,
+          "rtl_rational": 14035
+        },
+        {
+          "mean": 214580,
+          "pytorch_quantized": 14062,
+          "rtl_rational": 14063
+        },
+        {
+          "mean": 220943,
+          "pytorch_quantized": 14480,
+          "rtl_rational": 14479
+        },
+        {
+          "mean": 222179,
+          "pytorch_quantized": 14560,
+          "rtl_rational": 14561
+        },
+        {
+          "mean": 223888,
+          "pytorch_quantized": 14672,
+          "rtl_rational": 14673
+        },
+        {
+          "mean": 226009,
+          "pytorch_quantized": 14812,
+          "rtl_rational": 14811
+        },
+        {
+          "mean": 226421,
+          "pytorch_quantized": 14838,
+          "rtl_rational": 14839
+        },
+        {
+          "mean": 228542,
+          "pytorch_quantized": 14978,
+          "rtl_rational": 14977
+        },
+        {
+          "mean": 232784,
+          "pytorch_quantized": 15256,
+          "rtl_rational": 15255
+        },
+        {
+          "mean": 234020,
+          "pytorch_quantized": 15336,
+          "rtl_rational": 15337
+        },
+        {
+          "mean": 235317,
+          "pytorch_quantized": 15422,
+          "rtl_rational": 15421
+        },
+        {
+          "mean": 235729,
+          "pytorch_quantized": 15448,
+          "rtl_rational": 15449
+        },
+        {
+          "mean": 238262,
+          "pytorch_quantized": 15614,
+          "rtl_rational": 15615
+        },
+        {
+          "mean": 240383,
+          "pytorch_quantized": 15754,
+          "rtl_rational": 15753
+        },
+        {
+          "mean": 240795,
+          "pytorch_quantized": 15780,
+          "rtl_rational": 15781
+        },
+        {
+          "mean": 244625,
+          "pytorch_quantized": 16032,
+          "rtl_rational": 16031
+        },
+        {
+          "mean": 245861,
+          "pytorch_quantized": 16112,
+          "rtl_rational": 16113
+        },
+        {
+          "mean": 247158,
+          "pytorch_quantized": 16198,
+          "rtl_rational": 16197
+        },
+        {
+          "mean": 250103,
+          "pytorch_quantized": 16390,
+          "rtl_rational": 16391
+        },
+        {
+          "mean": 252224,
+          "pytorch_quantized": 16530,
+          "rtl_rational": 16529
+        },
+        {
+          "mean": 252636,
+          "pytorch_quantized": 16556,
+          "rtl_rational": 16557
+        },
+        {
+          "mean": 253460,
+          "pytorch_quantized": 16610,
+          "rtl_rational": 16611
+        },
+        {
+          "mean": 253933,
+          "pytorch_quantized": 16642,
+          "rtl_rational": 16641
+        },
+        {
+          "mean": 254757,
+          "pytorch_quantized": 16696,
+          "rtl_rational": 16695
+        },
+        {
+          "mean": 255169,
+          "pytorch_quantized": 16722,
+          "rtl_rational": 16723
+        },
+        {
+          "mean": 256466,
+          "pytorch_quantized": 16808,
+          "rtl_rational": 16807
+        },
+        {
+          "mean": 257702,
+          "pytorch_quantized": 16888,
+          "rtl_rational": 16889
+        },
+        {
+          "mean": 260708,
+          "pytorch_quantized": 17086,
+          "rtl_rational": 17085
+        },
+        {
+          "mean": 261059,
+          "pytorch_quantized": 17108,
+          "rtl_rational": 17109
+        },
+        {
+          "mean": 261532,
+          "pytorch_quantized": 17140,
+          "rtl_rational": 17139
+        },
+        {
+          "mean": 261944,
+          "pytorch_quantized": 17166,
+          "rtl_rational": 17167
+        },
+        {
+          "mean": 262768,
+          "pytorch_quantized": 17220,
+          "rtl_rational": 17221
+        },
+        {
+          "mean": 264065,
+          "pytorch_quantized": 17306,
+          "rtl_rational": 17305
+        },
+        {
+          "mean": 265301,
+          "pytorch_quantized": 17386,
+          "rtl_rational": 17387
+        },
+        {
+          "mean": 265774,
+          "pytorch_quantized": 17418,
+          "rtl_rational": 17417
+        },
+        {
+          "mean": 266598,
+          "pytorch_quantized": 17472,
+          "rtl_rational": 17471
+        },
+        {
+          "mean": 267010,
+          "pytorch_quantized": 17498,
+          "rtl_rational": 17499
+        },
+        {
+          "mean": 268307,
+          "pytorch_quantized": 17584,
+          "rtl_rational": 17583
+        },
+        {
+          "mean": 269543,
+          "pytorch_quantized": 17664,
+          "rtl_rational": 17665
+        },
+        {
+          "mean": 270016,
+          "pytorch_quantized": 17696,
+          "rtl_rational": 17695
+        },
+        {
+          "mean": 272900,
+          "pytorch_quantized": 17884,
+          "rtl_rational": 17885
+        },
+        {
+          "mean": 273373,
+          "pytorch_quantized": 17916,
+          "rtl_rational": 17915
+        },
+        {
+          "mean": 274609,
+          "pytorch_quantized": 17996,
+          "rtl_rational": 17997
+        },
+        {
+          "mean": 275906,
+          "pytorch_quantized": 18082,
+          "rtl_rational": 18081
+        },
+        {
+          "mean": 277142,
+          "pytorch_quantized": 18162,
+          "rtl_rational": 18163
+        },
+        {
+          "mean": 277615,
+          "pytorch_quantized": 18194,
+          "rtl_rational": 18193
+        },
+        {
+          "mean": 278851,
+          "pytorch_quantized": 18274,
+          "rtl_rational": 18275
+        },
+        {
+          "mean": 280148,
+          "pytorch_quantized": 18360,
+          "rtl_rational": 18359
+        },
+        {
+          "mean": 281384,
+          "pytorch_quantized": 18440,
+          "rtl_rational": 18441
+        },
+        {
+          "mean": 281857,
+          "pytorch_quantized": 18472,
+          "rtl_rational": 18471
+        },
+        {
+          "mean": 285214,
+          "pytorch_quantized": 18692,
+          "rtl_rational": 18691
+        },
+        {
+          "mean": 286450,
+          "pytorch_quantized": 18772,
+          "rtl_rational": 18773
+        },
+        {
+          "mean": 287747,
+          "pytorch_quantized": 18858,
+          "rtl_rational": 18857
+        },
+        {
+          "mean": 288159,
+          "pytorch_quantized": 18884,
+          "rtl_rational": 18885
+        },
+        {
+          "mean": 288983,
+          "pytorch_quantized": 18938,
+          "rtl_rational": 18939
+        },
+        {
+          "mean": 289456,
+          "pytorch_quantized": 18970,
+          "rtl_rational": 18969
+        },
+        {
+          "mean": 290280,
+          "pytorch_quantized": 19024,
+          "rtl_rational": 19023
+        },
+        {
+          "mean": 290692,
+          "pytorch_quantized": 19050,
+          "rtl_rational": 19051
+        },
+        {
+          "mean": 291989,
+          "pytorch_quantized": 19136,
+          "rtl_rational": 19135
+        },
+        {
+          "mean": 292813,
+          "pytorch_quantized": 19190,
+          "rtl_rational": 19189
+        },
+        {
+          "mean": 293225,
+          "pytorch_quantized": 19216,
+          "rtl_rational": 19217
+        },
+        {
+          "mean": 293698,
+          "pytorch_quantized": 19248,
+          "rtl_rational": 19247
+        },
+        {
+          "mean": 294049,
+          "pytorch_quantized": 19270,
+          "rtl_rational": 19271
+        },
+        {
+          "mean": 297055,
+          "pytorch_quantized": 19468,
+          "rtl_rational": 19467
+        },
+        {
+          "mean": 298291,
+          "pytorch_quantized": 19548,
+          "rtl_rational": 19549
+        },
+        {
+          "mean": 299588,
+          "pytorch_quantized": 19634,
+          "rtl_rational": 19633
+        },
+        {
+          "mean": 300824,
+          "pytorch_quantized": 19714,
+          "rtl_rational": 19715
+        },
+        {
+          "mean": 301297,
+          "pytorch_quantized": 19746,
+          "rtl_rational": 19745
+        },
+        {
+          "mean": 302121,
+          "pytorch_quantized": 19800,
+          "rtl_rational": 19799
+        },
+        {
+          "mean": 302533,
+          "pytorch_quantized": 19826,
+          "rtl_rational": 19827
+        },
+        {
+          "mean": 304654,
+          "pytorch_quantized": 19966,
+          "rtl_rational": 19965
+        },
+        {
+          "mean": 305066,
+          "pytorch_quantized": 19992,
+          "rtl_rational": 19993
+        },
+        {
+          "mean": 305539,
+          "pytorch_quantized": 20024,
+          "rtl_rational": 20023
+        },
+        {
+          "mean": 305890,
+          "pytorch_quantized": 20046,
+          "rtl_rational": 20047
+        },
+        {
+          "mean": 308896,
+          "pytorch_quantized": 20244,
+          "rtl_rational": 20243
+        },
+        {
+          "mean": 310132,
+          "pytorch_quantized": 20324,
+          "rtl_rational": 20325
+        },
+        {
+          "mean": 311429,
+          "pytorch_quantized": 20410,
+          "rtl_rational": 20409
+        },
+        {
+          "mean": 312665,
+          "pytorch_quantized": 20490,
+          "rtl_rational": 20491
+        },
+        {
+          "mean": 313138,
+          "pytorch_quantized": 20522,
+          "rtl_rational": 20521
+        },
+        {
+          "mean": 313489,
+          "pytorch_quantized": 20544,
+          "rtl_rational": 20545
+        },
+        {
+          "mean": 313962,
+          "pytorch_quantized": 20576,
+          "rtl_rational": 20575
+        },
+        {
+          "mean": 314374,
+          "pytorch_quantized": 20602,
+          "rtl_rational": 20603
+        },
+        {
+          "mean": 316495,
+          "pytorch_quantized": 20742,
+          "rtl_rational": 20741
+        },
+        {
+          "mean": 316907,
+          "pytorch_quantized": 20768,
+          "rtl_rational": 20769
+        },
+        {
+          "mean": 317380,
+          "pytorch_quantized": 20800,
+          "rtl_rational": 20799
+        },
+        {
+          "mean": 317731,
+          "pytorch_quantized": 20822,
+          "rtl_rational": 20823
+        },
+        {
+          "mean": 319028,
+          "pytorch_quantized": 20908,
+          "rtl_rational": 20907
+        },
+        {
+          "mean": 319440,
+          "pytorch_quantized": 20934,
+          "rtl_rational": 20935
+        },
+        {
+          "mean": 320737,
+          "pytorch_quantized": 21020,
+          "rtl_rational": 21019
+        },
+        {
+          "mean": 321973,
+          "pytorch_quantized": 21100,
+          "rtl_rational": 21101
+        },
+        {
+          "mean": 324979,
+          "pytorch_quantized": 21298,
+          "rtl_rational": 21297
+        },
+        {
+          "mean": 325330,
+          "pytorch_quantized": 21320,
+          "rtl_rational": 21321
+        },
+        {
+          "mean": 325803,
+          "pytorch_quantized": 21352,
+          "rtl_rational": 21351
+        },
+        {
+          "mean": 326215,
+          "pytorch_quantized": 21378,
+          "rtl_rational": 21379
+        },
+        {
+          "mean": 328336,
+          "pytorch_quantized": 21518,
+          "rtl_rational": 21517
+        },
+        {
+          "mean": 328748,
+          "pytorch_quantized": 21544,
+          "rtl_rational": 21545
+        },
+        {
+          "mean": 329572,
+          "pytorch_quantized": 21598,
+          "rtl_rational": 21599
+        },
+        {
+          "mean": 330045,
+          "pytorch_quantized": 21630,
+          "rtl_rational": 21629
+        },
+        {
+          "mean": 330869,
+          "pytorch_quantized": 21684,
+          "rtl_rational": 21683
+        },
+        {
+          "mean": 331281,
+          "pytorch_quantized": 21710,
+          "rtl_rational": 21711
+        },
+        {
+          "mean": 332578,
+          "pytorch_quantized": 21796,
+          "rtl_rational": 21795
+        },
+        {
+          "mean": 333814,
+          "pytorch_quantized": 21876,
+          "rtl_rational": 21877
+        },
+        {
+          "mean": 336820,
+          "pytorch_quantized": 22074,
+          "rtl_rational": 22073
+        },
+        {
+          "mean": 337171,
+          "pytorch_quantized": 22096,
+          "rtl_rational": 22097
+        },
+        {
+          "mean": 337644,
+          "pytorch_quantized": 22128,
+          "rtl_rational": 22127
+        },
+        {
+          "mean": 338880,
+          "pytorch_quantized": 22208,
+          "rtl_rational": 22209
+        },
+        {
+          "mean": 340177,
+          "pytorch_quantized": 22294,
+          "rtl_rational": 22293
+        },
+        {
+          "mean": 340589,
+          "pytorch_quantized": 22320,
+          "rtl_rational": 22321
+        },
+        {
+          "mean": 341413,
+          "pytorch_quantized": 22374,
+          "rtl_rational": 22375
+        },
+        {
+          "mean": 341886,
+          "pytorch_quantized": 22406,
+          "rtl_rational": 22405
+        },
+        {
+          "mean": 342710,
+          "pytorch_quantized": 22460,
+          "rtl_rational": 22459
+        },
+        {
+          "mean": 343122,
+          "pytorch_quantized": 22486,
+          "rtl_rational": 22487
+        },
+        {
+          "mean": 344419,
+          "pytorch_quantized": 22572,
+          "rtl_rational": 22571
+        },
+        {
+          "mean": 345655,
+          "pytorch_quantized": 22652,
+          "rtl_rational": 22653
+        },
+        {
+          "mean": 349012,
+          "pytorch_quantized": 22872,
+          "rtl_rational": 22873
+        },
+        {
+          "mean": 349485,
+          "pytorch_quantized": 22904,
+          "rtl_rational": 22903
+        },
+        {
+          "mean": 350721,
+          "pytorch_quantized": 22984,
+          "rtl_rational": 22985
+        },
+        {
+          "mean": 352018,
+          "pytorch_quantized": 23070,
+          "rtl_rational": 23069
+        },
+        {
+          "mean": 352430,
+          "pytorch_quantized": 23096,
+          "rtl_rational": 23097
+        },
+        {
+          "mean": 353254,
+          "pytorch_quantized": 23150,
+          "rtl_rational": 23151
+        },
+        {
+          "mean": 353727,
+          "pytorch_quantized": 23182,
+          "rtl_rational": 23181
+        },
+        {
+          "mean": 354963,
+          "pytorch_quantized": 23262,
+          "rtl_rational": 23263
+        },
+        {
+          "mean": 356260,
+          "pytorch_quantized": 23348,
+          "rtl_rational": 23347
+        },
+        {
+          "mean": 357084,
+          "pytorch_quantized": 23402,
+          "rtl_rational": 23401
+        },
+        {
+          "mean": 357496,
+          "pytorch_quantized": 23428,
+          "rtl_rational": 23429
+        },
+        {
+          "mean": 360853,
+          "pytorch_quantized": 23648,
+          "rtl_rational": 23649
+        },
+        {
+          "mean": 361326,
+          "pytorch_quantized": 23680,
+          "rtl_rational": 23679
+        },
+        {
+          "mean": 362562,
+          "pytorch_quantized": 23760,
+          "rtl_rational": 23761
+        },
+        {
+          "mean": 363859,
+          "pytorch_quantized": 23846,
+          "rtl_rational": 23845
+        },
+        {
+          "mean": 365095,
+          "pytorch_quantized": 23926,
+          "rtl_rational": 23927
+        },
+        {
+          "mean": 365568,
+          "pytorch_quantized": 23958,
+          "rtl_rational": 23957
+        },
+        {
+          "mean": 366804,
+          "pytorch_quantized": 24038,
+          "rtl_rational": 24039
+        },
+        {
+          "mean": 368101,
+          "pytorch_quantized": 24124,
+          "rtl_rational": 24123
+        },
+        {
+          "mean": 368925,
+          "pytorch_quantized": 24178,
+          "rtl_rational": 24177
+        },
+        {
+          "mean": 369337,
+          "pytorch_quantized": 24204,
+          "rtl_rational": 24205
+        },
+        {
+          "mean": 370161,
+          "pytorch_quantized": 24258,
+          "rtl_rational": 24259
+        },
+        {
+          "mean": 372694,
+          "pytorch_quantized": 24424,
+          "rtl_rational": 24425
+        },
+        {
+          "mean": 373167,
+          "pytorch_quantized": 24456,
+          "rtl_rational": 24455
+        },
+        {
+          "mean": 374403,
+          "pytorch_quantized": 24536,
+          "rtl_rational": 24537
+        },
+        {
+          "mean": 375700,
+          "pytorch_quantized": 24622,
+          "rtl_rational": 24621
+        },
+        {
+          "mean": 376936,
+          "pytorch_quantized": 24702,
+          "rtl_rational": 24703
+        },
+        {
+          "mean": 377409,
+          "pytorch_quantized": 24734,
+          "rtl_rational": 24733
+        },
+        {
+          "mean": 378645,
+          "pytorch_quantized": 24814,
+          "rtl_rational": 24815
+        },
+        {
+          "mean": 380766,
+          "pytorch_quantized": 24954,
+          "rtl_rational": 24953
+        },
+        {
+          "mean": 381178,
+          "pytorch_quantized": 24980,
+          "rtl_rational": 24981
+        },
+        {
+          "mean": 381651,
+          "pytorch_quantized": 25012,
+          "rtl_rational": 25011
+        },
+        {
+          "mean": 382002,
+          "pytorch_quantized": 25034,
+          "rtl_rational": 25035
+        },
+        {
+          "mean": 383299,
+          "pytorch_quantized": 25120,
+          "rtl_rational": 25119
+        },
+        {
+          "mean": 385008,
+          "pytorch_quantized": 25232,
+          "rtl_rational": 25231
+        },
+        {
+          "mean": 386244,
+          "pytorch_quantized": 25312,
+          "rtl_rational": 25313
+        },
+        {
+          "mean": 387541,
+          "pytorch_quantized": 25398,
+          "rtl_rational": 25397
+        },
+        {
+          "mean": 388777,
+          "pytorch_quantized": 25478,
+          "rtl_rational": 25479
+        },
+        {
+          "mean": 389250,
+          "pytorch_quantized": 25510,
+          "rtl_rational": 25509
+        },
+        {
+          "mean": 390074,
+          "pytorch_quantized": 25564,
+          "rtl_rational": 25563
+        },
+        {
+          "mean": 390486,
+          "pytorch_quantized": 25590,
+          "rtl_rational": 25591
+        },
+        {
+          "mean": 392607,
+          "pytorch_quantized": 25730,
+          "rtl_rational": 25729
+        },
+        {
+          "mean": 393019,
+          "pytorch_quantized": 25756,
+          "rtl_rational": 25757
+        },
+        {
+          "mean": 393492,
+          "pytorch_quantized": 25788,
+          "rtl_rational": 25787
+        },
+        {
+          "mean": 393843,
+          "pytorch_quantized": 25810,
+          "rtl_rational": 25811
+        },
+        {
+          "mean": 395140,
+          "pytorch_quantized": 25896,
+          "rtl_rational": 25895
+        },
+        {
+          "mean": 395552,
+          "pytorch_quantized": 25922,
+          "rtl_rational": 25923
+        },
+        {
+          "mean": 396849,
+          "pytorch_quantized": 26008,
+          "rtl_rational": 26007
+        },
+        {
+          "mean": 398085,
+          "pytorch_quantized": 26088,
+          "rtl_rational": 26089
+        },
+        {
+          "mean": 399382,
+          "pytorch_quantized": 26174,
+          "rtl_rational": 26173
+        },
+        {
+          "mean": 400618,
+          "pytorch_quantized": 26254,
+          "rtl_rational": 26255
+        },
+        {
+          "mean": 401091,
+          "pytorch_quantized": 26286,
+          "rtl_rational": 26285
+        },
+        {
+          "mean": 401442,
+          "pytorch_quantized": 26308,
+          "rtl_rational": 26309
+        },
+        {
+          "mean": 401915,
+          "pytorch_quantized": 26340,
+          "rtl_rational": 26339
+        },
+        {
+          "mean": 404448,
+          "pytorch_quantized": 26506,
+          "rtl_rational": 26505
+        },
+        {
+          "mean": 404860,
+          "pytorch_quantized": 26532,
+          "rtl_rational": 26533
+        },
+        {
+          "mean": 405684,
+          "pytorch_quantized": 26586,
+          "rtl_rational": 26587
+        },
+        {
+          "mean": 406981,
+          "pytorch_quantized": 26672,
+          "rtl_rational": 26671
+        },
+        {
+          "mean": 407393,
+          "pytorch_quantized": 26698,
+          "rtl_rational": 26699
+        },
+        {
+          "mean": 408690,
+          "pytorch_quantized": 26784,
+          "rtl_rational": 26783
+        },
+        {
+          "mean": 409514,
+          "pytorch_quantized": 26838,
+          "rtl_rational": 26837
+        },
+        {
+          "mean": 409926,
+          "pytorch_quantized": 26864,
+          "rtl_rational": 26865
+        },
+        {
+          "mean": 412459,
+          "pytorch_quantized": 27030,
+          "rtl_rational": 27031
+        },
+        {
+          "mean": 412932,
+          "pytorch_quantized": 27062,
+          "rtl_rational": 27061
+        },
+        {
+          "mean": 413283,
+          "pytorch_quantized": 27084,
+          "rtl_rational": 27085
+        },
+        {
+          "mean": 413756,
+          "pytorch_quantized": 27116,
+          "rtl_rational": 27115
+        },
+        {
+          "mean": 416289,
+          "pytorch_quantized": 27282,
+          "rtl_rational": 27281
+        },
+        {
+          "mean": 416701,
+          "pytorch_quantized": 27308,
+          "rtl_rational": 27309
+        },
+        {
+          "mean": 417525,
+          "pytorch_quantized": 27362,
+          "rtl_rational": 27363
+        },
+        {
+          "mean": 418822,
+          "pytorch_quantized": 27448,
+          "rtl_rational": 27447
+        },
+        {
+          "mean": 419234,
+          "pytorch_quantized": 27474,
+          "rtl_rational": 27475
+        },
+        {
+          "mean": 420531,
+          "pytorch_quantized": 27560,
+          "rtl_rational": 27559
+        },
+        {
+          "mean": 421355,
+          "pytorch_quantized": 27614,
+          "rtl_rational": 27613
+        },
+        {
+          "mean": 421767,
+          "pytorch_quantized": 27640,
+          "rtl_rational": 27641
+        },
+        {
+          "mean": 424300,
+          "pytorch_quantized": 27806,
+          "rtl_rational": 27807
+        },
+        {
+          "mean": 424773,
+          "pytorch_quantized": 27838,
+          "rtl_rational": 27837
+        },
+        {
+          "mean": 425124,
+          "pytorch_quantized": 27860,
+          "rtl_rational": 27861
+        },
+        {
+          "mean": 425597,
+          "pytorch_quantized": 27892,
+          "rtl_rational": 27891
+        },
+        {
+          "mean": 426833,
+          "pytorch_quantized": 27972,
+          "rtl_rational": 27973
+        },
+        {
+          "mean": 428130,
+          "pytorch_quantized": 28058,
+          "rtl_rational": 28057
+        },
+        {
+          "mean": 429366,
+          "pytorch_quantized": 28138,
+          "rtl_rational": 28139
+        },
+        {
+          "mean": 430663,
+          "pytorch_quantized": 28224,
+          "rtl_rational": 28223
+        },
+        {
+          "mean": 431075,
+          "pytorch_quantized": 28250,
+          "rtl_rational": 28251
+        },
+        {
+          "mean": 432372,
+          "pytorch_quantized": 28336,
+          "rtl_rational": 28335
+        },
+        {
+          "mean": 432723,
+          "pytorch_quantized": 28358,
+          "rtl_rational": 28359
+        },
+        {
+          "mean": 433196,
+          "pytorch_quantized": 28390,
+          "rtl_rational": 28389
+        },
+        {
+          "mean": 433608,
+          "pytorch_quantized": 28416,
+          "rtl_rational": 28417
+        },
+        {
+          "mean": 436965,
+          "pytorch_quantized": 28636,
+          "rtl_rational": 28637
+        },
+        {
+          "mean": 437438,
+          "pytorch_quantized": 28668,
+          "rtl_rational": 28667
+        },
+        {
+          "mean": 438674,
+          "pytorch_quantized": 28748,
+          "rtl_rational": 28749
+        },
+        {
+          "mean": 439971,
+          "pytorch_quantized": 28834,
+          "rtl_rational": 28833
+        },
+        {
+          "mean": 441207,
+          "pytorch_quantized": 28914,
+          "rtl_rational": 28915
+        },
+        {
+          "mean": 441680,
+          "pytorch_quantized": 28946,
+          "rtl_rational": 28945
+        },
+        {
+          "mean": 442916,
+          "pytorch_quantized": 29026,
+          "rtl_rational": 29027
+        },
+        {
+          "mean": 444213,
+          "pytorch_quantized": 29112,
+          "rtl_rational": 29111
+        },
+        {
+          "mean": 445037,
+          "pytorch_quantized": 29166,
+          "rtl_rational": 29165
+        },
+        {
+          "mean": 445449,
+          "pytorch_quantized": 29192,
+          "rtl_rational": 29193
+        },
+        {
+          "mean": 447570,
+          "pytorch_quantized": 29332,
+          "rtl_rational": 29331
+        },
+        {
+          "mean": 448806,
+          "pytorch_quantized": 29412,
+          "rtl_rational": 29413
+        },
+        {
+          "mean": 449279,
+          "pytorch_quantized": 29444,
+          "rtl_rational": 29443
+        },
+        {
+          "mean": 450515,
+          "pytorch_quantized": 29524,
+          "rtl_rational": 29525
+        },
+        {
+          "mean": 451812,
+          "pytorch_quantized": 29610,
+          "rtl_rational": 29609
+        },
+        {
+          "mean": 453048,
+          "pytorch_quantized": 29690,
+          "rtl_rational": 29691
+        },
+        {
+          "mean": 453521,
+          "pytorch_quantized": 29722,
+          "rtl_rational": 29721
+        },
+        {
+          "mean": 456054,
+          "pytorch_quantized": 29888,
+          "rtl_rational": 29887
+        },
+        {
+          "mean": 456878,
+          "pytorch_quantized": 29942,
+          "rtl_rational": 29941
+        },
+        {
+          "mean": 457290,
+          "pytorch_quantized": 29968,
+          "rtl_rational": 29969
+        },
+        {
+          "mean": 458114,
+          "pytorch_quantized": 30022,
+          "rtl_rational": 30023
+        },
+        {
+          "mean": 459411,
+          "pytorch_quantized": 30108,
+          "rtl_rational": 30107
+        },
+        {
+          "mean": 460647,
+          "pytorch_quantized": 30188,
+          "rtl_rational": 30189
+        },
+        {
+          "mean": 461120,
+          "pytorch_quantized": 30220,
+          "rtl_rational": 30219
+        },
+        {
+          "mean": 462356,
+          "pytorch_quantized": 30300,
+          "rtl_rational": 30301
+        },
+        {
+          "mean": 463653,
+          "pytorch_quantized": 30386,
+          "rtl_rational": 30385
+        },
+        {
+          "mean": 464889,
+          "pytorch_quantized": 30466,
+          "rtl_rational": 30467
+        },
+        {
+          "mean": 465362,
+          "pytorch_quantized": 30498,
+          "rtl_rational": 30497
+        },
+        {
+          "mean": 468719,
+          "pytorch_quantized": 30718,
+          "rtl_rational": 30717
+        },
+        {
+          "mean": 469131,
+          "pytorch_quantized": 30744,
+          "rtl_rational": 30745
+        },
+        {
+          "mean": 469955,
+          "pytorch_quantized": 30798,
+          "rtl_rational": 30799
+        },
+        {
+          "mean": 471252,
+          "pytorch_quantized": 30884,
+          "rtl_rational": 30883
+        },
+        {
+          "mean": 472488,
+          "pytorch_quantized": 30964,
+          "rtl_rational": 30965
+        },
+        {
+          "mean": 472961,
+          "pytorch_quantized": 30996,
+          "rtl_rational": 30995
+        },
+        {
+          "mean": 473785,
+          "pytorch_quantized": 31050,
+          "rtl_rational": 31049
+        },
+        {
+          "mean": 474197,
+          "pytorch_quantized": 31076,
+          "rtl_rational": 31077
+        },
+        {
+          "mean": 475494,
+          "pytorch_quantized": 31162,
+          "rtl_rational": 31161
+        },
+        {
+          "mean": 476730,
+          "pytorch_quantized": 31242,
+          "rtl_rational": 31243
+        },
+        {
+          "mean": 477203,
+          "pytorch_quantized": 31274,
+          "rtl_rational": 31273
+        },
+        {
+          "mean": 477554,
+          "pytorch_quantized": 31296,
+          "rtl_rational": 31297
+        },
+        {
+          "mean": 480560,
+          "pytorch_quantized": 31494,
+          "rtl_rational": 31493
+        },
+        {
+          "mean": 480972,
+          "pytorch_quantized": 31520,
+          "rtl_rational": 31521
+        },
+        {
+          "mean": 481445,
+          "pytorch_quantized": 31552,
+          "rtl_rational": 31551
+        },
+        {
+          "mean": 481796,
+          "pytorch_quantized": 31574,
+          "rtl_rational": 31575
+        },
+        {
+          "mean": 483093,
+          "pytorch_quantized": 31660,
+          "rtl_rational": 31659
+        },
+        {
+          "mean": 483505,
+          "pytorch_quantized": 31686,
+          "rtl_rational": 31687
+        },
+        {
+          "mean": 484329,
+          "pytorch_quantized": 31740,
+          "rtl_rational": 31741
+        },
+        {
+          "mean": 484802,
+          "pytorch_quantized": 31772,
+          "rtl_rational": 31771
+        },
+        {
+          "mean": 485626,
+          "pytorch_quantized": 31826,
+          "rtl_rational": 31825
+        },
+        {
+          "mean": 486038,
+          "pytorch_quantized": 31852,
+          "rtl_rational": 31853
+        },
+        {
+          "mean": 488571,
+          "pytorch_quantized": 32018,
+          "rtl_rational": 32019
+        },
+        {
+          "mean": 489044,
+          "pytorch_quantized": 32050,
+          "rtl_rational": 32049
+        },
+        {
+          "mean": 489395,
+          "pytorch_quantized": 32072,
+          "rtl_rational": 32073
+        },
+        {
+          "mean": 492401,
+          "pytorch_quantized": 32270,
+          "rtl_rational": 32269
+        },
+        {
+          "mean": 493637,
+          "pytorch_quantized": 32350,
+          "rtl_rational": 32351
+        },
+        {
+          "mean": 494934,
+          "pytorch_quantized": 32436,
+          "rtl_rational": 32435
+        },
+        {
+          "mean": 495346,
+          "pytorch_quantized": 32462,
+          "rtl_rational": 32463
+        },
+        {
+          "mean": 496643,
+          "pytorch_quantized": 32548,
+          "rtl_rational": 32547
+        },
+        {
+          "mean": 497467,
+          "pytorch_quantized": 32602,
+          "rtl_rational": 32601
+        },
+        {
+          "mean": 497879,
+          "pytorch_quantized": 32628,
+          "rtl_rational": 32629
+        },
+        {
+          "mean": 500412,
+          "pytorch_quantized": 32794,
+          "rtl_rational": 32795
+        },
+        {
+          "mean": 500885,
+          "pytorch_quantized": 32826,
+          "rtl_rational": 32825
+        },
+        {
+          "mean": 501709,
+          "pytorch_quantized": 32880,
+          "rtl_rational": 32879
+        },
+        {
+          "mean": 501770,
+          "pytorch_quantized": 32884,
+          "rtl_rational": 32883
+        },
+        {
+          "mean": 502060,
+          "pytorch_quantized": 32902,
+          "rtl_rational": 32903
+        },
+        {
+          "mean": 502884,
+          "pytorch_quantized": 32956,
+          "rtl_rational": 32957
+        },
+        {
+          "mean": 502945,
+          "pytorch_quantized": 32960,
+          "rtl_rational": 32961
+        },
+        {
+          "mean": 503418,
+          "pytorch_quantized": 32992,
+          "rtl_rational": 32991
+        },
+        {
+          "mean": 503769,
+          "pytorch_quantized": 33014,
+          "rtl_rational": 33015
+        },
+        {
+          "mean": 504242,
+          "pytorch_quantized": 33046,
+          "rtl_rational": 33045
+        },
+        {
+          "mean": 505127,
+          "pytorch_quantized": 33104,
+          "rtl_rational": 33103
+        },
+        {
+          "mean": 506302,
+          "pytorch_quantized": 33180,
+          "rtl_rational": 33181
+        },
+        {
+          "mean": 506775,
+          "pytorch_quantized": 33212,
+          "rtl_rational": 33211
+        },
+        {
+          "mean": 507126,
+          "pytorch_quantized": 33234,
+          "rtl_rational": 33235
+        },
+        {
+          "mean": 507187,
+          "pytorch_quantized": 33238,
+          "rtl_rational": 33239
+        },
+        {
+          "mean": 508011,
+          "pytorch_quantized": 33292,
+          "rtl_rational": 33293
+        },
+        {
+          "mean": 508484,
+          "pytorch_quantized": 33324,
+          "rtl_rational": 33323
+        },
+        {
+          "mean": 509308,
+          "pytorch_quantized": 33378,
+          "rtl_rational": 33377
+        },
+        {
+          "mean": 509369,
+          "pytorch_quantized": 33382,
+          "rtl_rational": 33381
+        },
+        {
+          "mean": 510544,
+          "pytorch_quantized": 33458,
+          "rtl_rational": 33459
+        },
+        {
+          "mean": 511017,
+          "pytorch_quantized": 33490,
+          "rtl_rational": 33489
+        },
+        {
+          "mean": 511368,
+          "pytorch_quantized": 33512,
+          "rtl_rational": 33513
+        },
+        {
+          "mean": 511841,
+          "pytorch_quantized": 33544,
+          "rtl_rational": 33543
+        },
+        {
+          "mean": 512253,
+          "pytorch_quantized": 33570,
+          "rtl_rational": 33571
+        },
+        {
+          "mean": 512726,
+          "pytorch_quantized": 33602,
+          "rtl_rational": 33601
+        },
+        {
+          "mean": 513550,
+          "pytorch_quantized": 33656,
+          "rtl_rational": 33655
+        },
+        {
+          "mean": 513611,
+          "pytorch_quantized": 33660,
+          "rtl_rational": 33659
+        },
+        {
+          "mean": 513901,
+          "pytorch_quantized": 33678,
+          "rtl_rational": 33679
+        },
+        {
+          "mean": 514786,
+          "pytorch_quantized": 33736,
+          "rtl_rational": 33737
+        },
+        {
+          "mean": 515259,
+          "pytorch_quantized": 33768,
+          "rtl_rational": 33767
+        },
+        {
+          "mean": 515610,
+          "pytorch_quantized": 33790,
+          "rtl_rational": 33791
+        },
+        {
+          "mean": 516083,
+          "pytorch_quantized": 33822,
+          "rtl_rational": 33821
+        },
+        {
+          "mean": 516968,
+          "pytorch_quantized": 33880,
+          "rtl_rational": 33879
+        },
+        {
+          "mean": 518143,
+          "pytorch_quantized": 33956,
+          "rtl_rational": 33957
+        },
+        {
+          "mean": 518616,
+          "pytorch_quantized": 33988,
+          "rtl_rational": 33987
+        },
+        {
+          "mean": 518967,
+          "pytorch_quantized": 34010,
+          "rtl_rational": 34011
+        },
+        {
+          "mean": 519852,
+          "pytorch_quantized": 34068,
+          "rtl_rational": 34069
+        },
+        {
+          "mean": 520325,
+          "pytorch_quantized": 34100,
+          "rtl_rational": 34099
+        },
+        {
+          "mean": 521149,
+          "pytorch_quantized": 34154,
+          "rtl_rational": 34153
+        },
+        {
+          "mean": 521210,
+          "pytorch_quantized": 34158,
+          "rtl_rational": 34157
+        },
+        {
+          "mean": 521500,
+          "pytorch_quantized": 34176,
+          "rtl_rational": 34177
+        },
+        {
+          "mean": 521561,
+          "pytorch_quantized": 34180,
+          "rtl_rational": 34181
+        },
+        {
+          "mean": 522385,
+          "pytorch_quantized": 34234,
+          "rtl_rational": 34235
+        },
+        {
+          "mean": 522858,
+          "pytorch_quantized": 34266,
+          "rtl_rational": 34265
+        },
+        {
+          "mean": 523209,
+          "pytorch_quantized": 34288,
+          "rtl_rational": 34289
+        },
+        {
+          "mean": 523682,
+          "pytorch_quantized": 34320,
+          "rtl_rational": 34319
+        },
+        {
+          "mean": 524094,
+          "pytorch_quantized": 34346,
+          "rtl_rational": 34347
+        },
+        {
+          "mean": 524567,
+          "pytorch_quantized": 34378,
+          "rtl_rational": 34377
+        },
+        {
+          "mean": 525391,
+          "pytorch_quantized": 34432,
+          "rtl_rational": 34431
+        },
+        {
+          "mean": 525742,
+          "pytorch_quantized": 34454,
+          "rtl_rational": 34455
+        },
+        {
+          "mean": 526627,
+          "pytorch_quantized": 34512,
+          "rtl_rational": 34513
+        },
+        {
+          "mean": 527100,
+          "pytorch_quantized": 34544,
+          "rtl_rational": 34543
+        },
+        {
+          "mean": 527451,
+          "pytorch_quantized": 34566,
+          "rtl_rational": 34567
+        },
+        {
+          "mean": 527924,
+          "pytorch_quantized": 34598,
+          "rtl_rational": 34597
+        },
+        {
+          "mean": 528809,
+          "pytorch_quantized": 34656,
+          "rtl_rational": 34655
+        },
+        {
+          "mean": 529984,
+          "pytorch_quantized": 34732,
+          "rtl_rational": 34733
+        },
+        {
+          "mean": 530457,
+          "pytorch_quantized": 34764,
+          "rtl_rational": 34763
+        },
+        {
+          "mean": 530808,
+          "pytorch_quantized": 34786,
+          "rtl_rational": 34787
+        },
+        {
+          "mean": 531342,
+          "pytorch_quantized": 34822,
+          "rtl_rational": 34821
+        },
+        {
+          "mean": 531693,
+          "pytorch_quantized": 34844,
+          "rtl_rational": 34845
+        },
+        {
+          "mean": 532166,
+          "pytorch_quantized": 34876,
+          "rtl_rational": 34875
+        },
+        {
+          "mean": 532990,
+          "pytorch_quantized": 34930,
+          "rtl_rational": 34929
+        },
+        {
+          "mean": 533051,
+          "pytorch_quantized": 34934,
+          "rtl_rational": 34933
+        },
+        {
+          "mean": 533341,
+          "pytorch_quantized": 34952,
+          "rtl_rational": 34953
+        },
+        {
+          "mean": 533402,
+          "pytorch_quantized": 34956,
+          "rtl_rational": 34957
+        },
+        {
+          "mean": 534226,
+          "pytorch_quantized": 35010,
+          "rtl_rational": 35011
+        },
+        {
+          "mean": 534699,
+          "pytorch_quantized": 35042,
+          "rtl_rational": 35041
+        },
+        {
+          "mean": 535050,
+          "pytorch_quantized": 35064,
+          "rtl_rational": 35065
+        },
+        {
+          "mean": 535523,
+          "pytorch_quantized": 35096,
+          "rtl_rational": 35095
+        },
+        {
+          "mean": 535935,
+          "pytorch_quantized": 35122,
+          "rtl_rational": 35123
+        },
+        {
+          "mean": 536408,
+          "pytorch_quantized": 35154,
+          "rtl_rational": 35153
+        },
+        {
+          "mean": 537583,
+          "pytorch_quantized": 35230,
+          "rtl_rational": 35231
+        },
+        {
+          "mean": 538056,
+          "pytorch_quantized": 35262,
+          "rtl_rational": 35261
+        },
+        {
+          "mean": 538468,
+          "pytorch_quantized": 35288,
+          "rtl_rational": 35289
+        },
+        {
+          "mean": 538941,
+          "pytorch_quantized": 35320,
+          "rtl_rational": 35319
+        },
+        {
+          "mean": 539292,
+          "pytorch_quantized": 35342,
+          "rtl_rational": 35343
+        },
+        {
+          "mean": 539765,
+          "pytorch_quantized": 35374,
+          "rtl_rational": 35373
+        },
+        {
+          "mean": 540650,
+          "pytorch_quantized": 35432,
+          "rtl_rational": 35431
+        },
+        {
+          "mean": 541825,
+          "pytorch_quantized": 35508,
+          "rtl_rational": 35509
+        },
+        {
+          "mean": 542298,
+          "pytorch_quantized": 35540,
+          "rtl_rational": 35539
+        },
+        {
+          "mean": 542649,
+          "pytorch_quantized": 35562,
+          "rtl_rational": 35563
+        },
+        {
+          "mean": 543183,
+          "pytorch_quantized": 35598,
+          "rtl_rational": 35597
+        },
+        {
+          "mean": 543534,
+          "pytorch_quantized": 35620,
+          "rtl_rational": 35621
+        },
+        {
+          "mean": 544007,
+          "pytorch_quantized": 35652,
+          "rtl_rational": 35651
+        },
+        {
+          "mean": 544831,
+          "pytorch_quantized": 35706,
+          "rtl_rational": 35705
+        },
+        {
+          "mean": 544892,
+          "pytorch_quantized": 35710,
+          "rtl_rational": 35709
+        },
+        {
+          "mean": 545182,
+          "pytorch_quantized": 35728,
+          "rtl_rational": 35729
+        },
+        {
+          "mean": 545243,
+          "pytorch_quantized": 35732,
+          "rtl_rational": 35733
+        },
+        {
+          "mean": 546067,
+          "pytorch_quantized": 35786,
+          "rtl_rational": 35787
+        },
+        {
+          "mean": 546540,
+          "pytorch_quantized": 35818,
+          "rtl_rational": 35817
+        },
+        {
+          "mean": 546891,
+          "pytorch_quantized": 35840,
+          "rtl_rational": 35841
+        },
+        {
+          "mean": 547364,
+          "pytorch_quantized": 35872,
+          "rtl_rational": 35871
+        },
+        {
+          "mean": 547776,
+          "pytorch_quantized": 35898,
+          "rtl_rational": 35899
+        },
+        {
+          "mean": 548249,
+          "pytorch_quantized": 35930,
+          "rtl_rational": 35929
+        },
+        {
+          "mean": 549424,
+          "pytorch_quantized": 36006,
+          "rtl_rational": 36007
+        },
+        {
+          "mean": 549897,
+          "pytorch_quantized": 36038,
+          "rtl_rational": 36037
+        },
+        {
+          "mean": 550309,
+          "pytorch_quantized": 36064,
+          "rtl_rational": 36065
+        },
+        {
+          "mean": 550782,
+          "pytorch_quantized": 36096,
+          "rtl_rational": 36095
+        },
+        {
+          "mean": 551133,
+          "pytorch_quantized": 36118,
+          "rtl_rational": 36119
+        },
+        {
+          "mean": 551606,
+          "pytorch_quantized": 36150,
+          "rtl_rational": 36149
+        },
+        {
+          "mean": 552491,
+          "pytorch_quantized": 36208,
+          "rtl_rational": 36207
+        },
+        {
+          "mean": 552781,
+          "pytorch_quantized": 36226,
+          "rtl_rational": 36227
+        },
+        {
+          "mean": 552842,
+          "pytorch_quantized": 36230,
+          "rtl_rational": 36231
+        },
+        {
+          "mean": 553666,
+          "pytorch_quantized": 36284,
+          "rtl_rational": 36285
+        },
+        {
+          "mean": 554139,
+          "pytorch_quantized": 36316,
+          "rtl_rational": 36315
+        },
+        {
+          "mean": 554490,
+          "pytorch_quantized": 36338,
+          "rtl_rational": 36339
+        },
+        {
+          "mean": 555024,
+          "pytorch_quantized": 36374,
+          "rtl_rational": 36373
+        },
+        {
+          "mean": 555375,
+          "pytorch_quantized": 36396,
+          "rtl_rational": 36397
+        },
+        {
+          "mean": 555848,
+          "pytorch_quantized": 36428,
+          "rtl_rational": 36427
+        },
+        {
+          "mean": 557023,
+          "pytorch_quantized": 36504,
+          "rtl_rational": 36505
+        },
+        {
+          "mean": 557908,
+          "pytorch_quantized": 36562,
+          "rtl_rational": 36563
+        },
+        {
+          "mean": 558381,
+          "pytorch_quantized": 36594,
+          "rtl_rational": 36593
+        },
+        {
+          "mean": 558732,
+          "pytorch_quantized": 36616,
+          "rtl_rational": 36617
+        },
+        {
+          "mean": 559205,
+          "pytorch_quantized": 36648,
+          "rtl_rational": 36647
+        },
+        {
+          "mean": 559617,
+          "pytorch_quantized": 36674,
+          "rtl_rational": 36675
+        },
+        {
+          "mean": 560090,
+          "pytorch_quantized": 36706,
+          "rtl_rational": 36705
+        },
+        {
+          "mean": 561265,
+          "pytorch_quantized": 36782,
+          "rtl_rational": 36783
+        },
+        {
+          "mean": 561738,
+          "pytorch_quantized": 36814,
+          "rtl_rational": 36813
+        },
+        {
+          "mean": 562150,
+          "pytorch_quantized": 36840,
+          "rtl_rational": 36841
+        },
+        {
+          "mean": 562623,
+          "pytorch_quantized": 36872,
+          "rtl_rational": 36871
+        },
+        {
+          "mean": 562974,
+          "pytorch_quantized": 36894,
+          "rtl_rational": 36895
+        },
+        {
+          "mean": 563447,
+          "pytorch_quantized": 36926,
+          "rtl_rational": 36925
+        },
+        {
+          "mean": 564271,
+          "pytorch_quantized": 36980,
+          "rtl_rational": 36979
+        },
+        {
+          "mean": 564332,
+          "pytorch_quantized": 36984,
+          "rtl_rational": 36983
+        },
+        {
+          "mean": 564622,
+          "pytorch_quantized": 37002,
+          "rtl_rational": 37003
+        },
+        {
+          "mean": 564683,
+          "pytorch_quantized": 37006,
+          "rtl_rational": 37007
+        },
+        {
+          "mean": 565507,
+          "pytorch_quantized": 37060,
+          "rtl_rational": 37061
+        },
+        {
+          "mean": 565980,
+          "pytorch_quantized": 37092,
+          "rtl_rational": 37091
+        },
+        {
+          "mean": 566865,
+          "pytorch_quantized": 37150,
+          "rtl_rational": 37149
+        },
+        {
+          "mean": 567216,
+          "pytorch_quantized": 37172,
+          "rtl_rational": 37173
+        },
+        {
+          "mean": 567689,
+          "pytorch_quantized": 37204,
+          "rtl_rational": 37203
+        },
+        {
+          "mean": 568864,
+          "pytorch_quantized": 37280,
+          "rtl_rational": 37281
+        },
+        {
+          "mean": 569749,
+          "pytorch_quantized": 37338,
+          "rtl_rational": 37339
+        },
+        {
+          "mean": 570222,
+          "pytorch_quantized": 37370,
+          "rtl_rational": 37369
+        },
+        {
+          "mean": 570573,
+          "pytorch_quantized": 37392,
+          "rtl_rational": 37393
+        },
+        {
+          "mean": 571046,
+          "pytorch_quantized": 37424,
+          "rtl_rational": 37423
+        },
+        {
+          "mean": 571458,
+          "pytorch_quantized": 37450,
+          "rtl_rational": 37451
+        },
+        {
+          "mean": 571931,
+          "pytorch_quantized": 37482,
+          "rtl_rational": 37481
+        },
+        {
+          "mean": 572282,
+          "pytorch_quantized": 37504,
+          "rtl_rational": 37505
+        },
+        {
+          "mean": 573106,
+          "pytorch_quantized": 37558,
+          "rtl_rational": 37559
+        },
+        {
+          "mean": 573579,
+          "pytorch_quantized": 37590,
+          "rtl_rational": 37589
+        },
+        {
+          "mean": 573991,
+          "pytorch_quantized": 37616,
+          "rtl_rational": 37617
+        },
+        {
+          "mean": 574464,
+          "pytorch_quantized": 37648,
+          "rtl_rational": 37647
+        },
+        {
+          "mean": 574815,
+          "pytorch_quantized": 37670,
+          "rtl_rational": 37671
+        },
+        {
+          "mean": 575288,
+          "pytorch_quantized": 37702,
+          "rtl_rational": 37701
+        },
+        {
+          "mean": 576112,
+          "pytorch_quantized": 37756,
+          "rtl_rational": 37755
+        },
+        {
+          "mean": 576173,
+          "pytorch_quantized": 37760,
+          "rtl_rational": 37759
+        },
+        {
+          "mean": 576463,
+          "pytorch_quantized": 37778,
+          "rtl_rational": 37779
+        },
+        {
+          "mean": 576524,
+          "pytorch_quantized": 37782,
+          "rtl_rational": 37783
+        },
+        {
+          "mean": 577348,
+          "pytorch_quantized": 37836,
+          "rtl_rational": 37837
+        },
+        {
+          "mean": 577821,
+          "pytorch_quantized": 37868,
+          "rtl_rational": 37867
+        },
+        {
+          "mean": 578706,
+          "pytorch_quantized": 37926,
+          "rtl_rational": 37925
+        },
+        {
+          "mean": 579057,
+          "pytorch_quantized": 37948,
+          "rtl_rational": 37949
+        },
+        {
+          "mean": 579530,
+          "pytorch_quantized": 37980,
+          "rtl_rational": 37979
+        },
+        {
+          "mean": 580705,
+          "pytorch_quantized": 38056,
+          "rtl_rational": 38057
+        },
+        {
+          "mean": 581590,
+          "pytorch_quantized": 38114,
+          "rtl_rational": 38115
+        },
+        {
+          "mean": 582063,
+          "pytorch_quantized": 38146,
+          "rtl_rational": 38145
+        },
+        {
+          "mean": 582414,
+          "pytorch_quantized": 38168,
+          "rtl_rational": 38169
+        },
+        {
+          "mean": 582887,
+          "pytorch_quantized": 38200,
+          "rtl_rational": 38199
+        },
+        {
+          "mean": 582948,
+          "pytorch_quantized": 38204,
+          "rtl_rational": 38203
+        },
+        {
+          "mean": 583772,
+          "pytorch_quantized": 38258,
+          "rtl_rational": 38257
+        },
+        {
+          "mean": 584062,
+          "pytorch_quantized": 38276,
+          "rtl_rational": 38277
+        },
+        {
+          "mean": 584123,
+          "pytorch_quantized": 38280,
+          "rtl_rational": 38281
+        },
+        {
+          "mean": 584947,
+          "pytorch_quantized": 38334,
+          "rtl_rational": 38335
+        },
+        {
+          "mean": 585420,
+          "pytorch_quantized": 38366,
+          "rtl_rational": 38365
+        },
+        {
+          "mean": 585832,
+          "pytorch_quantized": 38392,
+          "rtl_rational": 38393
+        },
+        {
+          "mean": 586305,
+          "pytorch_quantized": 38424,
+          "rtl_rational": 38423
+        },
+        {
+          "mean": 586656,
+          "pytorch_quantized": 38446,
+          "rtl_rational": 38447
+        },
+        {
+          "mean": 587129,
+          "pytorch_quantized": 38478,
+          "rtl_rational": 38477
+        },
+        {
+          "mean": 588304,
+          "pytorch_quantized": 38554,
+          "rtl_rational": 38555
+        },
+        {
+          "mean": 588365,
+          "pytorch_quantized": 38558,
+          "rtl_rational": 38559
+        },
+        {
+          "mean": 589189,
+          "pytorch_quantized": 38612,
+          "rtl_rational": 38613
+        },
+        {
+          "mean": 589662,
+          "pytorch_quantized": 38644,
+          "rtl_rational": 38643
+        },
+        {
+          "mean": 590547,
+          "pytorch_quantized": 38702,
+          "rtl_rational": 38701
+        },
+        {
+          "mean": 590898,
+          "pytorch_quantized": 38724,
+          "rtl_rational": 38725
+        },
+        {
+          "mean": 591371,
+          "pytorch_quantized": 38756,
+          "rtl_rational": 38755
+        },
+        {
+          "mean": 592546,
+          "pytorch_quantized": 38832,
+          "rtl_rational": 38833
+        },
+        {
+          "mean": 593431,
+          "pytorch_quantized": 38890,
+          "rtl_rational": 38891
+        },
+        {
+          "mean": 593904,
+          "pytorch_quantized": 38922,
+          "rtl_rational": 38921
+        },
+        {
+          "mean": 594255,
+          "pytorch_quantized": 38944,
+          "rtl_rational": 38945
+        },
+        {
+          "mean": 594728,
+          "pytorch_quantized": 38976,
+          "rtl_rational": 38975
+        },
+        {
+          "mean": 594789,
+          "pytorch_quantized": 38980,
+          "rtl_rational": 38979
+        },
+        {
+          "mean": 595613,
+          "pytorch_quantized": 39034,
+          "rtl_rational": 39033
+        },
+        {
+          "mean": 595903,
+          "pytorch_quantized": 39052,
+          "rtl_rational": 39053
+        },
+        {
+          "mean": 595964,
+          "pytorch_quantized": 39056,
+          "rtl_rational": 39057
+        },
+        {
+          "mean": 596788,
+          "pytorch_quantized": 39110,
+          "rtl_rational": 39111
+        },
+        {
+          "mean": 597261,
+          "pytorch_quantized": 39142,
+          "rtl_rational": 39141
+        },
+        {
+          "mean": 597673,
+          "pytorch_quantized": 39168,
+          "rtl_rational": 39169
+        },
+        {
+          "mean": 598146,
+          "pytorch_quantized": 39200,
+          "rtl_rational": 39199
+        },
+        {
+          "mean": 598497,
+          "pytorch_quantized": 39222,
+          "rtl_rational": 39223
+        },
+        {
+          "mean": 598970,
+          "pytorch_quantized": 39254,
+          "rtl_rational": 39253
+        },
+        {
+          "mean": 600145,
+          "pytorch_quantized": 39330,
+          "rtl_rational": 39331
+        },
+        {
+          "mean": 600206,
+          "pytorch_quantized": 39334,
+          "rtl_rational": 39335
+        },
+        {
+          "mean": 601030,
+          "pytorch_quantized": 39388,
+          "rtl_rational": 39389
+        },
+        {
+          "mean": 601503,
+          "pytorch_quantized": 39420,
+          "rtl_rational": 39419
+        },
+        {
+          "mean": 602327,
+          "pytorch_quantized": 39474,
+          "rtl_rational": 39473
+        },
+        {
+          "mean": 602388,
+          "pytorch_quantized": 39478,
+          "rtl_rational": 39477
+        },
+        {
+          "mean": 602739,
+          "pytorch_quantized": 39500,
+          "rtl_rational": 39501
+        },
+        {
+          "mean": 603212,
+          "pytorch_quantized": 39532,
+          "rtl_rational": 39531
+        },
+        {
+          "mean": 603563,
+          "pytorch_quantized": 39554,
+          "rtl_rational": 39555
+        },
+        {
+          "mean": 604387,
+          "pytorch_quantized": 39608,
+          "rtl_rational": 39609
+        },
+        {
+          "mean": 605272,
+          "pytorch_quantized": 39666,
+          "rtl_rational": 39667
+        },
+        {
+          "mean": 605745,
+          "pytorch_quantized": 39698,
+          "rtl_rational": 39697
+        },
+        {
+          "mean": 606569,
+          "pytorch_quantized": 39752,
+          "rtl_rational": 39751
+        },
+        {
+          "mean": 606630,
+          "pytorch_quantized": 39756,
+          "rtl_rational": 39755
+        },
+        {
+          "mean": 607744,
+          "pytorch_quantized": 39828,
+          "rtl_rational": 39829
+        },
+        {
+          "mean": 607805,
+          "pytorch_quantized": 39832,
+          "rtl_rational": 39833
+        },
+        {
+          "mean": 608629,
+          "pytorch_quantized": 39886,
+          "rtl_rational": 39887
+        },
+        {
+          "mean": 609102,
+          "pytorch_quantized": 39918,
+          "rtl_rational": 39917
+        },
+        {
+          "mean": 609987,
+          "pytorch_quantized": 39976,
+          "rtl_rational": 39975
+        },
+        {
+          "mean": 610338,
+          "pytorch_quantized": 39998,
+          "rtl_rational": 39999
+        },
+        {
+          "mean": 610811,
+          "pytorch_quantized": 40030,
+          "rtl_rational": 40029
+        },
+        {
+          "mean": 611635,
+          "pytorch_quantized": 40084,
+          "rtl_rational": 40083
+        },
+        {
+          "mean": 611986,
+          "pytorch_quantized": 40106,
+          "rtl_rational": 40107
+        },
+        {
+          "mean": 612047,
+          "pytorch_quantized": 40110,
+          "rtl_rational": 40111
+        },
+        {
+          "mean": 612871,
+          "pytorch_quantized": 40164,
+          "rtl_rational": 40165
+        },
+        {
+          "mean": 613344,
+          "pytorch_quantized": 40196,
+          "rtl_rational": 40195
+        },
+        {
+          "mean": 614168,
+          "pytorch_quantized": 40250,
+          "rtl_rational": 40249
+        },
+        {
+          "mean": 614229,
+          "pytorch_quantized": 40254,
+          "rtl_rational": 40253
+        },
+        {
+          "mean": 614580,
+          "pytorch_quantized": 40276,
+          "rtl_rational": 40277
+        },
+        {
+          "mean": 615053,
+          "pytorch_quantized": 40308,
+          "rtl_rational": 40307
+        },
+        {
+          "mean": 615343,
+          "pytorch_quantized": 40326,
+          "rtl_rational": 40327
+        },
+        {
+          "mean": 615404,
+          "pytorch_quantized": 40330,
+          "rtl_rational": 40331
+        },
+        {
+          "mean": 616228,
+          "pytorch_quantized": 40384,
+          "rtl_rational": 40385
+        },
+        {
+          "mean": 617113,
+          "pytorch_quantized": 40442,
+          "rtl_rational": 40443
+        },
+        {
+          "mean": 617586,
+          "pytorch_quantized": 40474,
+          "rtl_rational": 40473
+        },
+        {
+          "mean": 618410,
+          "pytorch_quantized": 40528,
+          "rtl_rational": 40527
+        },
+        {
+          "mean": 618471,
+          "pytorch_quantized": 40532,
+          "rtl_rational": 40531
+        },
+        {
+          "mean": 619585,
+          "pytorch_quantized": 40604,
+          "rtl_rational": 40605
+        },
+        {
+          "mean": 619646,
+          "pytorch_quantized": 40608,
+          "rtl_rational": 40609
+        },
+        {
+          "mean": 620470,
+          "pytorch_quantized": 40662,
+          "rtl_rational": 40663
+        },
+        {
+          "mean": 620943,
+          "pytorch_quantized": 40694,
+          "rtl_rational": 40693
+        },
+        {
+          "mean": 621828,
+          "pytorch_quantized": 40752,
+          "rtl_rational": 40751
+        },
+        {
+          "mean": 622179,
+          "pytorch_quantized": 40774,
+          "rtl_rational": 40775
+        },
+        {
+          "mean": 622652,
+          "pytorch_quantized": 40806,
+          "rtl_rational": 40805
+        },
+        {
+          "mean": 622713,
+          "pytorch_quantized": 40810,
+          "rtl_rational": 40809
+        },
+        {
+          "mean": 623476,
+          "pytorch_quantized": 40860,
+          "rtl_rational": 40859
+        },
+        {
+          "mean": 623827,
+          "pytorch_quantized": 40882,
+          "rtl_rational": 40883
+        },
+        {
+          "mean": 623888,
+          "pytorch_quantized": 40886,
+          "rtl_rational": 40887
+        },
+        {
+          "mean": 624712,
+          "pytorch_quantized": 40940,
+          "rtl_rational": 40941
+        },
+        {
+          "mean": 625185,
+          "pytorch_quantized": 40972,
+          "rtl_rational": 40971
+        },
+        {
+          "mean": 626009,
+          "pytorch_quantized": 41026,
+          "rtl_rational": 41025
+        },
+        {
+          "mean": 626070,
+          "pytorch_quantized": 41030,
+          "rtl_rational": 41029
+        },
+        {
+          "mean": 626421,
+          "pytorch_quantized": 41052,
+          "rtl_rational": 41053
+        },
+        {
+          "mean": 626894,
+          "pytorch_quantized": 41084,
+          "rtl_rational": 41083
+        },
+        {
+          "mean": 627184,
+          "pytorch_quantized": 41102,
+          "rtl_rational": 41103
+        },
+        {
+          "mean": 627245,
+          "pytorch_quantized": 41106,
+          "rtl_rational": 41107
+        },
+        {
+          "mean": 628069,
+          "pytorch_quantized": 41160,
+          "rtl_rational": 41161
+        },
+        {
+          "mean": 628542,
+          "pytorch_quantized": 41192,
+          "rtl_rational": 41191
+        },
+        {
+          "mean": 628954,
+          "pytorch_quantized": 41218,
+          "rtl_rational": 41219
+        },
+        {
+          "mean": 629427,
+          "pytorch_quantized": 41250,
+          "rtl_rational": 41249
+        },
+        {
+          "mean": 630251,
+          "pytorch_quantized": 41304,
+          "rtl_rational": 41303
+        },
+        {
+          "mean": 630312,
+          "pytorch_quantized": 41308,
+          "rtl_rational": 41307
+        },
+        {
+          "mean": 631426,
+          "pytorch_quantized": 41380,
+          "rtl_rational": 41381
+        },
+        {
+          "mean": 631487,
+          "pytorch_quantized": 41384,
+          "rtl_rational": 41385
+        },
+        {
+          "mean": 632311,
+          "pytorch_quantized": 41438,
+          "rtl_rational": 41439
+        },
+        {
+          "mean": 632784,
+          "pytorch_quantized": 41470,
+          "rtl_rational": 41469
+        },
+        {
+          "mean": 633669,
+          "pytorch_quantized": 41528,
+          "rtl_rational": 41527
+        },
+        {
+          "mean": 634020,
+          "pytorch_quantized": 41550,
+          "rtl_rational": 41551
+        },
+        {
+          "mean": 634493,
+          "pytorch_quantized": 41582,
+          "rtl_rational": 41581
+        },
+        {
+          "mean": 634554,
+          "pytorch_quantized": 41586,
+          "rtl_rational": 41585
+        },
+        {
+          "mean": 634844,
+          "pytorch_quantized": 41604,
+          "rtl_rational": 41605
+        },
+        {
+          "mean": 635317,
+          "pytorch_quantized": 41636,
+          "rtl_rational": 41635
+        },
+        {
+          "mean": 635668,
+          "pytorch_quantized": 41658,
+          "rtl_rational": 41659
+        },
+        {
+          "mean": 635729,
+          "pytorch_quantized": 41662,
+          "rtl_rational": 41663
+        },
+        {
+          "mean": 636553,
+          "pytorch_quantized": 41716,
+          "rtl_rational": 41717
+        },
+        {
+          "mean": 637026,
+          "pytorch_quantized": 41748,
+          "rtl_rational": 41747
+        },
+        {
+          "mean": 637850,
+          "pytorch_quantized": 41802,
+          "rtl_rational": 41801
+        },
+        {
+          "mean": 637911,
+          "pytorch_quantized": 41806,
+          "rtl_rational": 41805
+        },
+        {
+          "mean": 638262,
+          "pytorch_quantized": 41828,
+          "rtl_rational": 41829
+        },
+        {
+          "mean": 639025,
+          "pytorch_quantized": 41878,
+          "rtl_rational": 41879
+        },
+        {
+          "mean": 639086,
+          "pytorch_quantized": 41882,
+          "rtl_rational": 41883
+        },
+        {
+          "mean": 639910,
+          "pytorch_quantized": 41936,
+          "rtl_rational": 41937
+        },
+        {
+          "mean": 640383,
+          "pytorch_quantized": 41968,
+          "rtl_rational": 41967
+        },
+        {
+          "mean": 640795,
+          "pytorch_quantized": 41994,
+          "rtl_rational": 41995
+        },
+        {
+          "mean": 641268,
+          "pytorch_quantized": 42026,
+          "rtl_rational": 42025
+        },
+        {
+          "mean": 642092,
+          "pytorch_quantized": 42080,
+          "rtl_rational": 42079
+        },
+        {
+          "mean": 642153,
+          "pytorch_quantized": 42084,
+          "rtl_rational": 42083
+        },
+        {
+          "mean": 643267,
+          "pytorch_quantized": 42156,
+          "rtl_rational": 42157
+        },
+        {
+          "mean": 643328,
+          "pytorch_quantized": 42160,
+          "rtl_rational": 42161
+        },
+        {
+          "mean": 644152,
+          "pytorch_quantized": 42214,
+          "rtl_rational": 42215
+        },
+        {
+          "mean": 644625,
+          "pytorch_quantized": 42246,
+          "rtl_rational": 42245
+        },
+        {
+          "mean": 645510,
+          "pytorch_quantized": 42304,
+          "rtl_rational": 42303
+        },
+        {
+          "mean": 646334,
+          "pytorch_quantized": 42358,
+          "rtl_rational": 42357
+        },
+        {
+          "mean": 646395,
+          "pytorch_quantized": 42362,
+          "rtl_rational": 42361
+        },
+        {
+          "mean": 646685,
+          "pytorch_quantized": 42380,
+          "rtl_rational": 42381
+        },
+        {
+          "mean": 647158,
+          "pytorch_quantized": 42412,
+          "rtl_rational": 42411
+        },
+        {
+          "mean": 647509,
+          "pytorch_quantized": 42434,
+          "rtl_rational": 42435
+        },
+        {
+          "mean": 648394,
+          "pytorch_quantized": 42492,
+          "rtl_rational": 42493
+        },
+        {
+          "mean": 648867,
+          "pytorch_quantized": 42524,
+          "rtl_rational": 42523
+        },
+        {
+          "mean": 649691,
+          "pytorch_quantized": 42578,
+          "rtl_rational": 42577
+        },
+        {
+          "mean": 649752,
+          "pytorch_quantized": 42582,
+          "rtl_rational": 42581
+        },
+        {
+          "mean": 650103,
+          "pytorch_quantized": 42604,
+          "rtl_rational": 42605
+        },
+        {
+          "mean": 650866,
+          "pytorch_quantized": 42654,
+          "rtl_rational": 42655
+        },
+        {
+          "mean": 650927,
+          "pytorch_quantized": 42658,
+          "rtl_rational": 42659
+        },
+        {
+          "mean": 651400,
+          "pytorch_quantized": 42690,
+          "rtl_rational": 42689
+        },
+        {
+          "mean": 651751,
+          "pytorch_quantized": 42712,
+          "rtl_rational": 42713
+        },
+        {
+          "mean": 652224,
+          "pytorch_quantized": 42744,
+          "rtl_rational": 42743
+        },
+        {
+          "mean": 652636,
+          "pytorch_quantized": 42770,
+          "rtl_rational": 42771
+        },
+        {
+          "mean": 653109,
+          "pytorch_quantized": 42802,
+          "rtl_rational": 42801
+        },
+        {
+          "mean": 653933,
+          "pytorch_quantized": 42856,
+          "rtl_rational": 42855
+        },
+        {
+          "mean": 653994,
+          "pytorch_quantized": 42860,
+          "rtl_rational": 42859
+        },
+        {
+          "mean": 654757,
+          "pytorch_quantized": 42910,
+          "rtl_rational": 42909
+        },
+        {
+          "mean": 655108,
+          "pytorch_quantized": 42932,
+          "rtl_rational": 42933
+        },
+        {
+          "mean": 655169,
+          "pytorch_quantized": 42936,
+          "rtl_rational": 42937
+        },
+        {
+          "mean": 655993,
+          "pytorch_quantized": 42990,
+          "rtl_rational": 42991
+        },
+        {
+          "mean": 656466,
+          "pytorch_quantized": 43022,
+          "rtl_rational": 43021
+        },
+        {
+          "mean": 657351,
+          "pytorch_quantized": 43080,
+          "rtl_rational": 43079
+        },
+        {
+          "mean": 658175,
+          "pytorch_quantized": 43134,
+          "rtl_rational": 43133
+        },
+        {
+          "mean": 658526,
+          "pytorch_quantized": 43156,
+          "rtl_rational": 43157
+        },
+        {
+          "mean": 658999,
+          "pytorch_quantized": 43188,
+          "rtl_rational": 43187
+        },
+        {
+          "mean": 659350,
+          "pytorch_quantized": 43210,
+          "rtl_rational": 43211
+        },
+        {
+          "mean": 660235,
+          "pytorch_quantized": 43268,
+          "rtl_rational": 43269
+        },
+        {
+          "mean": 660708,
+          "pytorch_quantized": 43300,
+          "rtl_rational": 43299
+        },
+        {
+          "mean": 661532,
+          "pytorch_quantized": 43354,
+          "rtl_rational": 43353
+        },
+        {
+          "mean": 661593,
+          "pytorch_quantized": 43358,
+          "rtl_rational": 43357
+        },
+        {
+          "mean": 661944,
+          "pytorch_quantized": 43380,
+          "rtl_rational": 43381
+        },
+        {
+          "mean": 662707,
+          "pytorch_quantized": 43430,
+          "rtl_rational": 43431
+        },
+        {
+          "mean": 662768,
+          "pytorch_quantized": 43434,
+          "rtl_rational": 43435
+        },
+        {
+          "mean": 663241,
+          "pytorch_quantized": 43466,
+          "rtl_rational": 43465
+        },
+        {
+          "mean": 663592,
+          "pytorch_quantized": 43488,
+          "rtl_rational": 43489
+        },
+        {
+          "mean": 664065,
+          "pytorch_quantized": 43520,
+          "rtl_rational": 43519
+        },
+        {
+          "mean": 664477,
+          "pytorch_quantized": 43546,
+          "rtl_rational": 43547
+        },
+        {
+          "mean": 664950,
+          "pytorch_quantized": 43578,
+          "rtl_rational": 43577
+        },
+        {
+          "mean": 665774,
+          "pytorch_quantized": 43632,
+          "rtl_rational": 43631
+        },
+        {
+          "mean": 665835,
+          "pytorch_quantized": 43636,
+          "rtl_rational": 43635
+        },
+        {
+          "mean": 666125,
+          "pytorch_quantized": 43654,
+          "rtl_rational": 43655
+        },
+        {
+          "mean": 666598,
+          "pytorch_quantized": 43686,
+          "rtl_rational": 43685
+        },
+        {
+          "mean": 666949,
+          "pytorch_quantized": 43708,
+          "rtl_rational": 43709
+        },
+        {
+          "mean": 667010,
+          "pytorch_quantized": 43712,
+          "rtl_rational": 43713
+        },
+        {
+          "mean": 667834,
+          "pytorch_quantized": 43766,
+          "rtl_rational": 43767
+        },
+        {
+          "mean": 668307,
+          "pytorch_quantized": 43798,
+          "rtl_rational": 43797
+        },
+        {
+          "mean": 669192,
+          "pytorch_quantized": 43856,
+          "rtl_rational": 43855
+        },
+        {
+          "mean": 670367,
+          "pytorch_quantized": 43932,
+          "rtl_rational": 43933
+        },
+        {
+          "mean": 670840,
+          "pytorch_quantized": 43964,
+          "rtl_rational": 43963
+        },
+        {
+          "mean": 671191,
+          "pytorch_quantized": 43986,
+          "rtl_rational": 43987
+        },
+        {
+          "mean": 672076,
+          "pytorch_quantized": 44044,
+          "rtl_rational": 44045
+        },
+        {
+          "mean": 672549,
+          "pytorch_quantized": 44076,
+          "rtl_rational": 44075
+        },
+        {
+          "mean": 673373,
+          "pytorch_quantized": 44130,
+          "rtl_rational": 44129
+        },
+        {
+          "mean": 673434,
+          "pytorch_quantized": 44134,
+          "rtl_rational": 44133
+        },
+        {
+          "mean": 674548,
+          "pytorch_quantized": 44206,
+          "rtl_rational": 44207
+        },
+        {
+          "mean": 674609,
+          "pytorch_quantized": 44210,
+          "rtl_rational": 44211
+        },
+        {
+          "mean": 675082,
+          "pytorch_quantized": 44242,
+          "rtl_rational": 44241
+        },
+        {
+          "mean": 675433,
+          "pytorch_quantized": 44264,
+          "rtl_rational": 44265
+        },
+        {
+          "mean": 675906,
+          "pytorch_quantized": 44296,
+          "rtl_rational": 44295
+        },
+        {
+          "mean": 676318,
+          "pytorch_quantized": 44322,
+          "rtl_rational": 44323
+        },
+        {
+          "mean": 676791,
+          "pytorch_quantized": 44354,
+          "rtl_rational": 44353
+        },
+        {
+          "mean": 677615,
+          "pytorch_quantized": 44408,
+          "rtl_rational": 44407
+        },
+        {
+          "mean": 677676,
+          "pytorch_quantized": 44412,
+          "rtl_rational": 44411
+        },
+        {
+          "mean": 677966,
+          "pytorch_quantized": 44430,
+          "rtl_rational": 44431
+        },
+        {
+          "mean": 678439,
+          "pytorch_quantized": 44462,
+          "rtl_rational": 44461
+        },
+        {
+          "mean": 678790,
+          "pytorch_quantized": 44484,
+          "rtl_rational": 44485
+        },
+        {
+          "mean": 678851,
+          "pytorch_quantized": 44488,
+          "rtl_rational": 44489
+        },
+        {
+          "mean": 679675,
+          "pytorch_quantized": 44542,
+          "rtl_rational": 44543
+        },
+        {
+          "mean": 680148,
+          "pytorch_quantized": 44574,
+          "rtl_rational": 44573
+        },
+        {
+          "mean": 681033,
+          "pytorch_quantized": 44632,
+          "rtl_rational": 44631
+        },
+        {
+          "mean": 682208,
+          "pytorch_quantized": 44708,
+          "rtl_rational": 44709
+        },
+        {
+          "mean": 682681,
+          "pytorch_quantized": 44740,
+          "rtl_rational": 44739
+        },
+        {
+          "mean": 683032,
+          "pytorch_quantized": 44762,
+          "rtl_rational": 44763
+        },
+        {
+          "mean": 683917,
+          "pytorch_quantized": 44820,
+          "rtl_rational": 44821
+        },
+        {
+          "mean": 684390,
+          "pytorch_quantized": 44852,
+          "rtl_rational": 44851
+        },
+        {
+          "mean": 685214,
+          "pytorch_quantized": 44906,
+          "rtl_rational": 44905
+        },
+        {
+          "mean": 685275,
+          "pytorch_quantized": 44910,
+          "rtl_rational": 44909
+        },
+        {
+          "mean": 685565,
+          "pytorch_quantized": 44928,
+          "rtl_rational": 44929
+        },
+        {
+          "mean": 686450,
+          "pytorch_quantized": 44986,
+          "rtl_rational": 44987
+        },
+        {
+          "mean": 686923,
+          "pytorch_quantized": 45018,
+          "rtl_rational": 45017
+        },
+        {
+          "mean": 687274,
+          "pytorch_quantized": 45040,
+          "rtl_rational": 45041
+        },
+        {
+          "mean": 687747,
+          "pytorch_quantized": 45072,
+          "rtl_rational": 45071
+        },
+        {
+          "mean": 688159,
+          "pytorch_quantized": 45098,
+          "rtl_rational": 45099
+        },
+        {
+          "mean": 688632,
+          "pytorch_quantized": 45130,
+          "rtl_rational": 45129
+        },
+        {
+          "mean": 689456,
+          "pytorch_quantized": 45184,
+          "rtl_rational": 45183
+        },
+        {
+          "mean": 689807,
+          "pytorch_quantized": 45206,
+          "rtl_rational": 45207
+        },
+        {
+          "mean": 690280,
+          "pytorch_quantized": 45238,
+          "rtl_rational": 45237
+        },
+        {
+          "mean": 690631,
+          "pytorch_quantized": 45260,
+          "rtl_rational": 45261
+        },
+        {
+          "mean": 690692,
+          "pytorch_quantized": 45264,
+          "rtl_rational": 45265
+        },
+        {
+          "mean": 691516,
+          "pytorch_quantized": 45318,
+          "rtl_rational": 45319
+        },
+        {
+          "mean": 691989,
+          "pytorch_quantized": 45350,
+          "rtl_rational": 45349
+        },
+        {
+          "mean": 692813,
+          "pytorch_quantized": 45404,
+          "rtl_rational": 45403
+        },
+        {
+          "mean": 692874,
+          "pytorch_quantized": 45408,
+          "rtl_rational": 45407
+        },
+        {
+          "mean": 694049,
+          "pytorch_quantized": 45484,
+          "rtl_rational": 45485
+        },
+        {
+          "mean": 694522,
+          "pytorch_quantized": 45516,
+          "rtl_rational": 45515
+        },
+        {
+          "mean": 694873,
+          "pytorch_quantized": 45538,
+          "rtl_rational": 45539
+        },
+        {
+          "mean": 695758,
+          "pytorch_quantized": 45596,
+          "rtl_rational": 45597
+        },
+        {
+          "mean": 696231,
+          "pytorch_quantized": 45628,
+          "rtl_rational": 45627
+        },
+        {
+          "mean": 697055,
+          "pytorch_quantized": 45682,
+          "rtl_rational": 45681
+        },
+        {
+          "mean": 697116,
+          "pytorch_quantized": 45686,
+          "rtl_rational": 45685
+        },
+        {
+          "mean": 697406,
+          "pytorch_quantized": 45704,
+          "rtl_rational": 45705
+        },
+        {
+          "mean": 698291,
+          "pytorch_quantized": 45762,
+          "rtl_rational": 45763
+        },
+        {
+          "mean": 698764,
+          "pytorch_quantized": 45794,
+          "rtl_rational": 45793
+        },
+        {
+          "mean": 699115,
+          "pytorch_quantized": 45816,
+          "rtl_rational": 45817
+        },
+        {
+          "mean": 699588,
+          "pytorch_quantized": 45848,
+          "rtl_rational": 45847
+        },
+        {
+          "mean": 700473,
+          "pytorch_quantized": 45906,
+          "rtl_rational": 45905
+        },
+        {
+          "mean": 701648,
+          "pytorch_quantized": 45982,
+          "rtl_rational": 45983
+        },
+        {
+          "mean": 702121,
+          "pytorch_quantized": 46014,
+          "rtl_rational": 46013
+        },
+        {
+          "mean": 702472,
+          "pytorch_quantized": 46036,
+          "rtl_rational": 46037
+        },
+        {
+          "mean": 702533,
+          "pytorch_quantized": 46040,
+          "rtl_rational": 46041
+        },
+        {
+          "mean": 703006,
+          "pytorch_quantized": 46072,
+          "rtl_rational": 46071
+        },
+        {
+          "mean": 703357,
+          "pytorch_quantized": 46094,
+          "rtl_rational": 46095
+        },
+        {
+          "mean": 703830,
+          "pytorch_quantized": 46126,
+          "rtl_rational": 46125
+        },
+        {
+          "mean": 704654,
+          "pytorch_quantized": 46180,
+          "rtl_rational": 46179
+        },
+        {
+          "mean": 704715,
+          "pytorch_quantized": 46184,
+          "rtl_rational": 46183
+        },
+        {
+          "mean": 705890,
+          "pytorch_quantized": 46260,
+          "rtl_rational": 46261
+        },
+        {
+          "mean": 706363,
+          "pytorch_quantized": 46292,
+          "rtl_rational": 46291
+        },
+        {
+          "mean": 706714,
+          "pytorch_quantized": 46314,
+          "rtl_rational": 46315
+        },
+        {
+          "mean": 707599,
+          "pytorch_quantized": 46372,
+          "rtl_rational": 46373
+        },
+        {
+          "mean": 708072,
+          "pytorch_quantized": 46404,
+          "rtl_rational": 46403
+        },
+        {
+          "mean": 708896,
+          "pytorch_quantized": 46458,
+          "rtl_rational": 46457
+        },
+        {
+          "mean": 708957,
+          "pytorch_quantized": 46462,
+          "rtl_rational": 46461
+        },
+        {
+          "mean": 709247,
+          "pytorch_quantized": 46480,
+          "rtl_rational": 46481
+        },
+        {
+          "mean": 710132,
+          "pytorch_quantized": 46538,
+          "rtl_rational": 46539
+        },
+        {
+          "mean": 710605,
+          "pytorch_quantized": 46570,
+          "rtl_rational": 46569
+        },
+        {
+          "mean": 710956,
+          "pytorch_quantized": 46592,
+          "rtl_rational": 46593
+        },
+        {
+          "mean": 711429,
+          "pytorch_quantized": 46624,
+          "rtl_rational": 46623
+        },
+        {
+          "mean": 712314,
+          "pytorch_quantized": 46682,
+          "rtl_rational": 46681
+        },
+        {
+          "mean": 713489,
+          "pytorch_quantized": 46758,
+          "rtl_rational": 46759
+        },
+        {
+          "mean": 713962,
+          "pytorch_quantized": 46790,
+          "rtl_rational": 46789
+        },
+        {
+          "mean": 714313,
+          "pytorch_quantized": 46812,
+          "rtl_rational": 46813
+        },
+        {
+          "mean": 714374,
+          "pytorch_quantized": 46816,
+          "rtl_rational": 46817
+        },
+        {
+          "mean": 714847,
+          "pytorch_quantized": 46848,
+          "rtl_rational": 46847
+        },
+        {
+          "mean": 715198,
+          "pytorch_quantized": 46870,
+          "rtl_rational": 46871
+        },
+        {
+          "mean": 715671,
+          "pytorch_quantized": 46902,
+          "rtl_rational": 46901
+        },
+        {
+          "mean": 716495,
+          "pytorch_quantized": 46956,
+          "rtl_rational": 46955
+        },
+        {
+          "mean": 716556,
+          "pytorch_quantized": 46960,
+          "rtl_rational": 46959
+        },
+        {
+          "mean": 716846,
+          "pytorch_quantized": 46978,
+          "rtl_rational": 46979
+        },
+        {
+          "mean": 716907,
+          "pytorch_quantized": 46982,
+          "rtl_rational": 46983
+        },
+        {
+          "mean": 717731,
+          "pytorch_quantized": 47036,
+          "rtl_rational": 47037
+        },
+        {
+          "mean": 718204,
+          "pytorch_quantized": 47068,
+          "rtl_rational": 47067
+        },
+        {
+          "mean": 718555,
+          "pytorch_quantized": 47090,
+          "rtl_rational": 47091
+        },
+        {
+          "mean": 719028,
+          "pytorch_quantized": 47122,
+          "rtl_rational": 47121
+        },
+        {
+          "mean": 719440,
+          "pytorch_quantized": 47148,
+          "rtl_rational": 47149
+        },
+        {
+          "mean": 719913,
+          "pytorch_quantized": 47180,
+          "rtl_rational": 47179
+        },
+        {
+          "mean": 721088,
+          "pytorch_quantized": 47256,
+          "rtl_rational": 47257
+        },
+        {
+          "mean": 721973,
+          "pytorch_quantized": 47314,
+          "rtl_rational": 47315
+        },
+        {
+          "mean": 722446,
+          "pytorch_quantized": 47346,
+          "rtl_rational": 47345
+        },
+        {
+          "mean": 722797,
+          "pytorch_quantized": 47368,
+          "rtl_rational": 47369
+        },
+        {
+          "mean": 723270,
+          "pytorch_quantized": 47400,
+          "rtl_rational": 47399
+        },
+        {
+          "mean": 724155,
+          "pytorch_quantized": 47458,
+          "rtl_rational": 47457
+        },
+        {
+          "mean": 725330,
+          "pytorch_quantized": 47534,
+          "rtl_rational": 47535
+        },
+        {
+          "mean": 725803,
+          "pytorch_quantized": 47566,
+          "rtl_rational": 47565
+        },
+        {
+          "mean": 726215,
+          "pytorch_quantized": 47592,
+          "rtl_rational": 47593
+        },
+        {
+          "mean": 726688,
+          "pytorch_quantized": 47624,
+          "rtl_rational": 47623
+        },
+        {
+          "mean": 727039,
+          "pytorch_quantized": 47646,
+          "rtl_rational": 47647
+        },
+        {
+          "mean": 727512,
+          "pytorch_quantized": 47678,
+          "rtl_rational": 47677
+        },
+        {
+          "mean": 728336,
+          "pytorch_quantized": 47732,
+          "rtl_rational": 47731
+        },
+        {
+          "mean": 728397,
+          "pytorch_quantized": 47736,
+          "rtl_rational": 47735
+        },
+        {
+          "mean": 728687,
+          "pytorch_quantized": 47754,
+          "rtl_rational": 47755
+        },
+        {
+          "mean": 728748,
+          "pytorch_quantized": 47758,
+          "rtl_rational": 47759
+        },
+        {
+          "mean": 729572,
+          "pytorch_quantized": 47812,
+          "rtl_rational": 47813
+        },
+        {
+          "mean": 730045,
+          "pytorch_quantized": 47844,
+          "rtl_rational": 47843
+        },
+        {
+          "mean": 730396,
+          "pytorch_quantized": 47866,
+          "rtl_rational": 47867
+        },
+        {
+          "mean": 730869,
+          "pytorch_quantized": 47898,
+          "rtl_rational": 47897
+        },
+        {
+          "mean": 731281,
+          "pytorch_quantized": 47924,
+          "rtl_rational": 47925
+        },
+        {
+          "mean": 731754,
+          "pytorch_quantized": 47956,
+          "rtl_rational": 47955
+        },
+        {
+          "mean": 732929,
+          "pytorch_quantized": 48032,
+          "rtl_rational": 48033
+        },
+        {
+          "mean": 733814,
+          "pytorch_quantized": 48090,
+          "rtl_rational": 48091
+        },
+        {
+          "mean": 734287,
+          "pytorch_quantized": 48122,
+          "rtl_rational": 48121
+        },
+        {
+          "mean": 734638,
+          "pytorch_quantized": 48144,
+          "rtl_rational": 48145
+        },
+        {
+          "mean": 735111,
+          "pytorch_quantized": 48176,
+          "rtl_rational": 48175
+        },
+        {
+          "mean": 735996,
+          "pytorch_quantized": 48234,
+          "rtl_rational": 48233
+        },
+        {
+          "mean": 736347,
+          "pytorch_quantized": 48256,
+          "rtl_rational": 48257
+        },
+        {
+          "mean": 737171,
+          "pytorch_quantized": 48310,
+          "rtl_rational": 48311
+        },
+        {
+          "mean": 737644,
+          "pytorch_quantized": 48342,
+          "rtl_rational": 48341
+        },
+        {
+          "mean": 738529,
+          "pytorch_quantized": 48400,
+          "rtl_rational": 48399
+        },
+        {
+          "mean": 738880,
+          "pytorch_quantized": 48422,
+          "rtl_rational": 48423
+        },
+        {
+          "mean": 739353,
+          "pytorch_quantized": 48454,
+          "rtl_rational": 48453
+        },
+        {
+          "mean": 740177,
+          "pytorch_quantized": 48508,
+          "rtl_rational": 48507
+        },
+        {
+          "mean": 740238,
+          "pytorch_quantized": 48512,
+          "rtl_rational": 48511
+        },
+        {
+          "mean": 740528,
+          "pytorch_quantized": 48530,
+          "rtl_rational": 48531
+        },
+        {
+          "mean": 740589,
+          "pytorch_quantized": 48534,
+          "rtl_rational": 48535
+        },
+        {
+          "mean": 741413,
+          "pytorch_quantized": 48588,
+          "rtl_rational": 48589
+        },
+        {
+          "mean": 741886,
+          "pytorch_quantized": 48620,
+          "rtl_rational": 48619
+        },
+        {
+          "mean": 742237,
+          "pytorch_quantized": 48642,
+          "rtl_rational": 48643
+        },
+        {
+          "mean": 742710,
+          "pytorch_quantized": 48674,
+          "rtl_rational": 48673
+        },
+        {
+          "mean": 742771,
+          "pytorch_quantized": 48678,
+          "rtl_rational": 48677
+        },
+        {
+          "mean": 743122,
+          "pytorch_quantized": 48700,
+          "rtl_rational": 48701
+        },
+        {
+          "mean": 743595,
+          "pytorch_quantized": 48732,
+          "rtl_rational": 48731
+        },
+        {
+          "mean": 744770,
+          "pytorch_quantized": 48808,
+          "rtl_rational": 48809
+        },
+        {
+          "mean": 745655,
+          "pytorch_quantized": 48866,
+          "rtl_rational": 48867
+        },
+        {
+          "mean": 746128,
+          "pytorch_quantized": 48898,
+          "rtl_rational": 48897
+        },
+        {
+          "mean": 746479,
+          "pytorch_quantized": 48920,
+          "rtl_rational": 48921
+        },
+        {
+          "mean": 746952,
+          "pytorch_quantized": 48952,
+          "rtl_rational": 48951
+        },
+        {
+          "mean": 747837,
+          "pytorch_quantized": 49010,
+          "rtl_rational": 49009
+        },
+        {
+          "mean": 748127,
+          "pytorch_quantized": 49028,
+          "rtl_rational": 49029
+        },
+        {
+          "mean": 748188,
+          "pytorch_quantized": 49032,
+          "rtl_rational": 49033
+        },
+        {
+          "mean": 749012,
+          "pytorch_quantized": 49086,
+          "rtl_rational": 49087
+        },
+        {
+          "mean": 749485,
+          "pytorch_quantized": 49118,
+          "rtl_rational": 49117
+        },
+        {
+          "mean": 750370,
+          "pytorch_quantized": 49176,
+          "rtl_rational": 49175
+        },
+        {
+          "mean": 750721,
+          "pytorch_quantized": 49198,
+          "rtl_rational": 49199
+        },
+        {
+          "mean": 751194,
+          "pytorch_quantized": 49230,
+          "rtl_rational": 49229
+        },
+        {
+          "mean": 752369,
+          "pytorch_quantized": 49306,
+          "rtl_rational": 49307
+        },
+        {
+          "mean": 752430,
+          "pytorch_quantized": 49310,
+          "rtl_rational": 49311
+        },
+        {
+          "mean": 753254,
+          "pytorch_quantized": 49364,
+          "rtl_rational": 49365
+        },
+        {
+          "mean": 753727,
+          "pytorch_quantized": 49396,
+          "rtl_rational": 49395
+        },
+        {
+          "mean": 754078,
+          "pytorch_quantized": 49418,
+          "rtl_rational": 49419
+        },
+        {
+          "mean": 754551,
+          "pytorch_quantized": 49450,
+          "rtl_rational": 49449
+        },
+        {
+          "mean": 754612,
+          "pytorch_quantized": 49454,
+          "rtl_rational": 49453
+        },
+        {
+          "mean": 754963,
+          "pytorch_quantized": 49476,
+          "rtl_rational": 49477
+        },
+        {
+          "mean": 755436,
+          "pytorch_quantized": 49508,
+          "rtl_rational": 49507
+        },
+        {
+          "mean": 756611,
+          "pytorch_quantized": 49584,
+          "rtl_rational": 49585
+        },
+        {
+          "mean": 757084,
+          "pytorch_quantized": 49616,
+          "rtl_rational": 49615
+        },
+        {
+          "mean": 757496,
+          "pytorch_quantized": 49642,
+          "rtl_rational": 49643
+        },
+        {
+          "mean": 757969,
+          "pytorch_quantized": 49674,
+          "rtl_rational": 49673
+        },
+        {
+          "mean": 758320,
+          "pytorch_quantized": 49696,
+          "rtl_rational": 49697
+        },
+        {
+          "mean": 758793,
+          "pytorch_quantized": 49728,
+          "rtl_rational": 49727
+        },
+        {
+          "mean": 759678,
+          "pytorch_quantized": 49786,
+          "rtl_rational": 49785
+        },
+        {
+          "mean": 759968,
+          "pytorch_quantized": 49804,
+          "rtl_rational": 49805
+        },
+        {
+          "mean": 760029,
+          "pytorch_quantized": 49808,
+          "rtl_rational": 49809
+        },
+        {
+          "mean": 760853,
+          "pytorch_quantized": 49862,
+          "rtl_rational": 49863
+        },
+        {
+          "mean": 761326,
+          "pytorch_quantized": 49894,
+          "rtl_rational": 49893
+        },
+        {
+          "mean": 762211,
+          "pytorch_quantized": 49952,
+          "rtl_rational": 49951
+        },
+        {
+          "mean": 762562,
+          "pytorch_quantized": 49974,
+          "rtl_rational": 49975
+        },
+        {
+          "mean": 763035,
+          "pytorch_quantized": 50006,
+          "rtl_rational": 50005
+        },
+        {
+          "mean": 764210,
+          "pytorch_quantized": 50082,
+          "rtl_rational": 50083
+        },
+        {
+          "mean": 765095,
+          "pytorch_quantized": 50140,
+          "rtl_rational": 50141
+        },
+        {
+          "mean": 765568,
+          "pytorch_quantized": 50172,
+          "rtl_rational": 50171
+        },
+        {
+          "mean": 766392,
+          "pytorch_quantized": 50226,
+          "rtl_rational": 50225
+        },
+        {
+          "mean": 766453,
+          "pytorch_quantized": 50230,
+          "rtl_rational": 50229
+        },
+        {
+          "mean": 766804,
+          "pytorch_quantized": 50252,
+          "rtl_rational": 50253
+        },
+        {
+          "mean": 767277,
+          "pytorch_quantized": 50284,
+          "rtl_rational": 50283
+        },
+        {
+          "mean": 767628,
+          "pytorch_quantized": 50306,
+          "rtl_rational": 50307
+        },
+        {
+          "mean": 768452,
+          "pytorch_quantized": 50360,
+          "rtl_rational": 50361
+        },
+        {
+          "mean": 768925,
+          "pytorch_quantized": 50392,
+          "rtl_rational": 50391
+        },
+        {
+          "mean": 769337,
+          "pytorch_quantized": 50418,
+          "rtl_rational": 50419
+        },
+        {
+          "mean": 769810,
+          "pytorch_quantized": 50450,
+          "rtl_rational": 50449
+        },
+        {
+          "mean": 770161,
+          "pytorch_quantized": 50472,
+          "rtl_rational": 50473
+        },
+        {
+          "mean": 770634,
+          "pytorch_quantized": 50504,
+          "rtl_rational": 50503
+        },
+        {
+          "mean": 771809,
+          "pytorch_quantized": 50580,
+          "rtl_rational": 50581
+        },
+        {
+          "mean": 771870,
+          "pytorch_quantized": 50584,
+          "rtl_rational": 50585
+        },
+        {
+          "mean": 772694,
+          "pytorch_quantized": 50638,
+          "rtl_rational": 50639
+        },
+        {
+          "mean": 773167,
+          "pytorch_quantized": 50670,
+          "rtl_rational": 50669
+        },
+        {
+          "mean": 774052,
+          "pytorch_quantized": 50728,
+          "rtl_rational": 50727
+        },
+        {
+          "mean": 774403,
+          "pytorch_quantized": 50750,
+          "rtl_rational": 50751
+        },
+        {
+          "mean": 774876,
+          "pytorch_quantized": 50782,
+          "rtl_rational": 50781
+        },
+        {
+          "mean": 776051,
+          "pytorch_quantized": 50858,
+          "rtl_rational": 50859
+        },
+        {
+          "mean": 776936,
+          "pytorch_quantized": 50916,
+          "rtl_rational": 50917
+        },
+        {
+          "mean": 777409,
+          "pytorch_quantized": 50948,
+          "rtl_rational": 50947
+        },
+        {
+          "mean": 778233,
+          "pytorch_quantized": 51002,
+          "rtl_rational": 51001
+        },
+        {
+          "mean": 778294,
+          "pytorch_quantized": 51006,
+          "rtl_rational": 51005
+        },
+        {
+          "mean": 778645,
+          "pytorch_quantized": 51028,
+          "rtl_rational": 51029
+        },
+        {
+          "mean": 779118,
+          "pytorch_quantized": 51060,
+          "rtl_rational": 51059
+        },
+        {
+          "mean": 779408,
+          "pytorch_quantized": 51078,
+          "rtl_rational": 51079
+        },
+        {
+          "mean": 779469,
+          "pytorch_quantized": 51082,
+          "rtl_rational": 51083
+        },
+        {
+          "mean": 780293,
+          "pytorch_quantized": 51136,
+          "rtl_rational": 51137
+        },
+        {
+          "mean": 780766,
+          "pytorch_quantized": 51168,
+          "rtl_rational": 51167
+        },
+        {
+          "mean": 781178,
+          "pytorch_quantized": 51194,
+          "rtl_rational": 51195
+        },
+        {
+          "mean": 781651,
+          "pytorch_quantized": 51226,
+          "rtl_rational": 51225
+        },
+        {
+          "mean": 782002,
+          "pytorch_quantized": 51248,
+          "rtl_rational": 51249
+        },
+        {
+          "mean": 782475,
+          "pytorch_quantized": 51280,
+          "rtl_rational": 51279
+        },
+        {
+          "mean": 783299,
+          "pytorch_quantized": 51334,
+          "rtl_rational": 51333
+        },
+        {
+          "mean": 783650,
+          "pytorch_quantized": 51356,
+          "rtl_rational": 51357
+        },
+        {
+          "mean": 783711,
+          "pytorch_quantized": 51360,
+          "rtl_rational": 51361
+        },
+        {
+          "mean": 784535,
+          "pytorch_quantized": 51414,
+          "rtl_rational": 51415
+        },
+        {
+          "mean": 785008,
+          "pytorch_quantized": 51446,
+          "rtl_rational": 51445
+        },
+        {
+          "mean": 785893,
+          "pytorch_quantized": 51504,
+          "rtl_rational": 51503
+        },
+        {
+          "mean": 786244,
+          "pytorch_quantized": 51526,
+          "rtl_rational": 51527
+        },
+        {
+          "mean": 786717,
+          "pytorch_quantized": 51558,
+          "rtl_rational": 51557
+        },
+        {
+          "mean": 787892,
+          "pytorch_quantized": 51634,
+          "rtl_rational": 51635
+        },
+        {
+          "mean": 788777,
+          "pytorch_quantized": 51692,
+          "rtl_rational": 51693
+        },
+        {
+          "mean": 789250,
+          "pytorch_quantized": 51724,
+          "rtl_rational": 51723
+        },
+        {
+          "mean": 790074,
+          "pytorch_quantized": 51778,
+          "rtl_rational": 51777
+        },
+        {
+          "mean": 790135,
+          "pytorch_quantized": 51782,
+          "rtl_rational": 51781
+        },
+        {
+          "mean": 790486,
+          "pytorch_quantized": 51804,
+          "rtl_rational": 51805
+        },
+        {
+          "mean": 790959,
+          "pytorch_quantized": 51836,
+          "rtl_rational": 51835
+        },
+        {
+          "mean": 791249,
+          "pytorch_quantized": 51854,
+          "rtl_rational": 51855
+        },
+        {
+          "mean": 791310,
+          "pytorch_quantized": 51858,
+          "rtl_rational": 51859
+        },
+        {
+          "mean": 792134,
+          "pytorch_quantized": 51912,
+          "rtl_rational": 51913
+        },
+        {
+          "mean": 792607,
+          "pytorch_quantized": 51944,
+          "rtl_rational": 51943
+        },
+        {
+          "mean": 793019,
+          "pytorch_quantized": 51970,
+          "rtl_rational": 51971
+        },
+        {
+          "mean": 793492,
+          "pytorch_quantized": 52002,
+          "rtl_rational": 52001
+        },
+        {
+          "mean": 793843,
+          "pytorch_quantized": 52024,
+          "rtl_rational": 52025
+        },
+        {
+          "mean": 794316,
+          "pytorch_quantized": 52056,
+          "rtl_rational": 52055
+        },
+        {
+          "mean": 794377,
+          "pytorch_quantized": 52060,
+          "rtl_rational": 52059
+        },
+        {
+          "mean": 795140,
+          "pytorch_quantized": 52110,
+          "rtl_rational": 52109
+        },
+        {
+          "mean": 795491,
+          "pytorch_quantized": 52132,
+          "rtl_rational": 52133
+        },
+        {
+          "mean": 795552,
+          "pytorch_quantized": 52136,
+          "rtl_rational": 52137
+        },
+        {
+          "mean": 796376,
+          "pytorch_quantized": 52190,
+          "rtl_rational": 52191
+        },
+        {
+          "mean": 796849,
+          "pytorch_quantized": 52222,
+          "rtl_rational": 52221
+        },
+        {
+          "mean": 797734,
+          "pytorch_quantized": 52280,
+          "rtl_rational": 52279
+        },
+        {
+          "mean": 798085,
+          "pytorch_quantized": 52302,
+          "rtl_rational": 52303
+        },
+        {
+          "mean": 798558,
+          "pytorch_quantized": 52334,
+          "rtl_rational": 52333
+        },
+        {
+          "mean": 798848,
+          "pytorch_quantized": 52352,
+          "rtl_rational": 52353
+        },
+        {
+          "mean": 798909,
+          "pytorch_quantized": 52356,
+          "rtl_rational": 52357
+        },
+        {
+          "mean": 799733,
+          "pytorch_quantized": 52410,
+          "rtl_rational": 52411
+        },
+        {
+          "mean": 800618,
+          "pytorch_quantized": 52468,
+          "rtl_rational": 52469
+        },
+        {
+          "mean": 801091,
+          "pytorch_quantized": 52500,
+          "rtl_rational": 52499
+        },
+        {
+          "mean": 801915,
+          "pytorch_quantized": 52554,
+          "rtl_rational": 52553
+        },
+        {
+          "mean": 801976,
+          "pytorch_quantized": 52558,
+          "rtl_rational": 52557
+        },
+        {
+          "mean": 803090,
+          "pytorch_quantized": 52630,
+          "rtl_rational": 52631
+        },
+        {
+          "mean": 803151,
+          "pytorch_quantized": 52634,
+          "rtl_rational": 52635
+        },
+        {
+          "mean": 803975,
+          "pytorch_quantized": 52688,
+          "rtl_rational": 52689
+        },
+        {
+          "mean": 804448,
+          "pytorch_quantized": 52720,
+          "rtl_rational": 52719
+        },
+        {
+          "mean": 804860,
+          "pytorch_quantized": 52746,
+          "rtl_rational": 52747
+        },
+        {
+          "mean": 805333,
+          "pytorch_quantized": 52778,
+          "rtl_rational": 52777
+        },
+        {
+          "mean": 805684,
+          "pytorch_quantized": 52800,
+          "rtl_rational": 52801
+        },
+        {
+          "mean": 806157,
+          "pytorch_quantized": 52832,
+          "rtl_rational": 52831
+        },
+        {
+          "mean": 806218,
+          "pytorch_quantized": 52836,
+          "rtl_rational": 52835
+        },
+        {
+          "mean": 806981,
+          "pytorch_quantized": 52886,
+          "rtl_rational": 52885
+        },
+        {
+          "mean": 807332,
+          "pytorch_quantized": 52908,
+          "rtl_rational": 52909
+        },
+        {
+          "mean": 807393,
+          "pytorch_quantized": 52912,
+          "rtl_rational": 52913
+        },
+        {
+          "mean": 808217,
+          "pytorch_quantized": 52966,
+          "rtl_rational": 52967
+        },
+        {
+          "mean": 808690,
+          "pytorch_quantized": 52998,
+          "rtl_rational": 52997
+        },
+        {
+          "mean": 809514,
+          "pytorch_quantized": 53052,
+          "rtl_rational": 53051
+        },
+        {
+          "mean": 809575,
+          "pytorch_quantized": 53056,
+          "rtl_rational": 53055
+        },
+        {
+          "mean": 809926,
+          "pytorch_quantized": 53078,
+          "rtl_rational": 53079
+        },
+        {
+          "mean": 810399,
+          "pytorch_quantized": 53110,
+          "rtl_rational": 53109
+        },
+        {
+          "mean": 810689,
+          "pytorch_quantized": 53128,
+          "rtl_rational": 53129
+        },
+        {
+          "mean": 810750,
+          "pytorch_quantized": 53132,
+          "rtl_rational": 53133
+        },
+        {
+          "mean": 811574,
+          "pytorch_quantized": 53186,
+          "rtl_rational": 53187
+        },
+        {
+          "mean": 812459,
+          "pytorch_quantized": 53244,
+          "rtl_rational": 53245
+        },
+        {
+          "mean": 812932,
+          "pytorch_quantized": 53276,
+          "rtl_rational": 53275
+        },
+        {
+          "mean": 813756,
+          "pytorch_quantized": 53330,
+          "rtl_rational": 53329
+        },
+        {
+          "mean": 813817,
+          "pytorch_quantized": 53334,
+          "rtl_rational": 53333
+        },
+        {
+          "mean": 814931,
+          "pytorch_quantized": 53406,
+          "rtl_rational": 53407
+        },
+        {
+          "mean": 814992,
+          "pytorch_quantized": 53410,
+          "rtl_rational": 53411
+        },
+        {
+          "mean": 815816,
+          "pytorch_quantized": 53464,
+          "rtl_rational": 53465
+        },
+        {
+          "mean": 816289,
+          "pytorch_quantized": 53496,
+          "rtl_rational": 53495
+        },
+        {
+          "mean": 816701,
+          "pytorch_quantized": 53522,
+          "rtl_rational": 53523
+        },
+        {
+          "mean": 817174,
+          "pytorch_quantized": 53554,
+          "rtl_rational": 53553
+        },
+        {
+          "mean": 817998,
+          "pytorch_quantized": 53608,
+          "rtl_rational": 53607
+        },
+        {
+          "mean": 818059,
+          "pytorch_quantized": 53612,
+          "rtl_rational": 53611
+        },
+        {
+          "mean": 818822,
+          "pytorch_quantized": 53662,
+          "rtl_rational": 53661
+        },
+        {
+          "mean": 819173,
+          "pytorch_quantized": 53684,
+          "rtl_rational": 53685
+        },
+        {
+          "mean": 819234,
+          "pytorch_quantized": 53688,
+          "rtl_rational": 53689
+        },
+        {
+          "mean": 820058,
+          "pytorch_quantized": 53742,
+          "rtl_rational": 53743
+        },
+        {
+          "mean": 820531,
+          "pytorch_quantized": 53774,
+          "rtl_rational": 53773
+        },
+        {
+          "mean": 821355,
+          "pytorch_quantized": 53828,
+          "rtl_rational": 53827
+        },
+        {
+          "mean": 821416,
+          "pytorch_quantized": 53832,
+          "rtl_rational": 53831
+        },
+        {
+          "mean": 821767,
+          "pytorch_quantized": 53854,
+          "rtl_rational": 53855
+        },
+        {
+          "mean": 822240,
+          "pytorch_quantized": 53886,
+          "rtl_rational": 53885
+        },
+        {
+          "mean": 822530,
+          "pytorch_quantized": 53904,
+          "rtl_rational": 53905
+        },
+        {
+          "mean": 822591,
+          "pytorch_quantized": 53908,
+          "rtl_rational": 53909
+        },
+        {
+          "mean": 823064,
+          "pytorch_quantized": 53940,
+          "rtl_rational": 53939
+        },
+        {
+          "mean": 823415,
+          "pytorch_quantized": 53962,
+          "rtl_rational": 53963
+        },
+        {
+          "mean": 824300,
+          "pytorch_quantized": 54020,
+          "rtl_rational": 54021
+        },
+        {
+          "mean": 824773,
+          "pytorch_quantized": 54052,
+          "rtl_rational": 54051
+        },
+        {
+          "mean": 825597,
+          "pytorch_quantized": 54106,
+          "rtl_rational": 54105
+        },
+        {
+          "mean": 825658,
+          "pytorch_quantized": 54110,
+          "rtl_rational": 54109
+        },
+        {
+          "mean": 826772,
+          "pytorch_quantized": 54182,
+          "rtl_rational": 54183
+        },
+        {
+          "mean": 826833,
+          "pytorch_quantized": 54186,
+          "rtl_rational": 54187
+        },
+        {
+          "mean": 827657,
+          "pytorch_quantized": 54240,
+          "rtl_rational": 54241
+        },
+        {
+          "mean": 828130,
+          "pytorch_quantized": 54272,
+          "rtl_rational": 54271
+        },
+        {
+          "mean": 829015,
+          "pytorch_quantized": 54330,
+          "rtl_rational": 54329
+        },
+        {
+          "mean": 829839,
+          "pytorch_quantized": 54384,
+          "rtl_rational": 54383
+        },
+        {
+          "mean": 829900,
+          "pytorch_quantized": 54388,
+          "rtl_rational": 54387
+        },
+        {
+          "mean": 830190,
+          "pytorch_quantized": 54406,
+          "rtl_rational": 54407
+        },
+        {
+          "mean": 830663,
+          "pytorch_quantized": 54438,
+          "rtl_rational": 54437
+        },
+        {
+          "mean": 831014,
+          "pytorch_quantized": 54460,
+          "rtl_rational": 54461
+        },
+        {
+          "mean": 831075,
+          "pytorch_quantized": 54464,
+          "rtl_rational": 54465
+        },
+        {
+          "mean": 831899,
+          "pytorch_quantized": 54518,
+          "rtl_rational": 54519
+        },
+        {
+          "mean": 832372,
+          "pytorch_quantized": 54550,
+          "rtl_rational": 54549
+        },
+        {
+          "mean": 833196,
+          "pytorch_quantized": 54604,
+          "rtl_rational": 54603
+        },
+        {
+          "mean": 833257,
+          "pytorch_quantized": 54608,
+          "rtl_rational": 54607
+        },
+        {
+          "mean": 833608,
+          "pytorch_quantized": 54630,
+          "rtl_rational": 54631
+        },
+        {
+          "mean": 834371,
+          "pytorch_quantized": 54680,
+          "rtl_rational": 54681
+        },
+        {
+          "mean": 834432,
+          "pytorch_quantized": 54684,
+          "rtl_rational": 54685
+        },
+        {
+          "mean": 834905,
+          "pytorch_quantized": 54716,
+          "rtl_rational": 54715
+        },
+        {
+          "mean": 835256,
+          "pytorch_quantized": 54738,
+          "rtl_rational": 54739
+        },
+        {
+          "mean": 836141,
+          "pytorch_quantized": 54796,
+          "rtl_rational": 54797
+        },
+        {
+          "mean": 836614,
+          "pytorch_quantized": 54828,
+          "rtl_rational": 54827
+        },
+        {
+          "mean": 837438,
+          "pytorch_quantized": 54882,
+          "rtl_rational": 54881
+        },
+        {
+          "mean": 837499,
+          "pytorch_quantized": 54886,
+          "rtl_rational": 54885
+        },
+        {
+          "mean": 838613,
+          "pytorch_quantized": 54958,
+          "rtl_rational": 54959
+        },
+        {
+          "mean": 838674,
+          "pytorch_quantized": 54962,
+          "rtl_rational": 54963
+        },
+        {
+          "mean": 839498,
+          "pytorch_quantized": 55016,
+          "rtl_rational": 55017
+        },
+        {
+          "mean": 839971,
+          "pytorch_quantized": 55048,
+          "rtl_rational": 55047
+        },
+        {
+          "mean": 840856,
+          "pytorch_quantized": 55106,
+          "rtl_rational": 55105
+        },
+        {
+          "mean": 841680,
+          "pytorch_quantized": 55160,
+          "rtl_rational": 55159
+        },
+        {
+          "mean": 841741,
+          "pytorch_quantized": 55164,
+          "rtl_rational": 55163
+        },
+        {
+          "mean": 842031,
+          "pytorch_quantized": 55182,
+          "rtl_rational": 55183
+        },
+        {
+          "mean": 842504,
+          "pytorch_quantized": 55214,
+          "rtl_rational": 55213
+        },
+        {
+          "mean": 842855,
+          "pytorch_quantized": 55236,
+          "rtl_rational": 55237
+        },
+        {
+          "mean": 842916,
+          "pytorch_quantized": 55240,
+          "rtl_rational": 55241
+        },
+        {
+          "mean": 843740,
+          "pytorch_quantized": 55294,
+          "rtl_rational": 55295
+        },
+        {
+          "mean": 844213,
+          "pytorch_quantized": 55326,
+          "rtl_rational": 55325
+        },
+        {
+          "mean": 845037,
+          "pytorch_quantized": 55380,
+          "rtl_rational": 55379
+        },
+        {
+          "mean": 845098,
+          "pytorch_quantized": 55384,
+          "rtl_rational": 55383
+        },
+        {
+          "mean": 845449,
+          "pytorch_quantized": 55406,
+          "rtl_rational": 55407
+        },
+        {
+          "mean": 846273,
+          "pytorch_quantized": 55460,
+          "rtl_rational": 55461
+        },
+        {
+          "mean": 846746,
+          "pytorch_quantized": 55492,
+          "rtl_rational": 55491
+        },
+        {
+          "mean": 847097,
+          "pytorch_quantized": 55514,
+          "rtl_rational": 55515
+        },
+        {
+          "mean": 847570,
+          "pytorch_quantized": 55546,
+          "rtl_rational": 55545
+        },
+        {
+          "mean": 847982,
+          "pytorch_quantized": 55572,
+          "rtl_rational": 55573
+        },
+        {
+          "mean": 848455,
+          "pytorch_quantized": 55604,
+          "rtl_rational": 55603
+        },
+        {
+          "mean": 849279,
+          "pytorch_quantized": 55658,
+          "rtl_rational": 55657
+        },
+        {
+          "mean": 849340,
+          "pytorch_quantized": 55662,
+          "rtl_rational": 55661
+        },
+        {
+          "mean": 849630,
+          "pytorch_quantized": 55680,
+          "rtl_rational": 55681
+        },
+        {
+          "mean": 850454,
+          "pytorch_quantized": 55734,
+          "rtl_rational": 55735
+        },
+        {
+          "mean": 850515,
+          "pytorch_quantized": 55738,
+          "rtl_rational": 55739
+        },
+        {
+          "mean": 851339,
+          "pytorch_quantized": 55792,
+          "rtl_rational": 55793
+        },
+        {
+          "mean": 851812,
+          "pytorch_quantized": 55824,
+          "rtl_rational": 55823
+        },
+        {
+          "mean": 852697,
+          "pytorch_quantized": 55882,
+          "rtl_rational": 55881
+        },
+        {
+          "mean": 853521,
+          "pytorch_quantized": 55936,
+          "rtl_rational": 55935
+        },
+        {
+          "mean": 853872,
+          "pytorch_quantized": 55958,
+          "rtl_rational": 55959
+        },
+        {
+          "mean": 854345,
+          "pytorch_quantized": 55990,
+          "rtl_rational": 55989
+        },
+        {
+          "mean": 854696,
+          "pytorch_quantized": 56012,
+          "rtl_rational": 56013
+        },
+        {
+          "mean": 855581,
+          "pytorch_quantized": 56070,
+          "rtl_rational": 56071
+        },
+        {
+          "mean": 856054,
+          "pytorch_quantized": 56102,
+          "rtl_rational": 56101
+        },
+        {
+          "mean": 856878,
+          "pytorch_quantized": 56156,
+          "rtl_rational": 56155
+        },
+        {
+          "mean": 856939,
+          "pytorch_quantized": 56160,
+          "rtl_rational": 56159
+        },
+        {
+          "mean": 858114,
+          "pytorch_quantized": 56236,
+          "rtl_rational": 56237
+        },
+        {
+          "mean": 858587,
+          "pytorch_quantized": 56268,
+          "rtl_rational": 56267
+        },
+        {
+          "mean": 858938,
+          "pytorch_quantized": 56290,
+          "rtl_rational": 56291
+        },
+        {
+          "mean": 859411,
+          "pytorch_quantized": 56322,
+          "rtl_rational": 56321
+        },
+        {
+          "mean": 859823,
+          "pytorch_quantized": 56348,
+          "rtl_rational": 56349
+        },
+        {
+          "mean": 860296,
+          "pytorch_quantized": 56380,
+          "rtl_rational": 56379
+        },
+        {
+          "mean": 861120,
+          "pytorch_quantized": 56434,
+          "rtl_rational": 56433
+        },
+        {
+          "mean": 861181,
+          "pytorch_quantized": 56438,
+          "rtl_rational": 56437
+        },
+        {
+          "mean": 861471,
+          "pytorch_quantized": 56456,
+          "rtl_rational": 56457
+        },
+        {
+          "mean": 862295,
+          "pytorch_quantized": 56510,
+          "rtl_rational": 56511
+        },
+        {
+          "mean": 862356,
+          "pytorch_quantized": 56514,
+          "rtl_rational": 56515
+        },
+        {
+          "mean": 862829,
+          "pytorch_quantized": 56546,
+          "rtl_rational": 56545
+        },
+        {
+          "mean": 863180,
+          "pytorch_quantized": 56568,
+          "rtl_rational": 56569
+        },
+        {
+          "mean": 863653,
+          "pytorch_quantized": 56600,
+          "rtl_rational": 56599
+        },
+        {
+          "mean": 864538,
+          "pytorch_quantized": 56658,
+          "rtl_rational": 56657
+        },
+        {
+          "mean": 865713,
+          "pytorch_quantized": 56734,
+          "rtl_rational": 56735
+        },
+        {
+          "mean": 866186,
+          "pytorch_quantized": 56766,
+          "rtl_rational": 56765
+        },
+        {
+          "mean": 866537,
+          "pytorch_quantized": 56788,
+          "rtl_rational": 56789
+        },
+        {
+          "mean": 867422,
+          "pytorch_quantized": 56846,
+          "rtl_rational": 56847
+        },
+        {
+          "mean": 867895,
+          "pytorch_quantized": 56878,
+          "rtl_rational": 56877
+        },
+        {
+          "mean": 868719,
+          "pytorch_quantized": 56932,
+          "rtl_rational": 56931
+        },
+        {
+          "mean": 868780,
+          "pytorch_quantized": 56936,
+          "rtl_rational": 56935
+        },
+        {
+          "mean": 869955,
+          "pytorch_quantized": 57012,
+          "rtl_rational": 57013
+        },
+        {
+          "mean": 870428,
+          "pytorch_quantized": 57044,
+          "rtl_rational": 57043
+        },
+        {
+          "mean": 870779,
+          "pytorch_quantized": 57066,
+          "rtl_rational": 57067
+        },
+        {
+          "mean": 871252,
+          "pytorch_quantized": 57098,
+          "rtl_rational": 57097
+        },
+        {
+          "mean": 871664,
+          "pytorch_quantized": 57124,
+          "rtl_rational": 57125
+        },
+        {
+          "mean": 872137,
+          "pytorch_quantized": 57156,
+          "rtl_rational": 57155
+        },
+        {
+          "mean": 872961,
+          "pytorch_quantized": 57210,
+          "rtl_rational": 57209
+        },
+        {
+          "mean": 873022,
+          "pytorch_quantized": 57214,
+          "rtl_rational": 57213
+        },
+        {
+          "mean": 873312,
+          "pytorch_quantized": 57232,
+          "rtl_rational": 57233
+        },
+        {
+          "mean": 873785,
+          "pytorch_quantized": 57264,
+          "rtl_rational": 57263
+        },
+        {
+          "mean": 874136,
+          "pytorch_quantized": 57286,
+          "rtl_rational": 57287
+        },
+        {
+          "mean": 874197,
+          "pytorch_quantized": 57290,
+          "rtl_rational": 57291
+        },
+        {
+          "mean": 874670,
+          "pytorch_quantized": 57322,
+          "rtl_rational": 57321
+        },
+        {
+          "mean": 875021,
+          "pytorch_quantized": 57344,
+          "rtl_rational": 57345
+        },
+        {
+          "mean": 875494,
+          "pytorch_quantized": 57376,
+          "rtl_rational": 57375
+        },
+        {
+          "mean": 876379,
+          "pytorch_quantized": 57434,
+          "rtl_rational": 57433
+        },
+        {
+          "mean": 877554,
+          "pytorch_quantized": 57510,
+          "rtl_rational": 57511
+        },
+        {
+          "mean": 878027,
+          "pytorch_quantized": 57542,
+          "rtl_rational": 57541
+        },
+        {
+          "mean": 878378,
+          "pytorch_quantized": 57564,
+          "rtl_rational": 57565
+        },
+        {
+          "mean": 879263,
+          "pytorch_quantized": 57622,
+          "rtl_rational": 57623
+        },
+        {
+          "mean": 879736,
+          "pytorch_quantized": 57654,
+          "rtl_rational": 57653
+        },
+        {
+          "mean": 880560,
+          "pytorch_quantized": 57708,
+          "rtl_rational": 57707
+        },
+        {
+          "mean": 880621,
+          "pytorch_quantized": 57712,
+          "rtl_rational": 57711
+        },
+        {
+          "mean": 880911,
+          "pytorch_quantized": 57730,
+          "rtl_rational": 57731
+        },
+        {
+          "mean": 880972,
+          "pytorch_quantized": 57734,
+          "rtl_rational": 57735
+        },
+        {
+          "mean": 881796,
+          "pytorch_quantized": 57788,
+          "rtl_rational": 57789
+        },
+        {
+          "mean": 882269,
+          "pytorch_quantized": 57820,
+          "rtl_rational": 57819
+        },
+        {
+          "mean": 882620,
+          "pytorch_quantized": 57842,
+          "rtl_rational": 57843
+        },
+        {
+          "mean": 883093,
+          "pytorch_quantized": 57874,
+          "rtl_rational": 57873
+        },
+        {
+          "mean": 883505,
+          "pytorch_quantized": 57900,
+          "rtl_rational": 57901
+        },
+        {
+          "mean": 883978,
+          "pytorch_quantized": 57932,
+          "rtl_rational": 57931
+        },
+        {
+          "mean": 885153,
+          "pytorch_quantized": 58008,
+          "rtl_rational": 58009
+        },
+        {
+          "mean": 885626,
+          "pytorch_quantized": 58040,
+          "rtl_rational": 58039
+        },
+        {
+          "mean": 886038,
+          "pytorch_quantized": 58066,
+          "rtl_rational": 58067
+        },
+        {
+          "mean": 886511,
+          "pytorch_quantized": 58098,
+          "rtl_rational": 58097
+        },
+        {
+          "mean": 886862,
+          "pytorch_quantized": 58120,
+          "rtl_rational": 58121
+        },
+        {
+          "mean": 887335,
+          "pytorch_quantized": 58152,
+          "rtl_rational": 58151
+        },
+        {
+          "mean": 888220,
+          "pytorch_quantized": 58210,
+          "rtl_rational": 58209
+        },
+        {
+          "mean": 889395,
+          "pytorch_quantized": 58286,
+          "rtl_rational": 58287
+        },
+        {
+          "mean": 889868,
+          "pytorch_quantized": 58318,
+          "rtl_rational": 58317
+        },
+        {
+          "mean": 890219,
+          "pytorch_quantized": 58340,
+          "rtl_rational": 58341
+        },
+        {
+          "mean": 891104,
+          "pytorch_quantized": 58398,
+          "rtl_rational": 58399
+        },
+        {
+          "mean": 891577,
+          "pytorch_quantized": 58430,
+          "rtl_rational": 58429
+        },
+        {
+          "mean": 892401,
+          "pytorch_quantized": 58484,
+          "rtl_rational": 58483
+        },
+        {
+          "mean": 892462,
+          "pytorch_quantized": 58488,
+          "rtl_rational": 58487
+        },
+        {
+          "mean": 892752,
+          "pytorch_quantized": 58506,
+          "rtl_rational": 58507
+        },
+        {
+          "mean": 893637,
+          "pytorch_quantized": 58564,
+          "rtl_rational": 58565
+        },
+        {
+          "mean": 894110,
+          "pytorch_quantized": 58596,
+          "rtl_rational": 58595
+        },
+        {
+          "mean": 894461,
+          "pytorch_quantized": 58618,
+          "rtl_rational": 58619
+        },
+        {
+          "mean": 894934,
+          "pytorch_quantized": 58650,
+          "rtl_rational": 58649
+        },
+        {
+          "mean": 895346,
+          "pytorch_quantized": 58676,
+          "rtl_rational": 58677
+        },
+        {
+          "mean": 895819,
+          "pytorch_quantized": 58708,
+          "rtl_rational": 58707
+        },
+        {
+          "mean": 896994,
+          "pytorch_quantized": 58784,
+          "rtl_rational": 58785
+        },
+        {
+          "mean": 897467,
+          "pytorch_quantized": 58816,
+          "rtl_rational": 58815
+        },
+        {
+          "mean": 897879,
+          "pytorch_quantized": 58842,
+          "rtl_rational": 58843
+        },
+        {
+          "mean": 898352,
+          "pytorch_quantized": 58874,
+          "rtl_rational": 58873
+        },
+        {
+          "mean": 898703,
+          "pytorch_quantized": 58896,
+          "rtl_rational": 58897
+        },
+        {
+          "mean": 899176,
+          "pytorch_quantized": 58928,
+          "rtl_rational": 58927
+        },
+        {
+          "mean": 900061,
+          "pytorch_quantized": 58986,
+          "rtl_rational": 58985
+        },
+        {
+          "mean": 900412,
+          "pytorch_quantized": 59008,
+          "rtl_rational": 59009
+        },
+        {
+          "mean": 901236,
+          "pytorch_quantized": 59062,
+          "rtl_rational": 59063
+        },
+        {
+          "mean": 901709,
+          "pytorch_quantized": 59094,
+          "rtl_rational": 59093
+        },
+        {
+          "mean": 902060,
+          "pytorch_quantized": 59116,
+          "rtl_rational": 59117
+        },
+        {
+          "mean": 902945,
+          "pytorch_quantized": 59174,
+          "rtl_rational": 59175
+        },
+        {
+          "mean": 903418,
+          "pytorch_quantized": 59206,
+          "rtl_rational": 59205
+        },
+        {
+          "mean": 904242,
+          "pytorch_quantized": 59260,
+          "rtl_rational": 59259
+        },
+        {
+          "mean": 904303,
+          "pytorch_quantized": 59264,
+          "rtl_rational": 59263
+        },
+        {
+          "mean": 904593,
+          "pytorch_quantized": 59282,
+          "rtl_rational": 59283
+        },
+        {
+          "mean": 905478,
+          "pytorch_quantized": 59340,
+          "rtl_rational": 59341
+        },
+        {
+          "mean": 905951,
+          "pytorch_quantized": 59372,
+          "rtl_rational": 59371
+        },
+        {
+          "mean": 906302,
+          "pytorch_quantized": 59394,
+          "rtl_rational": 59395
+        },
+        {
+          "mean": 906775,
+          "pytorch_quantized": 59426,
+          "rtl_rational": 59425
+        },
+        {
+          "mean": 907187,
+          "pytorch_quantized": 59452,
+          "rtl_rational": 59453
+        },
+        {
+          "mean": 907660,
+          "pytorch_quantized": 59484,
+          "rtl_rational": 59483
+        },
+        {
+          "mean": 908835,
+          "pytorch_quantized": 59560,
+          "rtl_rational": 59561
+        },
+        {
+          "mean": 909308,
+          "pytorch_quantized": 59592,
+          "rtl_rational": 59591
+        },
+        {
+          "mean": 909720,
+          "pytorch_quantized": 59618,
+          "rtl_rational": 59619
+        },
+        {
+          "mean": 910193,
+          "pytorch_quantized": 59650,
+          "rtl_rational": 59649
+        },
+        {
+          "mean": 910544,
+          "pytorch_quantized": 59672,
+          "rtl_rational": 59673
+        },
+        {
+          "mean": 911017,
+          "pytorch_quantized": 59704,
+          "rtl_rational": 59703
+        },
+        {
+          "mean": 911841,
+          "pytorch_quantized": 59758,
+          "rtl_rational": 59757
+        },
+        {
+          "mean": 911902,
+          "pytorch_quantized": 59762,
+          "rtl_rational": 59761
+        },
+        {
+          "mean": 912192,
+          "pytorch_quantized": 59780,
+          "rtl_rational": 59781
+        },
+        {
+          "mean": 912253,
+          "pytorch_quantized": 59784,
+          "rtl_rational": 59785
+        },
+        {
+          "mean": 913077,
+          "pytorch_quantized": 59838,
+          "rtl_rational": 59839
+        },
+        {
+          "mean": 913550,
+          "pytorch_quantized": 59870,
+          "rtl_rational": 59869
+        },
+        {
+          "mean": 913901,
+          "pytorch_quantized": 59892,
+          "rtl_rational": 59893
+        },
+        {
+          "mean": 914435,
+          "pytorch_quantized": 59928,
+          "rtl_rational": 59927
+        },
+        {
+          "mean": 914786,
+          "pytorch_quantized": 59950,
+          "rtl_rational": 59951
+        },
+        {
+          "mean": 915259,
+          "pytorch_quantized": 59982,
+          "rtl_rational": 59981
+        },
+        {
+          "mean": 916434,
+          "pytorch_quantized": 60058,
+          "rtl_rational": 60059
+        },
+        {
+          "mean": 917319,
+          "pytorch_quantized": 60116,
+          "rtl_rational": 60117
+        },
+        {
+          "mean": 917792,
+          "pytorch_quantized": 60148,
+          "rtl_rational": 60147
+        },
+        {
+          "mean": 918143,
+          "pytorch_quantized": 60170,
+          "rtl_rational": 60171
+        },
+        {
+          "mean": 918616,
+          "pytorch_quantized": 60202,
+          "rtl_rational": 60201
+        },
+        {
+          "mean": 919501,
+          "pytorch_quantized": 60260,
+          "rtl_rational": 60259
+        },
+        {
+          "mean": 920676,
+          "pytorch_quantized": 60336,
+          "rtl_rational": 60337
+        },
+        {
+          "mean": 921149,
+          "pytorch_quantized": 60368,
+          "rtl_rational": 60367
+        },
+        {
+          "mean": 921561,
+          "pytorch_quantized": 60394,
+          "rtl_rational": 60395
+        },
+        {
+          "mean": 922034,
+          "pytorch_quantized": 60426,
+          "rtl_rational": 60425
+        },
+        {
+          "mean": 922385,
+          "pytorch_quantized": 60448,
+          "rtl_rational": 60449
+        },
+        {
+          "mean": 922858,
+          "pytorch_quantized": 60480,
+          "rtl_rational": 60479
+        },
+        {
+          "mean": 923682,
+          "pytorch_quantized": 60534,
+          "rtl_rational": 60533
+        },
+        {
+          "mean": 923743,
+          "pytorch_quantized": 60538,
+          "rtl_rational": 60537
+        },
+        {
+          "mean": 924033,
+          "pytorch_quantized": 60556,
+          "rtl_rational": 60557
+        },
+        {
+          "mean": 924094,
+          "pytorch_quantized": 60560,
+          "rtl_rational": 60561
+        },
+        {
+          "mean": 924918,
+          "pytorch_quantized": 60614,
+          "rtl_rational": 60615
+        },
+        {
+          "mean": 925391,
+          "pytorch_quantized": 60646,
+          "rtl_rational": 60645
+        },
+        {
+          "mean": 925742,
+          "pytorch_quantized": 60668,
+          "rtl_rational": 60669
+        },
+        {
+          "mean": 926276,
+          "pytorch_quantized": 60704,
+          "rtl_rational": 60703
+        },
+        {
+          "mean": 926627,
+          "pytorch_quantized": 60726,
+          "rtl_rational": 60727
+        },
+        {
+          "mean": 927100,
+          "pytorch_quantized": 60758,
+          "rtl_rational": 60757
+        },
+        {
+          "mean": 928275,
+          "pytorch_quantized": 60834,
+          "rtl_rational": 60835
+        },
+        {
+          "mean": 929160,
+          "pytorch_quantized": 60892,
+          "rtl_rational": 60893
+        },
+        {
+          "mean": 929633,
+          "pytorch_quantized": 60924,
+          "rtl_rational": 60923
+        },
+        {
+          "mean": 929984,
+          "pytorch_quantized": 60946,
+          "rtl_rational": 60947
+        },
+        {
+          "mean": 930457,
+          "pytorch_quantized": 60978,
+          "rtl_rational": 60977
+        },
+        {
+          "mean": 931342,
+          "pytorch_quantized": 61036,
+          "rtl_rational": 61035
+        },
+        {
+          "mean": 931693,
+          "pytorch_quantized": 61058,
+          "rtl_rational": 61059
+        },
+        {
+          "mean": 932517,
+          "pytorch_quantized": 61112,
+          "rtl_rational": 61113
+        },
+        {
+          "mean": 932990,
+          "pytorch_quantized": 61144,
+          "rtl_rational": 61143
+        },
+        {
+          "mean": 933402,
+          "pytorch_quantized": 61170,
+          "rtl_rational": 61171
+        },
+        {
+          "mean": 933875,
+          "pytorch_quantized": 61202,
+          "rtl_rational": 61201
+        },
+        {
+          "mean": 934226,
+          "pytorch_quantized": 61224,
+          "rtl_rational": 61225
+        },
+        {
+          "mean": 934699,
+          "pytorch_quantized": 61256,
+          "rtl_rational": 61255
+        },
+        {
+          "mean": 935523,
+          "pytorch_quantized": 61310,
+          "rtl_rational": 61309
+        },
+        {
+          "mean": 935874,
+          "pytorch_quantized": 61332,
+          "rtl_rational": 61333
+        },
+        {
+          "mean": 935935,
+          "pytorch_quantized": 61336,
+          "rtl_rational": 61337
+        },
+        {
+          "mean": 936759,
+          "pytorch_quantized": 61390,
+          "rtl_rational": 61391
+        },
+        {
+          "mean": 937232,
+          "pytorch_quantized": 61422,
+          "rtl_rational": 61421
+        },
+        {
+          "mean": 938056,
+          "pytorch_quantized": 61476,
+          "rtl_rational": 61475
+        },
+        {
+          "mean": 938117,
+          "pytorch_quantized": 61480,
+          "rtl_rational": 61479
+        },
+        {
+          "mean": 938468,
+          "pytorch_quantized": 61502,
+          "rtl_rational": 61503
+        },
+        {
+          "mean": 938941,
+          "pytorch_quantized": 61534,
+          "rtl_rational": 61533
+        },
+        {
+          "mean": 940116,
+          "pytorch_quantized": 61610,
+          "rtl_rational": 61611
+        },
+        {
+          "mean": 941001,
+          "pytorch_quantized": 61668,
+          "rtl_rational": 61669
+        },
+        {
+          "mean": 941474,
+          "pytorch_quantized": 61700,
+          "rtl_rational": 61699
+        },
+        {
+          "mean": 941825,
+          "pytorch_quantized": 61722,
+          "rtl_rational": 61723
+        },
+        {
+          "mean": 942298,
+          "pytorch_quantized": 61754,
+          "rtl_rational": 61753
+        },
+        {
+          "mean": 943183,
+          "pytorch_quantized": 61812,
+          "rtl_rational": 61811
+        },
+        {
+          "mean": 943473,
+          "pytorch_quantized": 61830,
+          "rtl_rational": 61831
+        },
+        {
+          "mean": 943534,
+          "pytorch_quantized": 61834,
+          "rtl_rational": 61835
+        },
+        {
+          "mean": 944358,
+          "pytorch_quantized": 61888,
+          "rtl_rational": 61889
+        },
+        {
+          "mean": 944831,
+          "pytorch_quantized": 61920,
+          "rtl_rational": 61919
+        },
+        {
+          "mean": 945243,
+          "pytorch_quantized": 61946,
+          "rtl_rational": 61947
+        },
+        {
+          "mean": 945716,
+          "pytorch_quantized": 61978,
+          "rtl_rational": 61977
+        },
+        {
+          "mean": 946067,
+          "pytorch_quantized": 62000,
+          "rtl_rational": 62001
+        },
+        {
+          "mean": 946540,
+          "pytorch_quantized": 62032,
+          "rtl_rational": 62031
+        },
+        {
+          "mean": 947715,
+          "pytorch_quantized": 62108,
+          "rtl_rational": 62109
+        },
+        {
+          "mean": 947776,
+          "pytorch_quantized": 62112,
+          "rtl_rational": 62113
+        },
+        {
+          "mean": 948600,
+          "pytorch_quantized": 62166,
+          "rtl_rational": 62167
+        },
+        {
+          "mean": 949073,
+          "pytorch_quantized": 62198,
+          "rtl_rational": 62197
+        },
+        {
+          "mean": 949897,
+          "pytorch_quantized": 62252,
+          "rtl_rational": 62251
+        },
+        {
+          "mean": 949958,
+          "pytorch_quantized": 62256,
+          "rtl_rational": 62255
+        },
+        {
+          "mean": 950309,
+          "pytorch_quantized": 62278,
+          "rtl_rational": 62279
+        },
+        {
+          "mean": 950782,
+          "pytorch_quantized": 62310,
+          "rtl_rational": 62309
+        },
+        {
+          "mean": 951957,
+          "pytorch_quantized": 62386,
+          "rtl_rational": 62387
+        },
+        {
+          "mean": 952842,
+          "pytorch_quantized": 62444,
+          "rtl_rational": 62445
+        },
+        {
+          "mean": 953315,
+          "pytorch_quantized": 62476,
+          "rtl_rational": 62475
+        },
+        {
+          "mean": 953666,
+          "pytorch_quantized": 62498,
+          "rtl_rational": 62499
+        },
+        {
+          "mean": 954139,
+          "pytorch_quantized": 62530,
+          "rtl_rational": 62529
+        },
+        {
+          "mean": 954200,
+          "pytorch_quantized": 62534,
+          "rtl_rational": 62533
+        },
+        {
+          "mean": 955024,
+          "pytorch_quantized": 62588,
+          "rtl_rational": 62587
+        },
+        {
+          "mean": 955314,
+          "pytorch_quantized": 62606,
+          "rtl_rational": 62607
+        },
+        {
+          "mean": 955375,
+          "pytorch_quantized": 62610,
+          "rtl_rational": 62611
+        },
+        {
+          "mean": 956199,
+          "pytorch_quantized": 62664,
+          "rtl_rational": 62665
+        },
+        {
+          "mean": 956672,
+          "pytorch_quantized": 62696,
+          "rtl_rational": 62695
+        },
+        {
+          "mean": 957557,
+          "pytorch_quantized": 62754,
+          "rtl_rational": 62753
+        },
+        {
+          "mean": 957908,
+          "pytorch_quantized": 62776,
+          "rtl_rational": 62777
+        },
+        {
+          "mean": 958381,
+          "pytorch_quantized": 62808,
+          "rtl_rational": 62807
+        },
+        {
+          "mean": 959556,
+          "pytorch_quantized": 62884,
+          "rtl_rational": 62885
+        },
+        {
+          "mean": 959617,
+          "pytorch_quantized": 62888,
+          "rtl_rational": 62889
+        },
+        {
+          "mean": 960441,
+          "pytorch_quantized": 62942,
+          "rtl_rational": 62943
+        },
+        {
+          "mean": 960914,
+          "pytorch_quantized": 62974,
+          "rtl_rational": 62973
+        },
+        {
+          "mean": 961738,
+          "pytorch_quantized": 63028,
+          "rtl_rational": 63027
+        },
+        {
+          "mean": 961799,
+          "pytorch_quantized": 63032,
+          "rtl_rational": 63031
+        },
+        {
+          "mean": 962150,
+          "pytorch_quantized": 63054,
+          "rtl_rational": 63055
+        },
+        {
+          "mean": 962623,
+          "pytorch_quantized": 63086,
+          "rtl_rational": 63085
+        },
+        {
+          "mean": 962913,
+          "pytorch_quantized": 63104,
+          "rtl_rational": 63105
+        },
+        {
+          "mean": 962974,
+          "pytorch_quantized": 63108,
+          "rtl_rational": 63109
+        },
+        {
+          "mean": 963798,
+          "pytorch_quantized": 63162,
+          "rtl_rational": 63163
+        },
+        {
+          "mean": 964271,
+          "pytorch_quantized": 63194,
+          "rtl_rational": 63193
+        },
+        {
+          "mean": 964683,
+          "pytorch_quantized": 63220,
+          "rtl_rational": 63221
+        },
+        {
+          "mean": 965156,
+          "pytorch_quantized": 63252,
+          "rtl_rational": 63251
+        },
+        {
+          "mean": 965507,
+          "pytorch_quantized": 63274,
+          "rtl_rational": 63275
+        },
+        {
+          "mean": 965980,
+          "pytorch_quantized": 63306,
+          "rtl_rational": 63305
+        },
+        {
+          "mean": 966041,
+          "pytorch_quantized": 63310,
+          "rtl_rational": 63309
+        },
+        {
+          "mean": 967155,
+          "pytorch_quantized": 63382,
+          "rtl_rational": 63383
+        },
+        {
+          "mean": 967216,
+          "pytorch_quantized": 63386,
+          "rtl_rational": 63387
+        },
+        {
+          "mean": 968040,
+          "pytorch_quantized": 63440,
+          "rtl_rational": 63441
+        },
+        {
+          "mean": 968513,
+          "pytorch_quantized": 63472,
+          "rtl_rational": 63471
+        },
+        {
+          "mean": 969398,
+          "pytorch_quantized": 63530,
+          "rtl_rational": 63529
+        },
+        {
+          "mean": 969749,
+          "pytorch_quantized": 63552,
+          "rtl_rational": 63553
+        },
+        {
+          "mean": 970222,
+          "pytorch_quantized": 63584,
+          "rtl_rational": 63583
+        },
+        {
+          "mean": 971397,
+          "pytorch_quantized": 63660,
+          "rtl_rational": 63661
+        },
+        {
+          "mean": 971458,
+          "pytorch_quantized": 63664,
+          "rtl_rational": 63665
+        },
+        {
+          "mean": 972282,
+          "pytorch_quantized": 63718,
+          "rtl_rational": 63719
+        },
+        {
+          "mean": 972755,
+          "pytorch_quantized": 63750,
+          "rtl_rational": 63749
+        },
+        {
+          "mean": 973579,
+          "pytorch_quantized": 63804,
+          "rtl_rational": 63803
+        },
+        {
+          "mean": 973640,
+          "pytorch_quantized": 63808,
+          "rtl_rational": 63807
+        },
+        {
+          "mean": 973991,
+          "pytorch_quantized": 63830,
+          "rtl_rational": 63831
+        },
+        {
+          "mean": 974464,
+          "pytorch_quantized": 63862,
+          "rtl_rational": 63861
+        },
+        {
+          "mean": 974754,
+          "pytorch_quantized": 63880,
+          "rtl_rational": 63881
+        },
+        {
+          "mean": 974815,
+          "pytorch_quantized": 63884,
+          "rtl_rational": 63885
+        },
+        {
+          "mean": 975639,
+          "pytorch_quantized": 63938,
+          "rtl_rational": 63939
+        },
+        {
+          "mean": 976112,
+          "pytorch_quantized": 63970,
+          "rtl_rational": 63969
+        },
+        {
+          "mean": 976524,
+          "pytorch_quantized": 63996,
+          "rtl_rational": 63997
+        },
+        {
+          "mean": 976997,
+          "pytorch_quantized": 64028,
+          "rtl_rational": 64027
+        },
+        {
+          "mean": 977821,
+          "pytorch_quantized": 64082,
+          "rtl_rational": 64081
+        },
+        {
+          "mean": 977882,
+          "pytorch_quantized": 64086,
+          "rtl_rational": 64085
+        },
+        {
+          "mean": 978996,
+          "pytorch_quantized": 64158,
+          "rtl_rational": 64159
+        },
+        {
+          "mean": 979057,
+          "pytorch_quantized": 64162,
+          "rtl_rational": 64163
+        },
+        {
+          "mean": 979881,
+          "pytorch_quantized": 64216,
+          "rtl_rational": 64217
+        },
+        {
+          "mean": 980354,
+          "pytorch_quantized": 64248,
+          "rtl_rational": 64247
+        },
+        {
+          "mean": 981239,
+          "pytorch_quantized": 64306,
+          "rtl_rational": 64305
+        },
+        {
+          "mean": 981590,
+          "pytorch_quantized": 64328,
+          "rtl_rational": 64329
+        },
+        {
+          "mean": 982063,
+          "pytorch_quantized": 64360,
+          "rtl_rational": 64359
+        },
+        {
+          "mean": 982887,
+          "pytorch_quantized": 64414,
+          "rtl_rational": 64413
+        },
+        {
+          "mean": 983238,
+          "pytorch_quantized": 64436,
+          "rtl_rational": 64437
+        },
+        {
+          "mean": 984123,
+          "pytorch_quantized": 64494,
+          "rtl_rational": 64495
+        },
+        {
+          "mean": 984596,
+          "pytorch_quantized": 64526,
+          "rtl_rational": 64525
+        },
+        {
+          "mean": 985420,
+          "pytorch_quantized": 64580,
+          "rtl_rational": 64579
+        },
+        {
+          "mean": 985481,
+          "pytorch_quantized": 64584,
+          "rtl_rational": 64583
+        },
+        {
+          "mean": 985832,
+          "pytorch_quantized": 64606,
+          "rtl_rational": 64607
+        },
+        {
+          "mean": 986305,
+          "pytorch_quantized": 64638,
+          "rtl_rational": 64637
+        },
+        {
+          "mean": 986595,
+          "pytorch_quantized": 64656,
+          "rtl_rational": 64657
+        },
+        {
+          "mean": 986656,
+          "pytorch_quantized": 64660,
+          "rtl_rational": 64661
+        },
+        {
+          "mean": 987480,
+          "pytorch_quantized": 64714,
+          "rtl_rational": 64715
+        },
+        {
+          "mean": 987953,
+          "pytorch_quantized": 64746,
+          "rtl_rational": 64745
+        },
+        {
+          "mean": 988365,
+          "pytorch_quantized": 64772,
+          "rtl_rational": 64773
+        },
+        {
+          "mean": 988838,
+          "pytorch_quantized": 64804,
+          "rtl_rational": 64803
+        },
+        {
+          "mean": 989662,
+          "pytorch_quantized": 64858,
+          "rtl_rational": 64857
+        },
+        {
+          "mean": 989723,
+          "pytorch_quantized": 64862,
+          "rtl_rational": 64861
+        },
+        {
+          "mean": 990837,
+          "pytorch_quantized": 64934,
+          "rtl_rational": 64935
+        },
+        {
+          "mean": 990898,
+          "pytorch_quantized": 64938,
+          "rtl_rational": 64939
+        },
+        {
+          "mean": 991722,
+          "pytorch_quantized": 64992,
+          "rtl_rational": 64993
+        },
+        {
+          "mean": 992195,
+          "pytorch_quantized": 65024,
+          "rtl_rational": 65023
+        },
+        {
+          "mean": 993080,
+          "pytorch_quantized": 65082,
+          "rtl_rational": 65081
+        },
+        {
+          "mean": 993431,
+          "pytorch_quantized": 65104,
+          "rtl_rational": 65105
+        },
+        {
+          "mean": 993904,
+          "pytorch_quantized": 65136,
+          "rtl_rational": 65135
+        },
+        {
+          "mean": 993965,
+          "pytorch_quantized": 65140,
+          "rtl_rational": 65139
+        },
+        {
+          "mean": 994194,
+          "pytorch_quantized": 65154,
+          "rtl_rational": 65155
+        },
+        {
+          "mean": 994255,
+          "pytorch_quantized": 65158,
+          "rtl_rational": 65159
+        },
+        {
+          "mean": 994728,
+          "pytorch_quantized": 65190,
+          "rtl_rational": 65189
+        },
+        {
+          "mean": 995079,
+          "pytorch_quantized": 65212,
+          "rtl_rational": 65213
+        },
+        {
+          "mean": 995964,
+          "pytorch_quantized": 65270,
+          "rtl_rational": 65271
+        },
+        {
+          "mean": 996437,
+          "pytorch_quantized": 65302,
+          "rtl_rational": 65301
+        },
+        {
+          "mean": 997261,
+          "pytorch_quantized": 65356,
+          "rtl_rational": 65355
+        },
+        {
+          "mean": 997322,
+          "pytorch_quantized": 65360,
+          "rtl_rational": 65359
+        },
+        {
+          "mean": 997673,
+          "pytorch_quantized": 65382,
+          "rtl_rational": 65383
+        },
+        {
+          "mean": 998436,
+          "pytorch_quantized": 65432,
+          "rtl_rational": 65433
+        },
+        {
+          "mean": 998497,
+          "pytorch_quantized": 65436,
+          "rtl_rational": 65437
+        },
+        {
+          "mean": 999321,
+          "pytorch_quantized": 65490,
+          "rtl_rational": 65491
+        },
+        {
+          "mean": 999794,
+          "pytorch_quantized": 65522,
+          "rtl_rational": 65521
+        }
+      ],
+      "boundary_vectors": [
+        {
+          "mean": 0,
+          "pytorch": 0,
+          "rtl": 0
+        },
+        {
+          "mean": 1,
+          "pytorch": 0,
+          "rtl": 0
+        },
+        {
+          "mean": 500000,
+          "pytorch": 32768,
+          "rtl": 32768
+        },
+        {
+          "mean": 999999,
+          "pytorch": 65535,
+          "rtl": 65535
+        },
+        {
+          "mean": 1000000,
+          "pytorch": 65535,
+          "rtl": 65535
+        }
+      ],
+      "maximum_absolute_quantized_difference": 1
+    },
+    {
+      "feature": "absolute_mean_channel",
+      "valid_mean_min": 0,
+      "valid_mean_max": 699,
+      "denominator": 700,
+      "values_checked": 700,
+      "float32_mean_recovery_mismatches": 0,
+      "rtl_rational_mismatch_count": 0,
+      "mismatch_delta_counts": {},
+      "mismatches": [],
+      "boundary_vectors": [
+        {
+          "mean": 0,
+          "pytorch": 0,
+          "rtl": 0
+        },
+        {
+          "mean": 1,
+          "pytorch": 94,
+          "rtl": 94
+        },
+        {
+          "mean": 349,
+          "pytorch": 32674,
+          "rtl": 32674
+        },
+        {
+          "mean": 698,
+          "pytorch": 65348,
+          "rtl": 65348
+        },
+        {
+          "mean": 699,
+          "pytorch": 65441,
+          "rtl": 65441
+        }
+      ],
+      "maximum_absolute_quantized_difference": 0
+    }
+  ]
+}

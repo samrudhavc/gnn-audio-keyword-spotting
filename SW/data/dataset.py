@@ -58,12 +58,28 @@ class SpikingDS(Dataset):
         data.pos = data.pos[data.pos[:, 0] < self.time_window] # Cut data to time window
 
         # Generate edge_index and features
-        edge_gen = edge_generator.EdgeGenerator(self.config.general.num_channels, 
-                                                        self.config.graph.channel_radius, 
-                                                        self.config.graph.time_radius, 
-                                                        self.config.general.time_window, 
-                                                        self.config.graph.skip_channels, 
-                                                        self.config.graph.features)
+        implementation = self.config.graph.get(
+            "feature_implementation", "relative_cpp"
+        )
+        if implementation == "relative_cpp":
+            generator_type = edge_generator.EdgeGenerator
+        elif implementation == "absolute_cpp_53279b9":
+            from data.edge_generator_absolute import EdgeGenerator
+            generator_type = EdgeGenerator
+        else:
+            raise ValueError(
+                f"Unsupported graph.feature_implementation={implementation!r}; "
+                "choose 'relative_cpp' or 'absolute_cpp_53279b9'."
+            )
+
+        edge_gen = generator_type(
+            self.config.general.num_channels,
+            self.config.graph.channel_radius,
+            self.config.graph.time_radius,
+            self.config.general.time_window,
+            self.config.graph.skip_channels,
+            self.config.graph.features,
+        )
 
         data.edge_index, data.x = edge_gen.generate_edges(data.pos[:, 0], 
                                                             data.pos[:, 1])
