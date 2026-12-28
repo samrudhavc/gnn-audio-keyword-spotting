@@ -1,0 +1,804 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Mon Dec 28 21:11:33 2026
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -through [get_cells -quiet -hier -filter {NAME =~ *u_edges_gen*}] -max_paths 10 -path_type full_clock_expanded -input_pins -nets -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-main/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_bram_integrated/results/synthesis/recovery_20261228_210512/timing_graph_edge.rpt
+| Design            : tiny_graph_pool_absolute_bram
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][11]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][11]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][11]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][11]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][11]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][13]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][13]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][13]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][13]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][13]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_2/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_2/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_2_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][15]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][15]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][1]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][1]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][1]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][1]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][1]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][3]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][3]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][3]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][3]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][3]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][5]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][5]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][5]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][5]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][5]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][7]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][7]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][7]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][9]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][9]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][9]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][9]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][dt][9]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[0][is_connected]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=3 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][is_connected]_i_1/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][is_connected]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][is_connected]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][is_connected]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[0][is_connected]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[0][is_connected]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248
+
+Slack (MET) :             7.248ns  (required time - arrival time)
+  Source:                 conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/graph/u_edges_gen/edges_reg_reg[10][dt][11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        2.733ns  (logic 1.013ns (37.065%)  route 1.720ns (62.935%))
+  Logic Levels:           10  (CARRY8=4 LUT1=1 LUT2=2 LUT3=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=13664, unset)        0.030     0.030    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/counter_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/graph/u_edges_gen/counter_reg[3]/Q
+                         net (fo=30, unplaced)        0.156     0.263    conv1_stage/graph/u_edges_gen/counter_reg_n_0_[3]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.422 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_16/O
+                         net (fo=1, unplaced)         0.245     0.667    conv1_stage/graph/u_edges_gen/A[1]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.817 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_12__0/O[4]
+                         net (fo=1, unplaced)         0.184     1.001    conv1_stage/graph/u_edges_gen/channel_offset[6]
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.038 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0/O
+                         net (fo=1, unplaced)         0.029     1.067    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_5__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     1.233 r  conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0/CO[7]
+                         net (fo=1, unplaced)         0.005     1.238    conv1_stage/graph/u_edges_gen/context_time_reg_0_63_0_6_i_1__0_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     1.294 f  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5/O[0]
+                         net (fo=23, unplaced)        0.238     1.532    conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_5_n_15
+                                                                      f  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.066     1.598 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11/O
+                         net (fo=1, unplaced)         0.163     1.761    conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_11_n_0
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/DI[3]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[4])
+                                                      0.156     1.917 r  conv1_stage/graph/u_edges_gen/neighbour_time_reg[19]_i_7/CO[4]
+                         net (fo=1, unplaced)         0.184     2.101    conv1_stage/graph/u_edges_gen/neighbour_time2
+                                                                      r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     2.139 r  conv1_stage/graph/u_edges_gen/neighbour_time[19]_i_2/O
+                         net (fo=22, unplaced)        0.237     2.376    conv1_stage/graph/u_edges_gen/p_2_in
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     2.414 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][15]_i_4/O
+                         net (fo=17, unplaced)        0.231     2.645    conv1_stage/graph/u_edges_gen/p_6_out
+                                                                      r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][11]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     2.715 r  conv1_stage/graph/u_edges_gen/edges_reg[20][dt][11]_i_1/O
+                         net (fo=21, unplaced)        0.048     2.763    conv1_stage/graph/u_edges_gen/edges_reg[20][dt][11]_i_1_n_0
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[10][dt][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=13664, unset)        0.021    10.021    conv1_stage/graph/u_edges_gen/clk
+                         FDRE                                         r  conv1_stage/graph/u_edges_gen/edges_reg_reg[10][dt][11]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/graph/u_edges_gen/edges_reg_reg[10][dt][11]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -2.763
+  -------------------------------------------------------------------
+                         slack                                  7.248

@@ -1,0 +1,634 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sun Dec 27 16:25:14 2026
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing_summary -delay_type max -report_unconstrained -file /tmp/tiny_absolute_ooc_runs/generate_graph_tiny_absolute_20261227_162304/timing_summary.rpt
+| Design            : generate_graph_tiny_absolute
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze
+  Name    Max Paths  Min Paths
+  ------  ---------  ---------
+  Slow    Yes        Yes
+  Fast    Yes        Yes
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (33)
+6. checking no_output_delay (423)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (33)
+-------------------------------
+ There are 33 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (423)
+---------------------------------
+ There are 423 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+     -8.131      -53.357                     13                 6124        4.468        0.000                       0                  2645
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----  ------------       ----------      --------------
+clk    {0.000 5.000}      10.000          100.000
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+-----             -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+clk                -8.131      -53.357                     13                 6124        4.468        0.000                       0                  2645
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints
+----------    --------          -------      -------  ---------------------  -------------------
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints
+----------    ----------    --------          -------      -------  ---------------------  -------------------
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+(none)
+(none)        clk
+(none)                      clk
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :           13  Failing Endpoints,  Worst Slack       -8.131ns,  Total Violation      -53.357ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        4.468ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -8.131ns  (required time - arrival time)
+  Source:                 u_feature_gen/num_edges_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_feature_gen/quotient5/DSP_A_B_DATA_INST/A[0]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        17.812ns  (logic 3.147ns (17.668%)  route 14.665ns (82.332%))
+  Logic Levels:           77  (CARRY8=4 LUT2=1 LUT5=45 LUT6=27)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 10.043 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2656, unset)         0.030     0.030    u_feature_gen/clk
+                         FDRE                                         r  u_feature_gen/num_edges_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  u_feature_gen/num_edges_reg[2]/Q
+                         net (fo=149, unplaced)       0.231     0.338    u_feature_gen/num_edges_reg_n_0_[2]
+                         LUT2 (Prop_LUT2_I1_O)        0.037     0.375 r  u_feature_gen/quotient5_i_182/O
+                         net (fo=1, unplaced)         0.023     0.398    u_feature_gen/quotient5_i_182_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     0.595 r  u_feature_gen/quotient5_i_170/CO[7]
+                         net (fo=1, unplaced)         0.005     0.600    u_feature_gen/quotient5_i_170_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     0.622 r  u_feature_gen/quotient5_i_179/CO[7]
+                         net (fo=1, unplaced)         0.005     0.627    u_feature_gen/quotient5_i_179_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     0.649 r  u_feature_gen/quotient5_i_178/CO[7]
+                         net (fo=1, unplaced)         0.005     0.654    u_feature_gen/quotient5_i_178_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     0.710 r  u_feature_gen/quotient5_i_192/O[0]
+                         net (fo=7, unplaced)         0.211     0.921    u_feature_gen/mean_t1[24]
+                         LUT6 (Prop_LUT6_I2_O)        0.038     0.959 r  u_feature_gen/quotient5_i_193/O
+                         net (fo=3, unplaced)         0.192     1.151    u_feature_gen/quotient5_i_193_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.189 r  u_feature_gen/quotient5_i_185/O
+                         net (fo=3, unplaced)         0.192     1.381    u_feature_gen/quotient5_i_185_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.038     1.419 r  u_feature_gen/quotient5_i_184/O
+                         net (fo=6, unplaced)         0.208     1.627    u_feature_gen/quotient5_i_184_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.665 r  u_feature_gen/quotient5_i_188/O
+                         net (fo=3, unplaced)         0.192     1.857    u_feature_gen/quotient5_i_188_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.895 r  u_feature_gen/quotient5_i_187/O
+                         net (fo=2, unplaced)         0.186     2.081    u_feature_gen/quotient5_i_187_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     2.119 r  u_feature_gen/quotient5_i_172/O
+                         net (fo=7, unplaced)         0.211     2.330    u_feature_gen/quotient5_i_172_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     2.368 r  u_feature_gen/quotient5_i_173/O
+                         net (fo=3, unplaced)         0.192     2.560    u_feature_gen/quotient5_i_173_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     2.598 r  u_feature_gen/quotient5_i_176/O
+                         net (fo=2, unplaced)         0.186     2.784    u_feature_gen/quotient5_i_176_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     2.822 r  u_feature_gen/quotient5_i_111/O
+                         net (fo=7, unplaced)         0.211     3.033    u_feature_gen/quotient5_i_111_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     3.071 r  u_feature_gen/quotient5_i_117/O
+                         net (fo=3, unplaced)         0.192     3.263    u_feature_gen/quotient5_i_117_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     3.301 r  u_feature_gen/quotient5_i_109/O
+                         net (fo=2, unplaced)         0.186     3.487    u_feature_gen/quotient5_i_109_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     3.525 r  u_feature_gen/quotient5_i_46/O
+                         net (fo=7, unplaced)         0.211     3.736    u_feature_gen/quotient5_i_46_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     3.774 r  u_feature_gen/quotient5_i_114/O
+                         net (fo=3, unplaced)         0.192     3.966    u_feature_gen/quotient5_i_114_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     4.004 r  u_feature_gen/quotient5_i_47/O
+                         net (fo=2, unplaced)         0.186     4.190    u_feature_gen/quotient5_i_47_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.228 r  u_feature_gen/quotient5_i_22/O
+                         net (fo=8, unplaced)         0.214     4.442    u_feature_gen/mean_t0[19]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.480 r  u_feature_gen/quotient5_i_120/O
+                         net (fo=3, unplaced)         0.192     4.672    u_feature_gen/quotient5_i_120_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     4.710 r  u_feature_gen/quotient5_i_50/O
+                         net (fo=2, unplaced)         0.186     4.896    u_feature_gen/quotient5_i_50_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.934 r  u_feature_gen/quotient5_i_23/O
+                         net (fo=8, unplaced)         0.214     5.148    u_feature_gen/mean_t0[18]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.186 r  u_feature_gen/quotient5_i_123/O
+                         net (fo=3, unplaced)         0.192     5.378    u_feature_gen/quotient5_i_123_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     5.416 r  u_feature_gen/quotient5_i_53/O
+                         net (fo=2, unplaced)         0.186     5.602    u_feature_gen/quotient5_i_53_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.640 r  u_feature_gen/quotient5_i_24/O
+                         net (fo=8, unplaced)         0.214     5.854    u_feature_gen/mean_t0[17]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.892 r  u_feature_gen/quotient5_i_126/O
+                         net (fo=3, unplaced)         0.192     6.084    u_feature_gen/quotient5_i_126_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.122 r  u_feature_gen/quotient5_i_56/O
+                         net (fo=2, unplaced)         0.186     6.308    u_feature_gen/quotient5_i_56_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.346 r  u_feature_gen/quotient5_i_25/O
+                         net (fo=8, unplaced)         0.214     6.560    u_feature_gen/mean_t0[16]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.598 r  u_feature_gen/quotient5_i_129/O
+                         net (fo=3, unplaced)         0.192     6.790    u_feature_gen/quotient5_i_129_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.828 r  u_feature_gen/quotient5_i_59/O
+                         net (fo=2, unplaced)         0.186     7.014    u_feature_gen/quotient5_i_59_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.052 r  u_feature_gen/quotient5_i_26/O
+                         net (fo=8, unplaced)         0.214     7.266    u_feature_gen/mean_t0[15]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.304 r  u_feature_gen/quotient5_i_132/O
+                         net (fo=3, unplaced)         0.192     7.496    u_feature_gen/quotient5_i_132_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.534 r  u_feature_gen/quotient5_i_62/O
+                         net (fo=2, unplaced)         0.186     7.720    u_feature_gen/quotient5_i_62_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.758 r  u_feature_gen/quotient5_i_27/O
+                         net (fo=8, unplaced)         0.214     7.972    u_feature_gen/mean_t0[14]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     8.010 r  u_feature_gen/quotient5_i_135/O
+                         net (fo=3, unplaced)         0.192     8.202    u_feature_gen/quotient5_i_135_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.240 r  u_feature_gen/quotient5_i_65/O
+                         net (fo=2, unplaced)         0.186     8.426    u_feature_gen/quotient5_i_65_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     8.464 r  u_feature_gen/quotient5_i_28/O
+                         net (fo=8, unplaced)         0.214     8.678    u_feature_gen/mean_t0[13]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     8.716 r  u_feature_gen/quotient5_i_138/O
+                         net (fo=3, unplaced)         0.192     8.908    u_feature_gen/quotient5_i_138_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.946 r  u_feature_gen/quotient5_i_68/O
+                         net (fo=2, unplaced)         0.186     9.132    u_feature_gen/quotient5_i_68_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     9.170 r  u_feature_gen/quotient5_i_29/O
+                         net (fo=8, unplaced)         0.214     9.384    u_feature_gen/mean_t0[12]
+                         LUT5 (Prop_LUT5_I2_O)        0.038     9.422 r  u_feature_gen/quotient5_i_141/O
+                         net (fo=3, unplaced)         0.192     9.614    u_feature_gen/quotient5_i_141_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     9.652 r  u_feature_gen/quotient5_i_71/O
+                         net (fo=2, unplaced)         0.186     9.838    u_feature_gen/quotient5_i_71_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     9.876 r  u_feature_gen/quotient5_i_30/O
+                         net (fo=8, unplaced)         0.214    10.090    u_feature_gen/mean_t0[11]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    10.128 r  u_feature_gen/quotient5_i_144/O
+                         net (fo=3, unplaced)         0.192    10.320    u_feature_gen/quotient5_i_144_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    10.358 r  u_feature_gen/quotient5_i_74/O
+                         net (fo=2, unplaced)         0.186    10.544    u_feature_gen/quotient5_i_74_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    10.582 r  u_feature_gen/quotient5_i_31/O
+                         net (fo=8, unplaced)         0.214    10.796    u_feature_gen/mean_t0[10]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    10.834 r  u_feature_gen/quotient5_i_147/O
+                         net (fo=3, unplaced)         0.192    11.026    u_feature_gen/quotient5_i_147_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    11.064 r  u_feature_gen/quotient5_i_77/O
+                         net (fo=2, unplaced)         0.186    11.250    u_feature_gen/quotient5_i_77_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    11.288 r  u_feature_gen/quotient5_i_32/O
+                         net (fo=8, unplaced)         0.214    11.502    u_feature_gen/mean_t0[9]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    11.540 r  u_feature_gen/quotient5_i_150/O
+                         net (fo=3, unplaced)         0.192    11.732    u_feature_gen/quotient5_i_150_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    11.770 r  u_feature_gen/quotient5_i_80/O
+                         net (fo=2, unplaced)         0.186    11.956    u_feature_gen/quotient5_i_80_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    11.994 r  u_feature_gen/quotient5_i_33/O
+                         net (fo=8, unplaced)         0.214    12.208    u_feature_gen/mean_t0[8]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    12.246 r  u_feature_gen/quotient5_i_153/O
+                         net (fo=3, unplaced)         0.192    12.438    u_feature_gen/quotient5_i_153_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    12.476 r  u_feature_gen/quotient5_i_83/O
+                         net (fo=2, unplaced)         0.186    12.662    u_feature_gen/quotient5_i_83_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    12.700 r  u_feature_gen/quotient5_i_34/O
+                         net (fo=8, unplaced)         0.214    12.914    u_feature_gen/mean_t0[7]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    12.952 r  u_feature_gen/quotient5_i_156/O
+                         net (fo=3, unplaced)         0.192    13.144    u_feature_gen/quotient5_i_156_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    13.182 r  u_feature_gen/quotient5_i_86/O
+                         net (fo=2, unplaced)         0.186    13.368    u_feature_gen/quotient5_i_86_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    13.406 r  u_feature_gen/quotient5_i_35/O
+                         net (fo=8, unplaced)         0.214    13.620    u_feature_gen/mean_t0[6]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    13.658 r  u_feature_gen/quotient5_i_159/O
+                         net (fo=3, unplaced)         0.192    13.850    u_feature_gen/quotient5_i_159_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    13.888 r  u_feature_gen/quotient5_i_89/O
+                         net (fo=2, unplaced)         0.186    14.074    u_feature_gen/quotient5_i_89_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    14.112 r  u_feature_gen/quotient5_i_36/O
+                         net (fo=8, unplaced)         0.214    14.326    u_feature_gen/mean_t0[5]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    14.364 r  u_feature_gen/quotient5_i_162/O
+                         net (fo=3, unplaced)         0.192    14.556    u_feature_gen/quotient5_i_162_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    14.594 r  u_feature_gen/quotient5_i_92/O
+                         net (fo=2, unplaced)         0.186    14.780    u_feature_gen/quotient5_i_92_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    14.818 r  u_feature_gen/quotient5_i_37/O
+                         net (fo=8, unplaced)         0.214    15.032    u_feature_gen/mean_t0[4]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    15.070 r  u_feature_gen/quotient5_i_165/O
+                         net (fo=3, unplaced)         0.192    15.262    u_feature_gen/quotient5_i_165_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    15.300 r  u_feature_gen/quotient5_i_95/O
+                         net (fo=2, unplaced)         0.186    15.486    u_feature_gen/quotient5_i_95_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    15.524 r  u_feature_gen/quotient5_i_38/O
+                         net (fo=8, unplaced)         0.214    15.738    u_feature_gen/mean_t0[3]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    15.776 r  u_feature_gen/quotient5_i_168/O
+                         net (fo=3, unplaced)         0.192    15.968    u_feature_gen/quotient5_i_168_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    16.006 r  u_feature_gen/quotient5_i_98/O
+                         net (fo=2, unplaced)         0.186    16.192    u_feature_gen/quotient5_i_98_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    16.230 r  u_feature_gen/quotient5_i_39/O
+                         net (fo=8, unplaced)         0.214    16.444    u_feature_gen/mean_t0[2]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    16.482 r  u_feature_gen/quotient5_i_104/O
+                         net (fo=3, unplaced)         0.192    16.674    u_feature_gen/quotient5_i_104_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    16.712 r  u_feature_gen/quotient5_i_101/O
+                         net (fo=2, unplaced)         0.186    16.898    u_feature_gen/quotient5_i_101_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038    16.936 r  u_feature_gen/quotient5_i_40/O
+                         net (fo=4, unplaced)         0.198    17.134    u_feature_gen/mean_t0[1]
+                         LUT5 (Prop_LUT5_I2_O)        0.038    17.172 r  u_feature_gen/quotient5_i_107/O
+                         net (fo=1, unplaced)         0.186    17.358    u_feature_gen/quotient5_i_107_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    17.396 r  u_feature_gen/quotient5_i_42/O
+                         net (fo=1, unplaced)         0.186    17.582    u_feature_gen/quotient5_i_42_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    17.620 r  u_feature_gen/quotient5_i_21/O
+                         net (fo=1, unplaced)         0.222    17.842    u_feature_gen/quotient5/A[0]
+                         DSP_A_B_DATA                                 r  u_feature_gen/quotient5/DSP_A_B_DATA_INST/A[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2656, unset)         0.043    10.043    u_feature_gen/quotient5/CLK
+                         DSP_A_B_DATA                                 r  u_feature_gen/quotient5/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000    10.043
+                         clock uncertainty           -0.035    10.008
+                         DSP_A_B_DATA (Setup_DSP_A_B_DATA_CLK_A[0])
+                                                     -0.297     9.711    u_feature_gen/quotient5/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          9.711
+                         arrival time                         -17.842
+  -------------------------------------------------------------------
+                         slack                                 -8.131
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMD64E/CLK  n/a            1.064         10.000      8.936                u_edges_gen/context_time_reg_0_63_0_6/RAMA/CLK
+Low Pulse Width   Slow    RAMD64E/CLK  n/a            0.532         5.000       4.468                u_edges_gen/context_time_reg_0_63_0_6/RAMA/CLK
+High Pulse Width  Slow    RAMD64E/CLK  n/a            0.532         5.000       4.468                u_edges_gen/context_time_reg_0_63_0_6/RAMA/CLK
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:
+
+Max Delay             2 Endpoints
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            busy
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.100ns  (logic 0.100ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  reset (IN)
+                         net (fo=2385, unset)         0.000     0.000    u_feature_gen/reset
+                         LUT6 (Prop_LUT6_I2_O)        0.100     0.100 r  u_feature_gen/busy_INST_0/O
+                         net (fo=0)                   0.000     0.100    busy
+                                                                      r  busy (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk
+  To Clock:
+
+Max Delay           423 Endpoints
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 u_feature_gen/FSM_sequential_state_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            ready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.416ns  (logic 0.227ns (54.567%)  route 0.189ns (45.433%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2656, unset)         0.030     0.030    u_feature_gen/clk
+                         FDRE                                         r  u_feature_gen/FSM_sequential_state_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 f  u_feature_gen/FSM_sequential_state_reg[1]/Q
+                         net (fo=11, unplaced)        0.189     0.296    u_feature_gen/state[1]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.446 r  u_feature_gen/ready_INST_0/O
+                         net (fo=2, unset)            0.000     0.446    ready
+                                                                      r  ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  clk
+
+Max Delay           741 Endpoints
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 u_feature_gen/quotient5/DSP_A_B_DATA_INST/B2_DATA[7]
+                            (internal pin)
+  Destination:            u_feature_gen/t_feature_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        6.857ns  (logic 3.538ns (51.597%)  route 3.319ns (48.403%))
+  Logic Levels:           28  (CARRY8=9 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT3=4 LUT4=4 LUT5=2 LUT6=3)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         DSP_A_B_DATA                 0.000     0.000 r  u_feature_gen/quotient5/DSP_A_B_DATA_INST/B2_DATA[7]
+                         net (fo=1, unplaced)         0.000     0.000    u_feature_gen/quotient5/DSP_A_B_DATA.B2_DATA<7>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[7]_B2B1[7])
+                                                      0.073     0.073 r  u_feature_gen/quotient5/DSP_PREADD_DATA_INST/B2B1[7]
+                         net (fo=1, unplaced)         0.000     0.073    u_feature_gen/quotient5/DSP_PREADD_DATA.B2B1<7>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[7]_V[6])
+                                                      0.609     0.682 f  u_feature_gen/quotient5/DSP_MULTIPLIER_INST/V[6]
+                         net (fo=1, unplaced)         0.000     0.682    u_feature_gen/quotient5/DSP_MULTIPLIER.V<6>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[6]_V_DATA[6])
+                                                      0.046     0.728 r  u_feature_gen/quotient5/DSP_M_DATA_INST/V_DATA[6]
+                         net (fo=1, unplaced)         0.000     0.728    u_feature_gen/quotient5/DSP_M_DATA.V_DATA<6>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[6]_ALU_OUT[6])
+                                                      0.571     1.299 f  u_feature_gen/quotient5/DSP_ALU_INST/ALU_OUT[6]
+                         net (fo=1, unplaced)         0.000     1.299    u_feature_gen/quotient5/DSP_ALU.ALU_OUT<6>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[6]_P[6])
+                                                      0.109     1.408 r  u_feature_gen/quotient5/DSP_OUTPUT_INST/P[6]
+                         net (fo=29, unplaced)        0.261     1.669    u_feature_gen/quotient5_n_99
+                         LUT3 (Prop_LUT3_I1_O)        0.100     1.769 r  u_feature_gen/t_feature[7]_i_167/O
+                         net (fo=4, unplaced)         0.232     2.001    u_feature_gen/t_feature[7]_i_167_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     2.038 r  u_feature_gen/t_feature[7]_i_175/O
+                         net (fo=1, unplaced)         0.023     2.061    u_feature_gen/t_feature[7]_i_175_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     2.258 r  u_feature_gen/t_feature_reg[7]_i_109/CO[7]
+                         net (fo=1, unplaced)         0.005     2.263    u_feature_gen/t_feature_reg[7]_i_109_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.330 r  u_feature_gen/t_feature_reg[7]_i_58/O[2]
+                         net (fo=2, unplaced)         0.188     2.518    u_feature_gen/t_feature_reg[7]_i_58_n_13
+                         LUT3 (Prop_LUT3_I0_O)        0.112     2.630 r  u_feature_gen/t_feature[7]_i_29/O
+                         net (fo=2, unplaced)         0.219     2.849    u_feature_gen/t_feature[7]_i_29_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     2.886 r  u_feature_gen/t_feature[7]_i_37/O
+                         net (fo=1, unplaced)         0.023     2.909    u_feature_gen/t_feature[7]_i_37_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     3.106 r  u_feature_gen/t_feature_reg[7]_i_5/CO[7]
+                         net (fo=1, unplaced)         0.005     3.111    u_feature_gen/t_feature_reg[7]_i_5_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     3.178 r  u_feature_gen/t_feature_reg[7]_i_3/O[2]
+                         net (fo=12, unplaced)        0.225     3.403    u_feature_gen/t_feature_reg[7]_i_3_n_13
+                         LUT3 (Prop_LUT3_I0_O)        0.112     3.515 r  u_feature_gen/t_feature[15]_i_273/O
+                         net (fo=2, unplaced)         0.219     3.734    u_feature_gen/t_feature[15]_i_273_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.771 r  u_feature_gen/t_feature[15]_i_281/O
+                         net (fo=1, unplaced)         0.023     3.794    u_feature_gen/t_feature[15]_i_281_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     3.991 r  u_feature_gen/t_feature_reg[15]_i_198/CO[7]
+                         net (fo=1, unplaced)         0.005     3.996    u_feature_gen/t_feature_reg[15]_i_198_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     4.052 r  u_feature_gen/t_feature_reg[15]_i_118/O[0]
+                         net (fo=2, unplaced)         0.186     4.238    u_feature_gen/t_feature_reg[15]_i_118_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.070     4.308 r  u_feature_gen/t_feature[15]_i_106/O
+                         net (fo=2, unplaced)         0.219     4.527    u_feature_gen/t_feature[15]_i_106_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.564 r  u_feature_gen/t_feature[15]_i_114/O
+                         net (fo=1, unplaced)         0.023     4.587    u_feature_gen/t_feature[15]_i_114_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     4.784 r  u_feature_gen/t_feature_reg[15]_i_54/CO[7]
+                         net (fo=1, unplaced)         0.005     4.789    u_feature_gen/t_feature_reg[15]_i_54_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     4.845 r  u_feature_gen/t_feature_reg[15]_i_12/O[0]
+                         net (fo=3, unplaced)         0.192     5.037    u_feature_gen/t_feature_reg[15]_i_12_n_15
+                         LUT2 (Prop_LUT2_I0_O)        0.068     5.105 r  u_feature_gen/t_feature[15]_i_46/O
+                         net (fo=1, unplaced)         0.245     5.350    u_feature_gen/t_feature[15]_i_46_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[4])
+                                                      0.160     5.510 r  u_feature_gen/t_feature_reg[15]_i_11/CO[4]
+                         net (fo=19, unplaced)        0.232     5.742    u_feature_gen/t_feature_reg[15]_i_11_n_3
+                         LUT5 (Prop_LUT5_I1_O)        0.070     5.812 f  u_feature_gen/t_feature[15]_i_69/O
+                         net (fo=1, unplaced)         0.140     5.952    u_feature_gen/t_feature[15]_i_69_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     6.042 r  u_feature_gen/t_feature[15]_i_29/O
+                         net (fo=1, unplaced)         0.140     6.182    u_feature_gen/t_feature[15]_i_29_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.090     6.272 r  u_feature_gen/t_feature[15]_i_7/O
+                         net (fo=17, unplaced)        0.231     6.503    u_feature_gen/t_feature[15]_i_7_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.541 r  u_feature_gen/t_feature[15]_i_3/O
+                         net (fo=16, unplaced)        0.230     6.771    u_feature_gen/t_feature[15]_i_3_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     6.809 r  u_feature_gen/t_feature[0]_i_1/O
+                         net (fo=1, unplaced)         0.048     6.857    u_feature_gen/quantize_absolute_return[0]
+                         FDRE                                         r  u_feature_gen/t_feature_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2656, unset)         0.021     0.021    u_feature_gen/clk
+                         FDRE                                         r  u_feature_gen/t_feature_reg[0]/C

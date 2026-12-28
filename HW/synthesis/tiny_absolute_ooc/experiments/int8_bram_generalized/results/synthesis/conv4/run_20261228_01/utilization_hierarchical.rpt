@@ -1,0 +1,28 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec 28 12:20:56 2026
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-main/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/results/synthesis/conv4/run_20261228_01/utilization_hierarchical.rpt
+| Design       : convolution_tiny_int8_bram_generalized
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                  Instance                  |             Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| convolution_tiny_int8_bram_generalized     |                          (top) |       9743 |       9743 |       0 |    0 | 2814 |      7 |      1 |    0 |          3 |
+|   (convolution_tiny_int8_bram_generalized) |                          (top) |        359 |        359 |       0 |    0 | 2114 |      0 |      0 |    0 |          3 |
+|   context_mem                              | tiny_context_memory_bram_param |       9384 |       9384 |       0 |    0 |  700 |      7 |      1 |    0 |          0 |
++--------------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+

@@ -1,0 +1,18 @@
+{
+  "name": "sample_1",
+  "sample_index": 1,
+  "label": 11,
+  "events": 9386,
+  "connected_edges": 136625,
+  "feature_rows_differing_from_pytorch_quantization": 2,
+  "feature_scalar_mismatches": 2,
+  "max_abs_feature_quantized_difference": 1,
+  "integer_mean_rows_differing_from_historical_float_mean": 0,
+  "integer_mean_scalar_differences": 0,
+  "hardware_q_rows_differing_from_historical_q": 0,
+  "feature_order": [
+    "absolute_mean_timestamp/time_window",
+    "absolute_mean_channel/num_channels"
+  ],
+  "conv1_output_channels": 8
+}

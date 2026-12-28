@@ -1,0 +1,625 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Mon Dec 28 12:14:20 2026
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing_summary -delay_type max -report_unconstrained -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-main/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/results/synthesis/conv2/run_20261228_01/timing_summary.rpt
+| Design            : convolution_tiny_int8_bram_generalized
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze
+  Name    Max Paths  Min Paths
+  ------  ---------  ---------
+  Slow    Yes        Yes
+  Fast    Yes        Yes
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (454)
+6. checking no_output_delay (519)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (454)
+--------------------------------
+ There are 454 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (519)
+---------------------------------
+ There are 519 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+     -8.281    -1939.530                    256                 3350        4.458        0.000                       0                  1845
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----  ------------       ----------      --------------
+clk    {0.000 5.000}      10.000          100.000
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+-----             -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+clk                -8.281    -1939.530                    256                 3350        4.458        0.000                       0                  1845
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints
+----------    --------          -------      -------  ---------------------  -------------------
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints
+----------    ----------    --------          -------      -------  ---------------------  -------------------
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+(none)
+(none)        clk
+(none)                      clk
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :          256  Failing Endpoints,  Worst Slack       -8.281ns,  Total Violation    -1939.530ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        4.458ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -8.281ns  (required time - arrival time)
+  Source:                 edges_reg_reg[3][dt][0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            maxima_reg[0][0]/CE
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        18.176ns  (logic 7.129ns (39.222%)  route 11.047ns (60.778%))
+  Logic Levels:           87  (CARRY8=36 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT1=4 LUT2=10 LUT3=4 LUT4=2 LUT5=5 LUT6=18 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1844, unset)         0.030     0.030    clk
+                         FDRE                                         r  edges_reg_reg[3][dt][0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  edges_reg_reg[3][dt][0]/Q
+                         net (fo=2, unplaced)         0.154     0.261    context_mem/g0_b7__0_i_1247_12[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.145     0.406 r  context_mem/g0_b7__0_i_1882/O
+                         net (fo=1, unplaced)         0.032     0.438    context_mem/g0_b7__0_i_1882_n_0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     0.507 r  context_mem/g0_b7__0_i_1604/O
+                         net (fo=1, unplaced)         0.000     0.507    context_mem/g0_b7__0_i_1604_n_0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     0.537 r  context_mem/g0_b7__0_i_1300/O
+                         net (fo=4, unplaced)         0.198     0.735    context_mem/g0_b7__0_i_1300_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.038     0.773 r  context_mem/g0_b7__0_i_1294/O
+                         net (fo=24, unplaced)        0.239     1.012    context_mem/g0_b7__0_i_1294_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.050 r  context_mem/g0_b7__0_i_1159/O
+                         net (fo=34, unplaced)        0.247     1.297    context_mem/g0_b7__0_i_1159_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     1.335 r  context_mem/g0_b7__0_i_1100/O
+                         net (fo=50, unplaced)        0.256     1.591    context_mem/g0_b7__0_i_1100_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     1.629 r  context_mem/g0_b7__0_i_1054/O
+                         net (fo=45, unplaced)        0.253     1.882    context_mem/g0_b7__0_i_1054_n_0
+                         LUT2 (Prop_LUT2_I0_O)        0.038     1.920 r  context_mem/g0_b7__0_i_2209/O
+                         net (fo=1, unplaced)         0.187     2.107    context_mem/g0_b7__0_i_2209_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_O[4])
+                                                      0.146     2.253 r  context_mem/g0_b7__0_i_1923/O[4]
+                         net (fo=2, unplaced)         0.184     2.437    context_mem/g0_b7__0_i_1923_n_11
+                         LUT3 (Prop_LUT3_I2_O)        0.038     2.475 r  context_mem/g0_b7__0_i_1927/O
+                         net (fo=3, unplaced)         0.192     2.667    context_mem/g0_b7__0_i_1927_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.038     2.705 r  context_mem/g0_b7__0_i_1628/O
+                         net (fo=1, unplaced)         0.185     2.890    context_mem/g0_b7__0_i_1628_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     3.007 r  context_mem/g0_b7__0_i_1333/CO[7]
+                         net (fo=1, unplaced)         0.005     3.012    context_mem/g0_b7__0_i_1333_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     3.068 r  context_mem/g0_b7__0_i_1166/O[0]
+                         net (fo=28, unplaced)        0.243     3.311    context_mem/g0_b7__0_i_1166_n_15
+                         LUT3 (Prop_LUT3_I0_O)        0.068     3.379 r  context_mem/g0_b7__0_i_1891/O
+                         net (fo=1, unplaced)         0.245     3.624    context_mem/g0_b7__0_i_1891_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     3.741 r  context_mem/g0_b7__0_i_1615/CO[7]
+                         net (fo=1, unplaced)         0.005     3.746    context_mem/g0_b7__0_i_1615_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     3.822 r  context_mem/g0_b7__0_i_1656/O[1]
+                         net (fo=4, unplaced)         0.196     4.018    context_mem/g0_b7__0_i_1656_n_14
+                         LUT2 (Prop_LUT2_I1_O)        0.038     4.056 r  context_mem/g0_b7__0_i_1938/O
+                         net (fo=1, unplaced)         0.186     4.242    context_mem/g0_b7__0_i_1938_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.037     4.279 r  context_mem/g0_b7__0_i_1649/O
+                         net (fo=1, unplaced)         0.029     4.308    context_mem/g0_b7__0_i_1649_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     4.474 r  context_mem/g0_b7__0_i_1334/CO[7]
+                         net (fo=1, unplaced)         0.005     4.479    context_mem/g0_b7__0_i_1334_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.555 f  context_mem/g0_b7__0_i_1156/O[1]
+                         net (fo=1, unplaced)         0.184     4.739    context_mem/g0_b7__0_i_1156_n_14
+                         LUT1 (Prop_LUT1_I0_O)        0.037     4.776 r  context_mem/g0_b7__0_i_1325/O
+                         net (fo=1, unplaced)         0.021     4.797    context_mem/g0_b7__0_i_1325_n_0
+                         CARRY8 (Prop_CARRY8_S[4]_CO[7])
+                                                      0.163     4.960 r  context_mem/g0_b7__0_i_1145/CO[7]
+                         net (fo=1, unplaced)         0.005     4.965    context_mem/g0_b7__0_i_1145_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.041 f  context_mem/g0_b7__0_i_992/O[1]
+                         net (fo=3, unplaced)         0.190     5.231    context_mem/g0_b7__0_i_992_n_14
+                         LUT1 (Prop_LUT1_I0_O)        0.037     5.268 r  context_mem/g0_b7__0_i_1141/O
+                         net (fo=1, unplaced)         0.032     5.300    context_mem/g0_b7__0_i_1141_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     5.470 f  context_mem/g0_b7__0_i_985/CO[7]
+                         net (fo=1, unplaced)         0.005     5.475    context_mem/g0_b7__0_i_985_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     5.497 f  context_mem/g0_b7__0_i_907/CO[7]
+                         net (fo=1, unplaced)         0.005     5.502    context_mem/g0_b7__0_i_907_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[1])
+                                                      0.042     5.544 f  context_mem/g0_b7__0_i_910/CO[1]
+                         net (fo=13, unplaced)        0.223     5.767    context_mem/g0_b7__0_i_910_n_6
+                         LUT4 (Prop_LUT4_I2_O)        0.038     5.805 r  context_mem/g0_b7__0_i_1392/O
+                         net (fo=1, unplaced)         0.186     5.991    context_mem/g0_b7__0_i_1392_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.029 f  context_mem/g0_b7__0_i_1169/O
+                         net (fo=2, unplaced)         0.186     6.215    context_mem/g0_b7__0_i_1169_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.253 r  context_mem/g0_b7__0_i_1010/O
+                         net (fo=1, unplaced)         0.186     6.439    context_mem/g0_b7__0_i_1010_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.477 r  context_mem/g0_b7__0_i_909/O
+                         net (fo=1, unplaced)         0.186     6.663    context_mem/g0_b7__0_i_909_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.701 f  context_mem/g0_b7__0_i_838/O
+                         net (fo=15, unplaced)        0.228     6.929    context_mem/g0_b7__0_i_838_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     6.967 r  context_mem/g0_b7__0_i_841/O
+                         net (fo=7, unplaced)         0.211     7.178    context_mem/g0_b7__0_i_841_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     7.216 r  context_mem/g0_b7__0_i_844/O
+                         net (fo=19, unplaced)        0.234     7.450    context_mem/g0_b7__0_i_844_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.488 r  context_mem/g0_b7__0_i_855/O
+                         net (fo=10, unplaced)        0.219     7.707    context_mem/g0_b7__0_i_855_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     7.745 f  context_mem/g0_b31__0_i_602/O
+                         net (fo=11, unplaced)        0.221     7.966    context_mem/g0_b31__0_i_602_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.068     8.034 r  context_mem/g0_b31__0_i_613/O
+                         net (fo=1, unplaced)         0.245     8.279    context_mem/g0_b31__0_i_613_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[2])
+                                                      0.069     8.348 r  context_mem/g0_b31__0_i_534/CO[2]
+                         net (fo=4, unplaced)         0.198     8.546    context_mem/g0_b31__0_i_534_n_5
+                         LUT3 (Prop_LUT3_I2_O)        0.038     8.584 r  context_mem/g0_b7__0_i_710/O
+                         net (fo=1, unplaced)         0.186     8.770    context_mem/g0_b7__0_i_710_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.039     8.809 r  context_mem/g0_b7__0_i_641/O
+                         net (fo=1, unplaced)         0.022     8.831    context_mem/g0_b7__0_i_641_n_0
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     8.955 r  context_mem/g0_b7__0_i_563/CO[7]
+                         net (fo=1, unplaced)         0.005     8.960    context_mem/g0_b7__0_i_563_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     9.036 r  context_mem/g0_b31__0_i_394/O[1]
+                         net (fo=2, unplaced)         0.184     9.220    context_mem/g0_b31__0_i_394_n_14
+                         LUT2 (Prop_LUT2_I0_O)        0.037     9.257 r  context_mem/g0_b31__0_i_459/O
+                         net (fo=1, unplaced)         0.029     9.286    context_mem/g0_b31__0_i_459_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     9.452 r  context_mem/g0_b31__0_i_392/CO[7]
+                         net (fo=1, unplaced)         0.005     9.457    context_mem/g0_b31__0_i_392_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     9.513 r  context_mem/g0_b31__0_i_318/O[0]
+                         net (fo=1, unplaced)         0.186     9.699    context_mem/g0_b31__0_i_318_n_15
+                         LUT2 (Prop_LUT2_I1_O)        0.038     9.737 r  context_mem/g0_b31__0_i_323/O
+                         net (fo=1, unplaced)         0.020     9.757    context_mem/g0_b31__0_i_323_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_O[1])
+                                                      0.096     9.853 f  context_mem/g0_b31__0_i_242/O[1]
+                         net (fo=4, unplaced)         0.196    10.049    context_mem/g0_b31__0_i_242_n_14
+                         LUT1 (Prop_LUT1_I0_O)        0.072    10.121 r  context_mem/g0_b31__0_i_243/O
+                         net (fo=1, unplaced)         0.218    10.339    context_mem/g0_b31__0_i_243_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_O[2])
+                                                      0.099    10.438 r  context_mem/g0_b31__0_i_165/O[2]
+                         net (fo=3, unplaced)         0.192    10.630    context_mem/g0_b31__0_i_165_n_13
+                         LUT2 (Prop_LUT2_I1_O)        0.037    10.667 r  context_mem/g0_b31__0_i_170/O
+                         net (fo=1, unplaced)         0.028    10.695    context_mem/g0_b31__0_i_170_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[2])
+                                                      0.058    10.753 r  context_mem/g0_b31__0_i_96/O[2]
+                         net (fo=3, unplaced)         0.192    10.945    context_mem/g0_b31__0_i_96_n_13
+                         LUT2 (Prop_LUT2_I1_O)        0.037    10.982 r  context_mem/g0_b31__0_i_102/O
+                         net (fo=1, unplaced)         0.028    11.010    context_mem/g0_b31__0_i_102_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[2])
+                                                      0.058    11.068 r  context_mem/g0_b31__0_i_58/O[2]
+                         net (fo=3, unplaced)         0.192    11.260    context_mem/g0_b31__0_i_58_n_13
+                         LUT2 (Prop_LUT2_I1_O)        0.037    11.297 r  context_mem/g0_b31__0_i_65/O
+                         net (fo=1, unplaced)         0.028    11.325    context_mem/g0_b31__0_i_65_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[2])
+                                                      0.058    11.383 r  context_mem/g0_b31__0_i_20/O[2]
+                         net (fo=3, unplaced)         0.192    11.575    context_mem/g0_b31__0_i_20_n_13
+                         LUT2 (Prop_LUT2_I1_O)        0.037    11.612 r  context_mem/g0_b31__0_i_28/O
+                         net (fo=1, unplaced)         0.028    11.640    context_mem/g0_b31__0_i_28_n_0
+                         CARRY8 (Prop_CARRY8_S[2]_O[4])
+                                                      0.167    11.807 r  context_mem/g0_b31__0_i_6/O[4]
+                         net (fo=3, unplaced)         0.190    11.997    context_mem/g0_b31__0_i_6_n_11
+                         LUT2 (Prop_LUT2_I1_O)        0.037    12.034 r  context_mem/g0_b31__0_i_14/O
+                         net (fo=1, unplaced)         0.021    12.055    context_mem/g0_b31__0_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[4]_CO[7])
+                                                      0.163    12.218 r  context_mem/g0_b31__0_i_3/CO[7]
+                         net (fo=1, unplaced)         0.005    12.223    context_mem/g0_b31__0_i_3_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056    12.279 r  context_mem/g0_b31__0_i_2/O[0]
+                         net (fo=3, unplaced)         0.192    12.471    context_mem/C[24]
+                         LUT2 (Prop_LUT2_I1_O)        0.038    12.509 r  context_mem/g0_b31__0_i_5/O
+                         net (fo=1, unplaced)         0.020    12.529    context_mem/g0_b31__0_i_5_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_CO[1])
+                                                      0.109    12.638 r  context_mem/g0_b31__0_i_1/CO[1]
+                         net (fo=7, unplaced)         0.209    12.847    context_mem/g0_b31__0_i_1_n_6
+                         LUT5 (Prop_LUT5_I4_O)        0.037    12.884 r  context_mem/g0_b31__2/O
+                         net (fo=1, unplaced)         0.032    12.916    context_mem/g0_b31__2_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170    13.086 r  context_mem/p_0_in__1_i_1/CO[7]
+                         net (fo=1, unplaced)         0.005    13.091    context_mem/p_0_in__1_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056    13.147 f  context_mem/p_0_in_i_1/O[0]
+                         net (fo=20, unplaced)        0.223    13.370    p_0_in__1/B[15]
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_B[15]_B2_DATA[15])
+                                                      0.151    13.521 r  p_0_in__1/DSP_A_B_DATA_INST/B2_DATA[15]
+                         net (fo=1, unplaced)         0.000    13.521    p_0_in__1/DSP_A_B_DATA.B2_DATA<15>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_B2_DATA[15]_B2B1[15])
+                                                      0.073    13.594 r  p_0_in__1/DSP_PREADD_DATA_INST/B2B1[15]
+                         net (fo=1, unplaced)         0.000    13.594    p_0_in__1/DSP_PREADD_DATA.B2B1<15>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_B2B1[15]_V[15])
+                                                      0.609    14.203 f  p_0_in__1/DSP_MULTIPLIER_INST/V[15]
+                         net (fo=1, unplaced)         0.000    14.203    p_0_in__1/DSP_MULTIPLIER.V<15>
+                         DSP_M_DATA (Prop_DSP_M_DATA_V[15]_V_DATA[15])
+                                                      0.046    14.249 r  p_0_in__1/DSP_M_DATA_INST/V_DATA[15]
+                         net (fo=1, unplaced)         0.000    14.249    p_0_in__1/DSP_M_DATA.V_DATA<15>
+                         DSP_ALU (Prop_DSP_ALU_V_DATA[15]_ALU_OUT[15])
+                                                      0.571    14.820 f  p_0_in__1/DSP_ALU_INST/ALU_OUT[15]
+                         net (fo=1, unplaced)         0.000    14.820    p_0_in__1/DSP_ALU.ALU_OUT<15>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[15]_P[15])
+                                                      0.109    14.929 r  p_0_in__1/DSP_OUTPUT_INST/P[15]
+                         net (fo=3, unplaced)         0.215    15.144    p_0_in__1_n_90
+                         LUT4 (Prop_LUT4_I0_O)        0.100    15.244 r  maxima[0][7]_i_65/O
+                         net (fo=1, unplaced)         0.186    15.430    maxima[0][7]_i_65_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.038    15.468 r  maxima[0][7]_i_39/O
+                         net (fo=1, unplaced)         0.186    15.654    maxima[0][7]_i_39_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038    15.692 r  maxima[0][7]_i_15/O
+                         net (fo=1, unplaced)         0.020    15.712    maxima[0][7]_i_15_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199    15.911 f  maxima_reg[0][7]_i_5/CO[7]
+                         net (fo=1, unplaced)         0.005    15.916    maxima_reg[0][7]_i_5_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    15.938 f  maxima_reg[0][7]_i_81/CO[7]
+                         net (fo=1, unplaced)         0.005    15.943    maxima_reg[0][7]_i_81_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    15.965 f  maxima_reg[0][7]_i_49/CO[7]
+                         net (fo=1, unplaced)         0.005    15.970    maxima_reg[0][7]_i_49_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    15.992 f  maxima_reg[0][7]_i_24/CO[7]
+                         net (fo=1, unplaced)         0.005    15.997    maxima_reg[0][7]_i_24_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057    16.054 f  maxima_reg[0][7]_i_7/CO[2]
+                         net (fo=53, unplaced)        0.257    16.311    maxima_reg[0][7]_i_7_n_5
+                         LUT1 (Prop_LUT1_I0_O)        0.070    16.381 r  maxima[0][7]_i_48/O
+                         net (fo=1, unplaced)         0.260    16.641    maxima[0][7]_i_48_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140    16.781 r  maxima_reg[0][7]_i_16/CO[7]
+                         net (fo=1, unplaced)         0.005    16.786    maxima_reg[0][7]_i_16_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    16.808 r  maxima_reg[0][7]_i_6/CO[7]
+                         net (fo=16, unplaced)        0.160    16.968    maxima_reg[0][7]_i_6_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.038    17.006 r  maxima[15][7]_i_6/O
+                         net (fo=1, unplaced)         0.233    17.239    maxima[15][7]_i_6_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[3])
+                                                      0.182    17.421 r  maxima_reg[15][7]_i_2/CO[3]
+                         net (fo=6, unplaced)         0.113    17.534    maxima_reg[15][7]_i_2_n_4
+                         LUT3 (Prop_LUT3_I1_O)        0.038    17.572 r  maxima[0][7]_i_8/O
+                         net (fo=1, unplaced)         0.186    17.758    maxima[0][7]_i_8_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.038    17.796 r  maxima[0][7]_i_3/O
+                         net (fo=5, unplaced)         0.204    18.000    maxima[0][7]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038    18.038 r  maxima[0][7]_i_1/O
+                         net (fo=8, unplaced)         0.168    18.206    maxima[0][7]_i_1_n_0
+                         FDSE                                         r  maxima_reg[0][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1844, unset)         0.021    10.021    clk
+                         FDSE                                         r  maxima_reg[0][0]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDSE (Setup_FDSE_C_CE)      -0.061     9.925    maxima_reg[0][0]
+  -------------------------------------------------------------------
+                         required time                          9.925
+                         arrival time                         -18.206
+  -------------------------------------------------------------------
+                         slack                                 -8.281
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.569         10.000      8.431                context_mem/payload_mem_reg_bram_0/CLKARDCLK
+Low Pulse Width   Slow    RAMB36E2/CLKARDCLK  n/a            0.542         5.000       4.458                g0_b7__0_i_83/CLKARDCLK
+High Pulse Width  Slow    RAMB36E2/CLKARDCLK  n/a            0.542         5.000       4.458                g0_b7__0_i_83/CLKARDCLK
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:
+
+Max Delay             2 Endpoints
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            busy
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.053ns  (logic 0.053ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (LUT2=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  reset (IN)
+                         net (fo=1148, unset)         0.000     0.000    reset
+                         LUT2 (Prop_LUT2_I0_O)        0.053     0.053 r  busy_INST_0/O
+                         net (fo=0)                   0.000     0.053    busy
+                                                                      r  busy (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk
+  To Clock:
+
+Max Delay           519 Endpoints
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 FSM_onehot_state_reg[1]/C
+                            (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            busy
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.280ns  (logic 0.115ns (41.071%)  route 0.165ns (58.929%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1844, unset)         0.030     0.030    clk
+                         FDSE                                         r  FSM_onehot_state_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDSE (Prop_FDSE_C_Q)         0.077     0.107 f  FSM_onehot_state_reg[1]/Q
+                         net (fo=8, unplaced)         0.165     0.272    FSM_onehot_state_reg_n_0_[1]
+                         LUT2 (Prop_LUT2_I1_O)        0.038     0.310 r  busy_INST_0/O
+                         net (fo=0)                   0.000     0.310    busy
+                                                                      r  busy (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  clk
+
+Max Delay          1090 Endpoints
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 in_event[valid]
+                            (input port)
+  Destination:            g0_b7__0_i_83/ENARDEN
+                            (rising edge-triggered cell RAMB36E2 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.626ns  (logic 0.150ns (23.962%)  route 0.476ns (76.038%))
+  Logic Levels:           2  (LUT2=1 LUT5=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  in_event[valid] (IN)
+                         net (fo=1, unset)            0.000     0.000    context_mem/in_event[valid]
+                         LUT2 (Prop_LUT2_I1_O)        0.038     0.038 r  context_mem/event_reg[valid]_i_1/O
+                         net (fo=473, unplaced)       0.261     0.299    context_mem/event_reg[0]
+                         LUT5 (Prop_LUT5_I0_O)        0.112     0.411 r  context_mem/g0_b7__0_i_184/O
+                         net (fo=2, unplaced)         0.215     0.626    context_mem_n_46
+                         RAMB36E2                                     r  g0_b7__0_i_83/ENARDEN
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1844, unset)         0.000     0.000    clk
+                         RAMB36E2                                     r  g0_b7__0_i_83/CLKARDCLK

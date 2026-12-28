@@ -1,0 +1,18 @@
+{
+  "name": "directed_03",
+  "sample_index": 3,
+  "label": -1,
+  "events": 1,
+  "connected_edges": 0,
+  "feature_rows_differing_from_pytorch_quantization": 0,
+  "feature_scalar_mismatches": 0,
+  "max_abs_feature_quantized_difference": 0,
+  "integer_mean_rows_differing_from_historical_float_mean": 0,
+  "integer_mean_scalar_differences": 0,
+  "hardware_q_rows_differing_from_historical_q": 0,
+  "feature_order": [
+    "absolute_mean_timestamp/time_window",
+    "absolute_mean_channel/num_channels"
+  ],
+  "conv1_output_channels": 8
+}

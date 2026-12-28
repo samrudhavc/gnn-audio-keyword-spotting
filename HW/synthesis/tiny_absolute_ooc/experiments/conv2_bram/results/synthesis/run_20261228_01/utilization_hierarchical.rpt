@@ -1,0 +1,28 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec 28 11:06:32 2026
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-main/HW/synthesis/tiny_absolute_ooc/experiments/conv2_bram/results/synthesis/run_20261228_01/utilization_hierarchical.rpt
+| Design       : convolution_tiny_int8_bram
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------+---------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|            Instance            |           Module          | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------+---------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| convolution_tiny_int8_bram     |                     (top) |       4100 |       4100 |       0 |    0 | 1860 |      3 |      0 |    0 |          3 |
+|   (convolution_tiny_int8_bram) |                     (top) |        182 |        182 |       0 |    0 | 1159 |      1 |      0 |    0 |          3 |
+|   context_mem                  | conv2_context_memory_bram |       3918 |       3918 |       0 |    0 |  701 |      2 |      0 |    0 |          0 |
++--------------------------------+---------------------------+------------+------------+---------+------+------+--------+--------+------+------------+

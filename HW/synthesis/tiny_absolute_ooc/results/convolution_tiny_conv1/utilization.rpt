@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sun Dec 27 16:57:29 2026
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file /tmp/tiny_absolute_ooc_runs/convolution_tiny_conv1_20261227/utilization.rpt
+| Design       : convolution_tiny_conv1
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|          Instance          |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| convolution_tiny_conv1     |                        (top) |       6650 |       6210 |     440 |    0 | 1726 |      0 |      0 |    0 |         32 |
+|   (convolution_tiny_conv1) |                        (top) |       1201 |        761 |     440 |    0 | 1661 |      0 |      0 |    0 |          0 |
+|   macs[0].mac              |   vector_multiplication_tiny |        406 |        406 |       0 |    0 |    9 |      0 |      0 |    0 |          4 |
+|   macs[1].mac              | vector_multiplication_tiny_0 |       2689 |       2689 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
+|   macs[2].mac              | vector_multiplication_tiny_1 |        381 |        381 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
+|   macs[3].mac              | vector_multiplication_tiny_2 |        405 |        405 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
+|   macs[4].mac              | vector_multiplication_tiny_3 |        393 |        393 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
+|   macs[5].mac              | vector_multiplication_tiny_4 |        394 |        394 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
+|   macs[6].mac              | vector_multiplication_tiny_5 |        393 |        393 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
+|   macs[7].mac              | vector_multiplication_tiny_6 |        388 |        388 |       0 |    0 |    8 |      0 |      0 |    0 |          4 |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+

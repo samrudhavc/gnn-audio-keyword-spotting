@@ -51,6 +51,11 @@ hs_err_pid*.log
 /HW/verification/tiny_pool/build/
 /HW/verification/tiny_pool/gui_project/
 
+# Vivado workspaces and temporary synthesis scratch under the Tiny OOC tree.
+# Source Tcl, constraints, summaries, and selected reports remain trackable.
+HW/synthesis/**/gui_project/
+HW/synthesis/**/results/**/tmp_*/
+
 # Keep only selected results
 SW/results/*
 !SW/results/figures/
