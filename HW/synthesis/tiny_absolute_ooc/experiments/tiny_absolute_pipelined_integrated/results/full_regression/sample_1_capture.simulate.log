@@ -1,0 +1,11 @@
+Time resolution is 1 ps
+PIPELINED_INTEGRATION dataset=sample_1 samples=1 events=9386 connected_edges=136625 accepted=9386 gold_c1=9386 gold_c2=9386 gold_c3=9386 gold_c4=9386 pipeline_c1=9386 pipeline_c2=9386 pipeline_c3=9386 pipeline_c4=9386 pooled_baseline=1 pooled_pipeline=1 checks=22254395 errors=0 ready_mismatch_cycles=1752120
+STAGE=1 latency_gold_min=115 max=115 avg=115.00 latency_pipeline_min=115 max=115 avg=115.00
+STAGE=2 latency_gold_min=155 max=491 avg=387.90 latency_pipeline_min=159 max=579 avg=450.13
+STAGE=3 latency_gold_min=211 max=1219 avg=909.70 latency_pipeline_min=219 max=1395 avg=1034.15
+STAGE=4 latency_gold_min=299 max=2651 avg=1929.30 latency_pipeline_min=311 max=2915 avg=2115.98
+POOL final_event_to_valid_gold_avg=364.00 pipeline_avg=376.00 sample_first_accept_to_pool_gold_min=19879369 max=19879369 avg=19879369.00 pipeline_min=19879381 max=19879381 avg=19879381.00
+ACCEPT_INTERVAL serialized_driver_min=313 max=2917 avg=2118.17 cycles (not a saturated throughput measurement)
+TOTAL_CYCLES=19879393
+$finish called at time : 198793930 ns : File "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/tb_tiny_graph_pool_absolute_pipelined.sv" Line 313
+INFO: xsimkernel Simulation Memory Usage: 551028 KB (Peak: 565476 KB), Simulation CPU Usage: 226470 ms

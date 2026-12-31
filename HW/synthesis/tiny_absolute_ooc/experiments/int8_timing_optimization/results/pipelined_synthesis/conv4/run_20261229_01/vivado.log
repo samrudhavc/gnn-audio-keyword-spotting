@@ -1,0 +1,539 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec 29 18:40:51 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/synth_pipelined_int8.tcl
+# if {[llength $argv] != 2} {error "usage: synth_pipelined_int8.tcl <profile> <result-directory>"}
+# set profile [lindex $argv 0]
+# set out_dir [file normalize [lindex $argv 1]]
+# set expdir [file dirname [file normalize [info script]]]
+# set root [file normalize [file join $expdir .. .. .. .. ..]]
+# set part xczu7ev-ffvc1156-2-e
+# set top convolution_tiny_int8_bram_pipelined
+# set xdc [file join $root HW synthesis tiny_absolute_ooc clock_10ns.xdc]
+# set pkg [file join $root HW src mnist_pkg.sv]
+# set mem_rtl [file join $root HW synthesis tiny_absolute_ooc experiments int8_bram_generalized tiny_context_memory_bram_param.sv]
+# set engine_rtl [file join $expdir convolution_tiny_int8_bram_pipelined.sv]
+# switch -- $profile {
+#     conv2 {
+#         set input_features 8; set output_features 16
+#         set input_zero 123; set weight_zero 131; set output_zero 147
+#         set input_scale 261778656; set multiplier 62865412
+#         set context_depth 700; set context_width 64; set weight_words 32
+#         set weight [file join $root HW mem_tiny conv_2_weights.mem]
+#     }
+#     conv3 {
+#         set input_features 16; set output_features 32
+#         set input_zero 147; set weight_zero 114; set output_zero 135
+#         set input_scale 302987200; set multiplier 45890364
+#         set context_depth 700; set context_width 128; set weight_words 96
+#         set weight [file join $root HW mem_tiny conv_3_weights.mem]
+#     }
+#     conv4 {
+#         set input_features 32; set output_features 64
+#         set input_zero 135; set weight_zero 119; set output_zero 118
+#         set input_scale 263328320; set multiplier 48936452
+#         set context_depth 700; set context_width 256; set weight_words 320
+#         set weight [file join $root HW mem_tiny conv_4_weights.mem]
+#     }
+#     default {error "unknown synthesis profile '$profile'"}
+# }
+# foreach p [list $xdc $pkg $mem_rtl $engine_rtl $weight] {
+#     if {![file exists $p]} {error "missing synthesis input: $p"}
+# }
+# file mkdir $out_dir
+# cd $out_dir
+# set_param general.maxThreads 1
+# puts "PROFILE=$profile"
+PROFILE=conv4
+# puts "TOP=$top"
+TOP=convolution_tiny_int8_bram_pipelined
+# puts "PART=$part"
+PART=xczu7ev-ffvc1156-2-e
+# puts "THREADS=1"
+THREADS=1
+# puts "CLOCK_XDC=$xdc"
+CLOCK_XDC=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc
+# puts "WEIGHT_FILE=$weight"
+WEIGHT_FILE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem
+# puts "CONTEXT=$context_depth x $context_width bits = [expr {$context_depth*$context_width}] payload bits"
+CONTEXT=700 x 256 bits = 179200 payload bits
+# puts "WEIGHT_DIMENSIONS=$output_features x [expr {$input_features/8+1}] 64-bit words = $weight_words words"
+WEIGHT_DIMENSIONS=64 x 5 64-bit words = 320 words
+# puts "ACCUMULATOR_BITS=40 PRODUCT_REQUANT_BITS=72"
+ACCUMULATOR_BITS=40 PRODUCT_REQUANT_BITS=72
+# puts "GENERIC INPUT_FEATURES=$input_features OUTPUT_FEATURES=$output_features"
+GENERIC INPUT_FEATURES=32 OUTPUT_FEATURES=64
+# puts "GENERIC INPUT_ZERO=$input_zero WEIGHT_ZERO=$weight_zero OUTPUT_ZERO=$output_zero"
+GENERIC INPUT_ZERO=135 WEIGHT_ZERO=119 OUTPUT_ZERO=118
+# puts "GENERIC INPUT_SCALE_Q32=$input_scale MULTIPLIER_Q32=$multiplier CONTEXT_DEPTH=$context_depth"
+GENERIC INPUT_SCALE_Q32=263328320 MULTIPLIER_Q32=48936452 CONTEXT_DEPTH=700
+# puts "SOURCE_ALLOWLIST=$pkg $mem_rtl $engine_rtl"
+SOURCE_ALLOWLIST=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv
+# create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1784.430 ; gain = 8.023 ; free physical = 3464 ; free virtual = 14649
+# read_verilog -sv $pkg
+# read_verilog -sv $mem_rtl
+# read_verilog -sv $engine_rtl
+# read_xdc $xdc
+# set synth_args [list synth_design -top $top -part $part -mode out_of_context -flatten_hierarchy rebuilt]
+# foreach {name value} [list INPUT_FEATURES $input_features OUTPUT_FEATURES $output_features INPUT_ZERO $input_zero WEIGHT_ZERO $weight_zero OUTPUT_ZERO $output_zero INPUT_SCALE_Q32 $input_scale MULTIPLIER_Q32 $multiplier CONTEXT_DEPTH $context_depth] {
+#     lappend synth_args -generic "$name=$value"
+# }
+# lappend synth_args -generic "WEIGHTS_PATH=\"$weight\""
+# puts "SYNTHESIS_COMMAND=$synth_args"
+SYNTHESIS_COMMAND=synth_design -top convolution_tiny_int8_bram_pipelined -part xczu7ev-ffvc1156-2-e -mode out_of_context -flatten_hierarchy rebuilt -generic INPUT_FEATURES=32 -generic OUTPUT_FEATURES=64 -generic INPUT_ZERO=135 -generic WEIGHT_ZERO=119 -generic OUTPUT_ZERO=118 -generic INPUT_SCALE_Q32=263328320 -generic MULTIPLIER_Q32=48936452 -generic CONTEXT_DEPTH=700 -generic WEIGHTS_PATH=\"/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem\"
+# set start_ms [clock milliseconds]
+# if {[catch {{*}$synth_args} message options]} {
+#     puts stderr "SYNTHESIS_FAILED: $message"
+#     puts stderr $options
+#     exit 1
+# }
+Command: synth_design -top convolution_tiny_int8_bram_pipelined -part xczu7ev-ffvc1156-2-e -mode out_of_context -flatten_hierarchy rebuilt -generic INPUT_FEATURES=32 -generic OUTPUT_FEATURES=64 -generic INPUT_ZERO=135 -generic WEIGHT_ZERO=119 -generic OUTPUT_ZERO=118 -generic INPUT_SCALE_Q32=263328320 -generic MULTIPLIER_Q32=48936452 -generic CONTEXT_DEPTH=700 -generic WEIGHTS_PATH=\"/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem\"
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 85406
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3078.117 ; gain = 150.688 ; free physical = 1936 ; free virtual = 13123
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-11067] parameter 'F_RADIUS' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:5]
+WARNING: [Synth 8-11067] parameter 'T_RADIUS' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:6]
+WARNING: [Synth 8-11067] parameter 'MAX_EDGES' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:7]
+WARNING: [Synth 8-11067] parameter 'PRECISION_GEN' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:8]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV1' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:9]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV2' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:10]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV3' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:11]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV4' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:12]
+WARNING: [Synth 8-11067] parameter 'T_WIDTH' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:14]
+WARNING: [Synth 8-11067] parameter 'F_WIDTH' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:15]
+WARNING: [Synth 8-11067] parameter 'NUM_CHANNEL' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:17]
+WARNING: [Synth 8-11067] parameter 'INPUT_PARAMETER' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:19]
+WARNING: [Synth 8-11067] parameter 'INPUT_DIM_1' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:21]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_1' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:22]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_2' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:23]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_3' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:24]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_4' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:25]
+WARNING: [Synth 8-11067] parameter 'ZERO_POINT' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:27]
+WARNING: [Synth 8-11067] parameter 'MULTIPLIER' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:28]
+WARNING: [Synth 8-11067] parameter 'SKIP_STEP' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:30]
+WARNING: [Synth 8-11067] parameter 'DELTA_T_WIDTH' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:44]
+WARNING: [Synth 8-11067] parameter 'GEN_MULTIPLIER_T' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:45]
+WARNING: [Synth 8-11067] parameter 'GEN_MULTIPLIER_F' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:46]
+WARNING: [Synth 8-11067] parameter 'GEN_ZERO_POINT' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:47]
+INFO: [Synth 8-6157] synthesizing module 'convolution_tiny_int8_bram_pipelined' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+	Parameter INPUT_FEATURES bound to: 32'sb00000000000000000000000000100000
+	Parameter OUTPUT_FEATURES bound to: 32'sb00000000000000000000000001000000
+	Parameter INPUT_ZERO bound to: 32'sb00000000000000000000000010000111
+	Parameter WEIGHT_ZERO bound to: 32'sb00000000000000000000000001110111
+	Parameter OUTPUT_ZERO bound to: 32'sb00000000000000000000000001110110
+	Parameter INPUT_SCALE_Q32 bound to: 64'sb0000000000000000000000000000000000001111101100100001001001000000
+	Parameter MULTIPLIER_Q32 bound to: 64'sb0000000000000000000000000000000000000010111010101011011000000100
+	Parameter CONTEXT_DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter WEIGHTS_PATH bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem - type: string
+INFO: [Synth 8-3876] $readmem data file '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem' is read successfully [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:74]
+INFO: [Synth 8-6157] synthesizing module 'tiny_context_memory_bram_param' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+	Parameter DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter DATA_WIDTH bound to: 32'sb00000000000000000000000100000000
+	Parameter ADDR_WIDTH bound to: 32'sb00000000000000000000000000001010
+INFO: [Synth 8-6155] done synthesizing module 'tiny_context_memory_bram_param' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'convolution_tiny_int8_bram_pipelined' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+WARNING: [Synth 8-6014] Unused sequential element s1_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s2_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s3_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3211.086 ; gain = 283.656 ; free physical = 1841 ; free virtual = 13026
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3211.086 ; gain = 283.656 ; free physical = 1841 ; free virtual = 13026
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3211.086 ; gain = 283.656 ; free physical = 1841 ; free virtual = 13026
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3211.086 ; gain = 0.000 ; free physical = 1840 ; free virtual = 13025
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3263.102 ; gain = 3.203 ; free physical = 1665 ; free virtual = 12852
+Finished Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3263.102 ; gain = 0.000 ; free physical = 1665 ; free virtual = 12852
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3263.137 ; gain = 0.000 ; free physical = 1665 ; free virtual = 12852
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3263.137 ; gain = 335.707 ; free physical = 1584 ; free virtual = 12778
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3271.105 ; gain = 343.676 ; free physical = 1584 ; free virtual = 12777
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3271.105 ; gain = 343.676 ; free physical = 1588 ; free virtual = 12782
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'convolution_tiny_int8_bram_pipelined'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+             SELECT_EDGE |                              011 |                              001
+           POSITION_PREP |                              100 |                              010
+            CHANNEL_PIPE |                              010 |                              011
+                  FINISH |                              001 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'convolution_tiny_int8_bram_pipelined'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 3271.105 ; gain = 343.676 ; free physical = 1679 ; free virtual = 12873
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics
+---------------------------------------------------------------------------------
+Detailed RTL Component Info :
++---Adders :
+	   3 Input   72 Bit       Adders := 1
+	   2 Input   64 Bit       Adders := 1
+	   2 Input   50 Bit       Adders := 1
+	   2 Input   32 Bit       Adders := 5
+	   2 Input    9 Bit       Adders := 69
+	   2 Input    8 Bit       Adders := 1
+	   2 Input    6 Bit       Adders := 1
+	   2 Input    5 Bit       Adders := 1
++---Registers :
+	              700 Bit    Registers := 1
+	              256 Bit    Registers := 2
+	               40 Bit    Registers := 3
+	               32 Bit    Registers := 1
+	               20 Bit    Registers := 2
+	               16 Bit    Registers := 42
+	               11 Bit    Registers := 1
+	               10 Bit    Registers := 2
+	                8 Bit    Registers := 163
+	                7 Bit    Registers := 3
+	                5 Bit    Registers := 4
+	                1 Bit    Registers := 51
++---Multipliers :
+	              27x40  Multipliers := 1
+	              33x64  Multipliers := 1
+	              16x33  Multipliers := 1
+	               4x32  Multipliers := 1
++---RAMs :
+	             175K Bit	(700 X 256 bit)          RAMs := 1
++---Muxes :
+	   2 Input  700 Bit        Muxes := 1
+	   5 Input   32 Bit        Muxes := 1
+	   2 Input   12 Bit        Muxes := 1
+	   2 Input   10 Bit        Muxes := 1
+	   2 Input    9 Bit        Muxes := 1
+	   2 Input    8 Bit        Muxes := 6
+	   5 Input    8 Bit        Muxes := 1
+	   5 Input    5 Bit        Muxes := 2
+	   5 Input    3 Bit        Muxes := 1
+	   2 Input    3 Bit        Muxes := 4
+	   2 Input    1 Bit        Muxes := 10
+	   4 Input    1 Bit        Muxes := 1
+	   3 Input    1 Bit        Muxes := 1
+	   5 Input    1 Bit        Muxes := 83
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x2eab604)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x2eab604)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (PCIN>>17)+(A:0x2eab604)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:42 ; elapsed = 00:01:43 . Memory (MB): peak = 3484.098 ; gain = 556.668 ; free physical = 1426 ; free virtual = 12621
+---------------------------------------------------------------------------------
+ Sort Area is  quotient_next3_0 : 0 0 : 2405 4827 : Used 1 time 0
+ Sort Area is  quotient_next3_0 : 0 1 : 2422 4827 : Used 1 time 0
+ Sort Area is  quotient_next3_3 : 0 0 : 518 518 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++-------------------------------------+--------------+---------------+----------------+
+|Module Name                          | RTL Object   | Depth x Width | Implemented As |
++-------------------------------------+--------------+---------------+----------------+
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | p_0_out      | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | p_0_out      | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | p_0_out      | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | p_0_out      | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | p_0_out      | 512x64        | LUT            |
++-------------------------------------+--------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name | RTL Object      | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights |
++------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|context_mem | payload_mem_reg | 700 x 256(READ_FIRST)  | W |   | 700 x 256(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 1,1,1,1,1,1,1,1 |
++------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------------------------+-----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                          | DSP Mapping                 | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG |
++-------------------------------------+-----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|convolution_tiny_int8_bram_pipelined | (A:0x2eab604)*B2            | 27     | 6      | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined | (A:0x2eab604)*B2            | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined | (PCIN>>17)+(A:0x2eab604)*B2 | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
++-------------------------------------+-----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:51 ; elapsed = 00:01:52 . Memory (MB): peak = 3940.449 ; gain = 1013.020 ; free physical = 1345 ; free virtual = 12556
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:13 ; elapsed = 00:02:15 . Memory (MB): peak = 4107.754 ; gain = 1180.324 ; free physical = 937 ; free virtual = 12158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name | RTL Object      | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights |
++------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|context_mem | payload_mem_reg | 700 x 256(READ_FIRST)  | W |   | 700 x 256(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 1,1,1,1,1,1,1,1 |
++------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance context_mem/payload_mem_reg_bram_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:20 ; elapsed = 00:02:21 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 669 ; free virtual = 11890
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:24 ; elapsed = 00:02:26 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 956 ; free virtual = 12173
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:25 ; elapsed = 00:02:26 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 956 ; free virtual = 12173
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:25 ; elapsed = 00:02:27 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 631 ; free virtual = 11849
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:25 ; elapsed = 00:02:27 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 631 ; free virtual = 11849
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:26 ; elapsed = 00:02:28 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 654 ; free virtual = 11872
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:26 ; elapsed = 00:02:28 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 654 ; free virtual = 11872
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                          | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG |
++-------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|convolution_tiny_int8_bram_pipelined | A*B'          | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined | A*B'          | 26     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined | PCIN>>17+A*B' | 0      | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
++-------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes:
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage:
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |CARRY8          |   556|
+|2     |DSP_ALU         |     3|
+|3     |DSP_A_B_DATA    |     3|
+|4     |DSP_C_DATA      |     3|
+|5     |DSP_MULTIPLIER  |     3|
+|6     |DSP_M_DATA      |     3|
+|7     |DSP_OUTPUT      |     3|
+|8     |DSP_PREADD      |     3|
+|9     |DSP_PREADD_DATA |     3|
+|10    |LUT1            |   222|
+|11    |LUT2            |  1796|
+|12    |LUT3            |  1385|
+|13    |LUT4            |  1040|
+|14    |LUT5            |  1599|
+|15    |LUT6            |  4723|
+|16    |MUXF7           |   593|
+|17    |MUXF8           |    87|
+|18    |RAMB18E2        |     1|
+|19    |RAMB36E2        |     7|
+|20    |FDRE            |  2919|
+|21    |FDSE            |   320|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:26 ; elapsed = 00:02:28 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 654 ; free virtual = 11872
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:19 ; elapsed = 00:02:21 . Memory (MB): peak = 4372.762 ; gain = 1393.281 ; free physical = 655 ; free virtual = 11873
+Synthesis Optimization Complete : Time (s): cpu = 00:02:26 ; elapsed = 00:02:28 . Memory (MB): peak = 4372.762 ; gain = 1445.332 ; free physical = 655 ; free virtual = 11873
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 4372.762 ; gain = 0.000 ; free physical = 841 ; free virtual = 12059
+INFO: [Netlist 29-17] Analyzing 1239 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'convolution_tiny_int8_bram_pipelined' is not ideal for floorplanning, since the cellview 'convolution_tiny_int8_bram_pipelined' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4372.762 ; gain = 0.000 ; free physical = 887 ; free virtual = 12089
+Finished Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4372.762 ; gain = 0.000 ; free physical = 887 ; free virtual = 12090
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 3 instances
+
+Synth Design complete | Checksum: 5c7529b2
+INFO: [Common 17-83] Releasing license: Synthesis
+30 Infos, 28 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:47 ; elapsed = 00:02:46 . Memory (MB): peak = 4372.762 ; gain = 2588.332 ; free physical = 925 ; free virtual = 12128
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3768.456; main = 3581.128; forked = 345.984
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6018.523; main = 4372.766; forked = 1645.758
+# set synth_seconds [expr {([clock milliseconds]-$start_ms)/1000.0}]
+# puts "SYNTH_DESIGN_ELAPSED_SECONDS=$synth_seconds"
+SYNTH_DESIGN_ELAPSED_SECONDS=165.922
+# set dcp [file join $out_dir pipelined_${profile}_synth.dcp]
+# write_checkpoint -force $dcp
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4372.762 ; gain = 0.000 ; free physical = 1009 ; free virtual = 12253
+INFO: [Common 17-1381] The checkpoint '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv4/run_20261229_01/pipelined_conv4_synth.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4372.762 ; gain = 0.000 ; free physical = 1016 ; free virtual = 12245
+# puts "CHECKPOINT=$dcp"
+CHECKPOINT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv4/run_20261229_01/pipelined_conv4_synth.dcp
+# report_utilization -file [file join $out_dir utilization.rpt]
+# report_utilization -hierarchical -file [file join $out_dir utilization_hierarchical.rpt]
+# report_timing_summary -delay_type max -report_unconstrained -file [file join $out_dir timing_summary_setup.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 4512.105 ; gain = 139.344 ; free physical = 917 ; free virtual = 12129
+# report_timing_summary -delay_type min -report_unconstrained -file [file join $out_dir timing_summary_hold.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min.
+# report_timing -delay_type max -max_paths 50 -input_pins -path_type full_clock_expanded -file [file join $out_dir critical_paths_setup.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 50 -nworst 1 -delay_type max -sort_by slack.
+# report_timing -delay_type min -max_paths 50 -input_pins -path_type full_clock_expanded -file [file join $out_dir critical_paths_hold.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 50 -nworst 1 -delay_type min -sort_by slack.
+# report_clocks -file [file join $out_dir clocks.rpt]
+# if {[catch {check_timing -verbose -file [file join $out_dir check_timing.rpt]} message]} {puts "CHECK_TIMING_REPORT_UNAVAILABLE=$message"}
+# if {[catch {report_ram_utilization -file [file join $out_dir ram_utilization.rpt]} message]} {puts "RAM_REPORT_UNAVAILABLE=$message"}
+report_ram_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4512.105 ; gain = 0.000 ; free physical = 807 ; free virtual = 12038
+# if {[catch {report_drc -file [file join $out_dir drc.rpt]} message]} {puts "DRC_REPORT_UNAVAILABLE=$message"}
+Command: report_drc -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv4/run_20261229_01/drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv4/run_20261229_01/drc.rpt.
+report_drc completed successfully
+# if {[catch {report_design_analysis -logic_level_distribution -file [file join $out_dir logic_levels.rpt]} message]} {puts "LOGIC_LEVEL_REPORT_UNAVAILABLE=$message"}
+# puts "SYNTHESIS_COMPLETE profile=$profile checkpoint=$dcp"
+SYNTHESIS_COMPLETE profile=conv4 checkpoint=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv4/run_20261229_01/pipelined_conv4_synth.dcp
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 18:44:21 2026...

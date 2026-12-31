@@ -678,3 +678,13 @@ results are unavailable; no timing closure is claimed. See
 `experiments/tiny_absolute_bram_integrated/INTEGRATED_SYNTHESIS_SUMMARY.md`
 and its persistent `results/synthesis/run_20261228_204702/` files. The
 attempt was not retried.
+
+## Complete pipelined integrated accelerator
+
+The isolated complete Tiny graph-to-pool pipeline has now completed OOC
+synthesis. Its report is in
+experiments/tiny_absolute_pipelined_integrated/INTEGRATED_PIPELINED_SYNTHESIS_SUMMARY.md.
+The context payloads remain BRAM-backed. The global critical path moved to
+mean-pool sum-to-output arithmetic (WNS −8.928 ns at 10 ns); timing closure
+has not been achieved. The persistent checkpoint and reports are in
+experiments/tiny_absolute_pipelined_integrated/results/synthesis/run_20261229_164807/.

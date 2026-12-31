@@ -1,0 +1,20 @@
+mode=checkpoint_report_only
+run=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/results/synthesis/run_20261229_164807
+checkpoint_sha256=82e20f9f9f1fee8eeae6ab709f9644117708bcc0e0836928f611f7599eb44262
+mem_available_kib=10041204
+swap_free_kib=3752132
+disk_free_kib=54488600
+timeout_seconds=600 virtual_memory_limit_kib=6291456 threads=1
+TMPDIR=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/results/synthesis/run_20261229_164807/tmp_report
+     16052516 K total memory
+      6011572 K used memory
+      2227368 K active memory
+      4431588 K inactive memory
+      6393828 K free memory
+          316 K buffer memory
+      4772908 K swap cache
+      8388604 K total swap
+      4636472 K used swap
+      3752132 K free swap
+      2175476 non-nice user cpu ticks
+        19670 nice user cpu ticks

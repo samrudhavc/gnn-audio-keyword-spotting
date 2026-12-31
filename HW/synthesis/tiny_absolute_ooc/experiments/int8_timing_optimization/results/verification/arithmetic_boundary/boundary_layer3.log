@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+PIPE_BOUNDARY layer=3 events=23 accepted=23 outputs=23 checks=4186 errors=0 issue_tokens=1408 retire_tokens=1408 arithmetic_checks=176 gold_latency=56/728/85.22 pipe_latency=60/816/92.87 cycles=2143
+$finish called at time : 21430 ns : File "/tmp/phase3a3/tb_pipeline_boundary.sv" Line 75
+INFO: xsimkernel Simulation Memory Usage: 517068 KB (Peak: 560640 KB), Simulation CPU Usage: 1680 ms

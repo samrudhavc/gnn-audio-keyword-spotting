@@ -1,0 +1,25 @@
+Phase 3A.6 integrated pipelined Tiny OOC synthesis and checkpoint reports
+Date: 2026-12-29
+Worktree branch: fedora_tiny_timing_dev
+HEAD: 1a6ed2b39145cb7a26ec6261d585148b23fc0cb4
+BRAM baseline tag: tiny-absolute-bram-integrated-verified-v1
+Golden tag target: 46c462ed1dfd25086ad23c46fab61f271ab4cd83
+Vivado: 2025.2 build 6299465
+Part: xczu7ev-ffvc1156-2-e
+Top: tiny_graph_pool_absolute_pipelined
+Mode: out_of_context, flatten_hierarchy rebuilt
+Clock: clk, 10.000 ns (clock_10ns.xdc; no interface delays)
+Threads: 1
+Per-process virtual-memory ceiling: 6291456 KiB
+Timeout per session: 600 seconds
+TMPDIR: repository-local tmp_synth / tmp_report
+Synthesis design time: 283 seconds
+Full synthesis process elapsed time: 305.16 seconds
+Report-only process elapsed time: 140.44 seconds
+DCP: tiny_graph_pool_absolute_pipelined_synth.dcp
+DCP SHA-256: 82e20f9f9f1fee8eeae6ab709f9644117708bcc0e0836928f611f7599eb44262
+DCP bytes: 10120045
+Synth-time peak RSS by /usr/bin/time: 3602244 KiB; Vivado synthesis log peak: 4309.879 MiB
+Report-only peak RSS by /usr/bin/time: 3749064 KiB
+Swap operations reported by each /usr/bin/time session: 0
+Report preflight: MemAvailable 10041204 KiB; SwapFree 3752132 KiB; repository free 54488600 KiB. The earlier 4 GiB free-swap guard was below threshold for reporting; the same 6 GiB per-process limit and 600-second timeout were retained, no system settings were changed, and report generation completed without swap operations.

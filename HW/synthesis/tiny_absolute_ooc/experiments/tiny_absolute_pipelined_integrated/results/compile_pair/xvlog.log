@@ -1,0 +1,2 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/tb_tiny_graph_pool_absolute_pipelined_flow_reset.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_tiny_graph_pool_absolute_pipelined_flow_reset

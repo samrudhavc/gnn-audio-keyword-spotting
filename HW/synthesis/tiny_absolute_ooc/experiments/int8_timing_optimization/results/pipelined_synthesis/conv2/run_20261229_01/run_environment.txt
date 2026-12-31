@@ -1,0 +1,61 @@
+run_id=run_20261229_01
+profile=conv2
+output=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv2/run_20261229_01
+TMPDIR=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/results/pipelined_synthesis/conv2/run_20261229_01/tmp
+virtual_memory_limit_kib=6291456
+timeout_seconds=300
+threads=1
+part=xczu7ev-ffvc1156-2-e
+top=convolution_tiny_int8_bram_pipelined
+
+--- Vivado ---
+vivado v2025.2 (64-bit)
+Tool Version Limit: 2025.11
+SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+--- RAM and swap before run ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       6.9Gi       1.3Gi       1.6Gi       9.3Gi       8.4Gi
+Swap:          8.0Gi       3.5Gi       4.5Gi
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition   8G 3.5G  100
+
+--- filesystems ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p8  279G  225G   53G  82% /home
+/dev/nvme0n1p8  279G  225G   53G  82% /home
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/nvme0n1p8      0     0     0     - /home
+/dev/nvme0n1p8      0     0     0     - /home
+
+--- limits ---
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 62475
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 524288
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 62475
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+--- active tools ---
+
+--- source and parameter hashes ---
+72b622582ec595558ca94880c9d2e486ba9464848626e4571b5cbc889ebf2bd2  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv
+a587d8d15a22a685842d6b523396153bf8536bee1084ea40484c4cb9b83b8c7a  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/convolution_tiny_int8_bram_generalized.sv
+b7a271f82b0bfc1eea5d2c566f897332a9cbb65cb3f76bca37a0760eae13368c  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv
+f451147135a144259013796e53790e5e4b10585dc6ba4efbc5586c15fcc6a903  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv
+792ae030c889b6e200bdf7cc2f4ccc244e34181d90012d1f3ec3b75d2cbd5183  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem

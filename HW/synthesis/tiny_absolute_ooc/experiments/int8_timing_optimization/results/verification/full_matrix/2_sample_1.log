@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+PIPE_EQ layer=2 events=9386 accepted=9386 gold_outputs=9386 pipe_outputs=9386 checks=12828086 issue_tokens=2336176 retire_tokens=2336176 errors=0 issue_ii=1/1/1.00 arithmetic_latency=3/3/3.00 accept_interval=44/464/335.16 serialized_pipe_completion_interval=44/464/335.16 gold_latency_min=40 max=376 avg=272.90 pipe_latency_min=44 max=464 avg=335.13 cycles=3145490
+$finish called at time : 31454900 ns : File "/tmp/phase3a3/tb_pipeline_equiv_full.sv" Line 211
+INFO: xsimkernel Simulation Memory Usage: 521824 KB (Peak: 562336 KB), Simulation CPU Usage: 32630 ms

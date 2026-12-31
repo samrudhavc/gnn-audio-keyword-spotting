@@ -1,0 +1,11 @@
+Time resolution is 1 ps
+RESET_CASE layer=2 phase=position_prepare aborted_gold=1 aborted_pipe=1
+RESET_CASE layer=2 phase=partial_sum_valid aborted_gold=1 aborted_pipe=1
+RESET_CASE layer=2 phase=accumulator_valid aborted_gold=1 aborted_pipe=1
+RESET_CASE layer=2 phase=requantized_valid aborted_gold=1 aborted_pipe=1
+RESET_CASE layer=2 phase=max_retirement aborted_gold=1 aborted_pipe=1
+RESET_CASE layer=2 phase=pipeline_drain aborted_gold=1 aborted_pipe=1
+RESET_CASE layer=2 phase=before_context_writeback aborted_gold=0 aborted_pipe=1
+PIPE_RESET layer=2 accepted_gold=16 completed_gold=10 aborted_gold=6 accepted_pipe=16 completed_pipe=9 aborted_pipe=7 reset_cases=7 held_transactions=2 checks=1004 errors=0
+$finish called at time : 6730 ns : File "/tmp/phase3a3/tb_pipeline_reset.sv" Line 99
+INFO: xsimkernel Simulation Memory Usage: 516976 KB (Peak: 560564 KB), Simulation CPU Usage: 1660 ms

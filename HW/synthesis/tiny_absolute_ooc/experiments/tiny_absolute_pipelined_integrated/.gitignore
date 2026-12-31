@@ -1,0 +1,20 @@
+# Vivado project cache, generated simulator databases, and temporary compile trees.
+gui_project/
+results/compile_*/
+results/tmp/
+tmp/
+__pycache__/
+
+# Top-level launcher logs are regenerable; per-fixture simulation logs are retained.
+results/*.log
+results/*.jou
+results/*.wdb
+results/*.pb
+results/*.mem
+results/full_regression/tiny_classifier_host
+
+# The saved integrated synthesis checkpoint and session scratch are local artifacts.
+results/synthesis/**/*.dcp
+results/synthesis/**/tmp_*/
+results/synthesis/**/.Xil/
+results/synthesis/.*.lock

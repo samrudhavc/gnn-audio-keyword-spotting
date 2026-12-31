@@ -1,0 +1,28 @@
+{
+  "layer": 4,
+  "events": 23,
+  "samples": 2,
+  "connected_edges": 21,
+  "profile": [
+    32,
+    64,
+    135,
+    119,
+    118,
+    263328320,
+    48936452
+  ],
+  "coverage": {
+    "positive_products": 44,
+    "negative_products": 44,
+    "positive_saturation": 47,
+    "zero_saturation": 0,
+    "threshold_outputs": 1402,
+    "max_connected_event": true,
+    "stale_neighbor_event_self_only": true,
+    "tie_even_acc": -1610612736,
+    "tie_odd_acc": -536870912,
+    "tie_below_acc": -1610612737,
+    "tie_above_acc": -1610612735
+  }
+}

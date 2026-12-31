@@ -1,0 +1,1060 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec 29 22:18:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/synth_integrated_pipelined_checkpoint.tcl
+# set part xczu7ev-ffvc1156-2-e
+# set top tiny_graph_pool_absolute_pipelined
+# set out_dir [file normalize [lindex $argv 0]]
+# set script_dir [file dirname [file normalize [info script]]]
+# set root [file normalize [file join $script_dir ../../../../..]]
+# set xdc_file [file join $root HW synthesis tiny_absolute_ooc clock_10ns.xdc]
+# set sources [list \
+#     [file join $root HW src mnist_pkg.sv] \
+#     [file join $root HW src edges_gen_tiny.sv] \
+#     [file join $root HW src feature_gen_tiny_absolute.sv] \
+#     [file join $root HW src generate_graph_tiny_absolute.sv] \
+#     [file join $root HW src vector_multiplication_tiny.sv] \
+#     [file join $root HW src convolution_tiny_conv1.sv] \
+#     [file join $root HW src tiny_graph_conv1_absolute.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments int8_bram_generalized tiny_context_memory_bram_param.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments int8_timing_optimization convolution_tiny_int8_bram_pipelined.sv] \
+#     [file join $root HW src tiny_mean_pool.sv] \
+#     [file join $script_dir tiny_graph_pool_absolute_pipelined.sv]]
+# set weights [list \
+#     [file normalize [file join $root HW mem_tiny conv_1_weights.mem]] \
+#     [file normalize [file join $root HW mem_tiny conv_2_weights.mem]] \
+#     [file normalize [file join $root HW mem_tiny conv_3_weights.mem]] \
+#     [file normalize [file join $root HW mem_tiny conv_4_weights.mem]]]
+# foreach p [concat $sources $weights [list $xdc_file]] {
+#     if {![file exists $p]} { error "required synthesis input missing: $p" }
+# }
+# cd $out_dir
+# set_param general.maxThreads 1
+# create_project -in_memory -part $part
+# foreach source $sources { read_verilog -sv $source }
+# read_xdc $xdc_file
+# puts "SYNTH_TOP=$top"
+SYNTH_TOP=tiny_graph_pool_absolute_pipelined
+# puts "SYNTH_PART=$part"
+SYNTH_PART=xczu7ev-ffvc1156-2-e
+# puts "SYNTH_THREADS=1"
+SYNTH_THREADS=1
+# puts "SYNTH_CLOCK_NS=10.000"
+SYNTH_CLOCK_NS=10.000
+# puts "SYNTH_HIERARCHY=rebuilt"
+SYNTH_HIERARCHY=rebuilt
+# puts "SYNTH_MAX_EVENTS=16384"
+SYNTH_MAX_EVENTS=16384
+# foreach source $sources { puts "SYNTH_SOURCE=$source" }
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/edges_gen_tiny.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/generate_graph_tiny_absolute.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/vector_multiplication_tiny.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_graph_conv1_absolute.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_mean_pool.sv
+SYNTH_SOURCE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/tiny_graph_pool_absolute_pipelined.sv
+# foreach weight $weights { puts "SYNTH_WEIGHT=$weight" }
+SYNTH_WEIGHT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem
+SYNTH_WEIGHT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem
+SYNTH_WEIGHT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem
+SYNTH_WEIGHT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem
+# set synth_args [list synth_design -top $top -part $part -mode out_of_context -flatten_hierarchy rebuilt]
+# lappend synth_args -generic MAX_EVENTS=16384
+# foreach index {1 2 3 4} weight $weights {
+#     lappend synth_args -generic "CONV${index}_WEIGHTS=\"$weight\""
+# }
+# set started [clock seconds]
+# if {[catch {{*}$synth_args} message options]} {
+#     puts stderr "SYNTH_DESIGN_FAILED: $message"
+#     puts stderr $options
+#     exit 1
+# }
+Command: synth_design -top tiny_graph_pool_absolute_pipelined -part xczu7ev-ffvc1156-2-e -mode out_of_context -flatten_hierarchy rebuilt -generic MAX_EVENTS=16384 -generic CONV1_WEIGHTS=\"/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem\" -generic CONV2_WEIGHTS=\"/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem\" -generic CONV3_WEIGHTS=\"/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem\" -generic CONV4_WEIGHTS=\"/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem\"
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 105206
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3077.859 ; gain = 149.688 ; free physical = 1155 ; free virtual = 13213
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-11067] parameter 'F_RADIUS' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:5]
+WARNING: [Synth 8-11067] parameter 'T_RADIUS' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:6]
+WARNING: [Synth 8-11067] parameter 'MAX_EDGES' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:7]
+WARNING: [Synth 8-11067] parameter 'PRECISION_GEN' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:8]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV1' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:9]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV2' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:10]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV3' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:11]
+WARNING: [Synth 8-11067] parameter 'PRECISION_CONV4' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:12]
+WARNING: [Synth 8-11067] parameter 'T_WIDTH' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:14]
+WARNING: [Synth 8-11067] parameter 'F_WIDTH' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:15]
+WARNING: [Synth 8-11067] parameter 'NUM_CHANNEL' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:17]
+WARNING: [Synth 8-11067] parameter 'INPUT_PARAMETER' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:19]
+WARNING: [Synth 8-11067] parameter 'INPUT_DIM_1' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:21]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_1' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:22]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_2' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:23]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_3' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:24]
+WARNING: [Synth 8-11067] parameter 'OUTPUT_DIM_4' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:25]
+WARNING: [Synth 8-11067] parameter 'ZERO_POINT' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:27]
+WARNING: [Synth 8-11067] parameter 'MULTIPLIER' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:28]
+WARNING: [Synth 8-11067] parameter 'SKIP_STEP' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:30]
+WARNING: [Synth 8-11067] parameter 'DELTA_T_WIDTH' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:44]
+WARNING: [Synth 8-11067] parameter 'GEN_MULTIPLIER_T' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:45]
+WARNING: [Synth 8-11067] parameter 'GEN_MULTIPLIER_F' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:46]
+WARNING: [Synth 8-11067] parameter 'GEN_ZERO_POINT' declared inside package 'graph_pkg' shall be treated as localparam [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv:47]
+INFO: [Synth 8-6157] synthesizing module 'tiny_graph_pool_absolute_pipelined' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/tiny_graph_pool_absolute_pipelined.sv:6]
+	Parameter CONV1_WEIGHTS bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem - type: string
+	Parameter CONV2_WEIGHTS bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem - type: string
+	Parameter CONV3_WEIGHTS bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem - type: string
+	Parameter CONV4_WEIGHTS bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem - type: string
+	Parameter MAX_EVENTS bound to: 32'sb00000000000000000100000000000000
+INFO: [Synth 8-6157] synthesizing module 'tiny_graph_conv1_absolute' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_graph_conv1_absolute.sv:5]
+	Parameter WEIGHTS_PATH bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem - type: string
+INFO: [Synth 8-6157] synthesizing module 'generate_graph_tiny_absolute' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/generate_graph_tiny_absolute.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'edges_gen_tiny' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/edges_gen_tiny.sv:5]
+INFO: [Synth 8-6155] done synthesizing module 'edges_gen_tiny' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/edges_gen_tiny.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'feature_gen_tiny_absolute' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'feature_gen_tiny_absolute' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv:9]
+INFO: [Synth 8-6155] done synthesizing module 'generate_graph_tiny_absolute' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/generate_graph_tiny_absolute.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'convolution_tiny_conv1' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv:7]
+	Parameter WEIGHTS_PATH bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem - type: string
+INFO: [Synth 8-3876] $readmem data file '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem' is read successfully [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv:38]
+INFO: [Synth 8-6157] synthesizing module 'vector_multiplication_tiny' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/vector_multiplication_tiny.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'vector_multiplication_tiny' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/vector_multiplication_tiny.sv:3]
+INFO: [Synth 8-226] default block is never used [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv:96]
+INFO: [Synth 8-6155] done synthesizing module 'convolution_tiny_conv1' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv:7]
+INFO: [Synth 8-6155] done synthesizing module 'tiny_graph_conv1_absolute' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_graph_conv1_absolute.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'convolution_tiny_int8_bram_pipelined' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+	Parameter INPUT_FEATURES bound to: 32'sb00000000000000000000000000001000
+	Parameter OUTPUT_FEATURES bound to: 32'sb00000000000000000000000000010000
+	Parameter INPUT_ZERO bound to: 32'sb00000000000000000000000001111011
+	Parameter WEIGHT_ZERO bound to: 32'sb00000000000000000000000010000011
+	Parameter OUTPUT_ZERO bound to: 32'sb00000000000000000000000010010011
+	Parameter INPUT_SCALE_Q32 bound to: 64'sb0000000000000000000000000000000000001111100110100110110011100000
+	Parameter MULTIPLIER_Q32 bound to: 64'sb0000000000000000000000000000000000000011101111110100000000000100
+	Parameter CONTEXT_DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter WEIGHTS_PATH bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem - type: string
+INFO: [Synth 8-3876] $readmem data file '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem' is read successfully [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:74]
+INFO: [Synth 8-6157] synthesizing module 'tiny_context_memory_bram_param' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+	Parameter DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter DATA_WIDTH bound to: 32'sb00000000000000000000000001000000
+	Parameter ADDR_WIDTH bound to: 32'sb00000000000000000000000000001010
+INFO: [Synth 8-6155] done synthesizing module 'tiny_context_memory_bram_param' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'convolution_tiny_int8_bram_pipelined' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'convolution_tiny_int8_bram_pipelined__parameterized0' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+	Parameter INPUT_FEATURES bound to: 32'sb00000000000000000000000000010000
+	Parameter OUTPUT_FEATURES bound to: 32'sb00000000000000000000000000100000
+	Parameter INPUT_ZERO bound to: 32'sb00000000000000000000000010010011
+	Parameter WEIGHT_ZERO bound to: 32'sb00000000000000000000000001110010
+	Parameter OUTPUT_ZERO bound to: 32'sb00000000000000000000000010000111
+	Parameter INPUT_SCALE_Q32 bound to: 64'sb0000000000000000000000000000000000010010000011110011011111000000
+	Parameter MULTIPLIER_Q32 bound to: 64'sb0000000000000000000000000000000000000010101111000011101100111100
+	Parameter CONTEXT_DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter WEIGHTS_PATH bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem - type: string
+INFO: [Synth 8-3876] $readmem data file '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem' is read successfully [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:74]
+INFO: [Synth 8-6157] synthesizing module 'tiny_context_memory_bram_param__parameterized0' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+	Parameter DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter DATA_WIDTH bound to: 32'sb00000000000000000000000010000000
+	Parameter ADDR_WIDTH bound to: 32'sb00000000000000000000000000001010
+INFO: [Synth 8-6155] done synthesizing module 'tiny_context_memory_bram_param__parameterized0' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'convolution_tiny_int8_bram_pipelined__parameterized0' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'convolution_tiny_int8_bram_pipelined__parameterized1' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+	Parameter INPUT_FEATURES bound to: 32'sb00000000000000000000000000100000
+	Parameter OUTPUT_FEATURES bound to: 32'sb00000000000000000000000001000000
+	Parameter INPUT_ZERO bound to: 32'sb00000000000000000000000010000111
+	Parameter WEIGHT_ZERO bound to: 32'sb00000000000000000000000001110111
+	Parameter OUTPUT_ZERO bound to: 32'sb00000000000000000000000001110110
+	Parameter INPUT_SCALE_Q32 bound to: 64'sb0000000000000000000000000000000000001111101100100001001001000000
+	Parameter MULTIPLIER_Q32 bound to: 64'sb0000000000000000000000000000000000000010111010101011011000000100
+	Parameter CONTEXT_DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter WEIGHTS_PATH bound to: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem - type: string
+INFO: [Synth 8-3876] $readmem data file '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem' is read successfully [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:74]
+INFO: [Synth 8-6157] synthesizing module 'tiny_context_memory_bram_param__parameterized1' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+	Parameter DEPTH bound to: 32'sb00000000000000000000001010111100
+	Parameter DATA_WIDTH bound to: 32'sb00000000000000000000000100000000
+	Parameter ADDR_WIDTH bound to: 32'sb00000000000000000000000000001010
+INFO: [Synth 8-6155] done synthesizing module 'tiny_context_memory_bram_param__parameterized1' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'convolution_tiny_int8_bram_pipelined__parameterized1' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'tiny_mean_pool' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_mean_pool.sv:6]
+	Parameter CHANNELS bound to: 32'sb00000000000000000000000001000000
+	Parameter MAX_EVENTS bound to: 32'sb00000000000000000100000000000000
+	Parameter COUNT_WIDTH bound to: 32'sb00000000000000000000000000001111
+	Parameter SUM_WIDTH bound to: 32'sb00000000000000000000000000010110
+INFO: [Synth 8-6155] done synthesizing module 'tiny_mean_pool' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_mean_pool.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'tiny_graph_pool_absolute_pipelined' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/tiny_graph_pool_absolute_pipelined.sv:6]
+WARNING: [Synth 8-6014] Unused sequential element event_reg_reg[valid] was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/edges_gen_tiny.sv:91]
+WARNING: [Synth 8-6014] Unused sequential element event_reg_reg[valid] was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv:78]
+WARNING: [Synth 8-6014] Unused sequential element s1_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s2_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s3_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s1_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s2_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s3_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s1_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s2_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+WARNING: [Synth 8-6014] Unused sequential element s3_is_last_reg was removed.  [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:193]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3280.828 ; gain = 352.656 ; free physical = 694 ; free virtual = 12749
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3280.828 ; gain = 352.656 ; free physical = 673 ; free virtual = 12729
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3280.828 ; gain = 352.656 ; free physical = 672 ; free virtual = 12727
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.19 ; elapsed = 00:00:00.19 . Memory (MB): peak = 3280.828 ; gain = 0.000 ; free physical = 626 ; free virtual = 12673
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Finished Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3342.047 ; gain = 0.000 ; free physical = 659 ; free virtual = 12714
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.15 . Memory (MB): peak = 3342.082 ; gain = 0.000 ; free physical = 658 ; free virtual = 12714
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3342.082 ; gain = 413.910 ; free physical = 941 ; free virtual = 12997
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3350.051 ; gain = 421.879 ; free physical = 941 ; free virtual = 12997
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3350.051 ; gain = 421.879 ; free physical = 941 ; free virtual = 12997
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'edges_gen_tiny'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'feature_gen_tiny_absolute'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'convolution_tiny_conv1'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'convolution_tiny_int8_bram_pipelined'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'convolution_tiny_int8_bram_pipelined__parameterized0'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'convolution_tiny_int8_bram_pipelined__parameterized1'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'tiny_mean_pool'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                            00001 |                              000
+            READ_CONTEXT |                            00010 |                              001
+              CHECK_EDGE |                            00100 |                              010
+          UPDATE_CONTEXT |                            01000 |                              011
+             SEND_OUTPUT |                            10000 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'edges_gen_tiny'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+              ACCUMULATE |                              001 |                              001
+          CALCULATE_MEAN |                              010 |                              010
+                QUANTIZE |                              011 |                              011
+             SEND_OUTPUT |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'feature_gen_tiny_absolute'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0010 |                               00
+                   ISSUE |                             1000 |                               01
+                 COLLECT |                             0100 |                               10
+                    DONE |                             0001 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'convolution_tiny_conv1'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+             SELECT_EDGE |                              011 |                              001
+           POSITION_PREP |                              100 |                              010
+            CHANNEL_PIPE |                              010 |                              011
+                  FINISH |                              001 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'convolution_tiny_int8_bram_pipelined'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+             SELECT_EDGE |                              011 |                              001
+           POSITION_PREP |                              100 |                              010
+            CHANNEL_PIPE |                              010 |                              011
+                  FINISH |                              001 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'convolution_tiny_int8_bram_pipelined__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+             SELECT_EDGE |                              011 |                              001
+           POSITION_PREP |                              100 |                              010
+            CHANNEL_PIPE |                              010 |                              011
+                  FINISH |                              001 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'convolution_tiny_int8_bram_pipelined__parameterized1'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+              ACCUMULATE |                              001 |                               00
+                  DIVIDE |                              010 |                               01
+                    HOLD |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'tiny_mean_pool'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3350.051 ; gain = 421.879 ; free physical = 1317 ; free virtual = 13377
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics
+---------------------------------------------------------------------------------
+Detailed RTL Component Info :
++---Adders :
+	   3 Input   96 Bit       Adders := 8
+	   3 Input   72 Bit       Adders := 3
+	   5 Input   64 Bit       Adders := 8
+	   3 Input   64 Bit       Adders := 1
+	   2 Input   64 Bit       Adders := 3
+	   2 Input   51 Bit       Adders := 1
+	   2 Input   50 Bit       Adders := 2
+	   2 Input   42 Bit       Adders := 1
+	   2 Input   35 Bit       Adders := 1
+	   2 Input   32 Bit       Adders := 11
+	   2 Input   25 Bit       Adders := 2
+	   2 Input   23 Bit       Adders := 65
+	   2 Input   22 Bit       Adders := 64
+	   3 Input   20 Bit       Adders := 2
+	   2 Input   18 Bit       Adders := 2
+	   2 Input   15 Bit       Adders := 1
+	   2 Input   14 Bit       Adders := 2
+	   2 Input   10 Bit       Adders := 1
+	   2 Input    9 Bit       Adders := 126
+	   2 Input    8 Bit       Adders := 3
+	   2 Input    6 Bit       Adders := 6
+	   2 Input    5 Bit       Adders := 7
++---Registers :
+	              700 Bit    Registers := 5
+	              256 Bit    Registers := 2
+	              128 Bit    Registers := 2
+	               64 Bit    Registers := 2
+	               40 Bit    Registers := 10
+	               32 Bit    Registers := 4
+	               25 Bit    Registers := 1
+	               22 Bit    Registers := 64
+	               20 Bit    Registers := 13
+	               16 Bit    Registers := 256
+	               15 Bit    Registers := 1
+	               14 Bit    Registers := 1
+	               11 Bit    Registers := 5
+	               10 Bit    Registers := 11
+	                8 Bit    Registers := 377
+	                7 Bit    Registers := 9
+	                5 Bit    Registers := 16
+	                1 Bit    Registers := 303
++---Multipliers :
+	               9x64  Multipliers := 8
+	              27x40  Multipliers := 3
+	              33x64  Multipliers := 3
+	              16x33  Multipliers := 3
+	               3x32  Multipliers := 1
+	               4x32  Multipliers := 1
++---RAMs :
+	             175K Bit	(700 X 256 bit)          RAMs := 1
+	              87K Bit	(700 X 128 bit)          RAMs := 1
+	              43K Bit	(700 X 64 bit)          RAMs := 1
+	              13K Bit	(700 X 20 bit)          RAMs := 1
+	              10K Bit	(700 X 16 bit)          RAMs := 2
++---Muxes :
+	   2 Input  700 Bit        Muxes := 7
+	   4 Input  700 Bit        Muxes := 1
+	   5 Input  700 Bit        Muxes := 1
+	   2 Input   96 Bit        Muxes := 8
+	   2 Input   42 Bit        Muxes := 1
+	   2 Input   35 Bit        Muxes := 1
+	   5 Input   32 Bit        Muxes := 3
+	   3 Input   32 Bit        Muxes := 1
+	   5 Input   25 Bit        Muxes := 1
+	   2 Input   23 Bit        Muxes := 1
+	   3 Input   22 Bit        Muxes := 64
+	   2 Input   20 Bit        Muxes := 2
+	   2 Input   18 Bit        Muxes := 2
+	   2 Input   17 Bit        Muxes := 10
+	   2 Input   16 Bit        Muxes := 5
+	   5 Input   16 Bit        Muxes := 1
+	   3 Input   15 Bit        Muxes := 1
+	   5 Input   14 Bit        Muxes := 1
+	   2 Input   12 Bit        Muxes := 5
+	   2 Input   10 Bit        Muxes := 6
+	   2 Input    9 Bit        Muxes := 10
+	   2 Input    8 Bit        Muxes := 51
+	   4 Input    8 Bit        Muxes := 8
+	   5 Input    8 Bit        Muxes := 3
+	   3 Input    8 Bit        Muxes := 1
+	   4 Input    5 Bit        Muxes := 1
+	   5 Input    5 Bit        Muxes := 10
+	   2 Input    5 Bit        Muxes := 1
+	   4 Input    4 Bit        Muxes := 1
+	   2 Input    4 Bit        Muxes := 1
+	   5 Input    3 Bit        Muxes := 4
+	   2 Input    3 Bit        Muxes := 13
+	   3 Input    3 Bit        Muxes := 1
+	   2 Input    1 Bit        Muxes := 61
+	   4 Input    1 Bit        Muxes := 18
+	   5 Input    1 Bit        Muxes := 224
+	   3 Input    1 Bit        Muxes := 74
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP macs[0].mac/quotient8, operation Mode is: A*(B:0x3c04).
+DSP Report: operator macs[0].mac/quotient8 is absorbed into DSP macs[0].mac/quotient8.
+DSP Report: Generating DSP macs[0].mac/quotient7, operation Mode is: A*(B:0x11bb).
+DSP Report: operator macs[0].mac/quotient7 is absorbed into DSP macs[0].mac/quotient7.
+DSP Report: Generating DSP macs[0].mac/quotient6, operation Mode is: A*(B:0x3dd82).
+DSP Report: operator macs[0].mac/quotient6 is absorbed into DSP macs[0].mac/quotient6.
+DSP Report: Generating DSP macs[0].mac/quotient5, operation Mode is: A*(B:0x25bd).
+DSP Report: operator macs[0].mac/quotient5 is absorbed into DSP macs[0].mac/quotient5.
+DSP Report: Generating DSP macs[2].mac/quotient8, operation Mode is: A*(B:0x6f0).
+DSP Report: operator macs[2].mac/quotient8 is absorbed into DSP macs[2].mac/quotient8.
+DSP Report: Generating DSP macs[2].mac/quotient7, operation Mode is: A*(B:0x6c).
+DSP Report: operator macs[2].mac/quotient7 is absorbed into DSP macs[2].mac/quotient7.
+DSP Report: Generating DSP macs[2].mac/quotient6, operation Mode is: A*(B:0x7d1).
+DSP Report: operator macs[2].mac/quotient6 is absorbed into DSP macs[2].mac/quotient6.
+DSP Report: Generating DSP macs[2].mac/quotient5, operation Mode is: A*(B:0x3eea).
+DSP Report: operator macs[2].mac/quotient5 is absorbed into DSP macs[2].mac/quotient5.
+DSP Report: Generating DSP macs[3].mac/quotient8, operation Mode is: A*(B:0x62f0).
+DSP Report: operator macs[3].mac/quotient8 is absorbed into DSP macs[3].mac/quotient8.
+DSP Report: Generating DSP macs[3].mac/quotient7, operation Mode is: A*(B:0x3d0f3).
+DSP Report: operator macs[3].mac/quotient7 is absorbed into DSP macs[3].mac/quotient7.
+DSP Report: Generating DSP macs[3].mac/quotient6, operation Mode is: A*(B:0x2513).
+DSP Report: operator macs[3].mac/quotient6 is absorbed into DSP macs[3].mac/quotient6.
+DSP Report: Generating DSP macs[3].mac/quotient5, operation Mode is: A*(B:0x2140).
+DSP Report: operator macs[3].mac/quotient5 is absorbed into DSP macs[3].mac/quotient5.
+DSP Report: Generating DSP macs[4].mac/quotient8, operation Mode is: A*(B:0x928).
+DSP Report: operator macs[4].mac/quotient8 is absorbed into DSP macs[4].mac/quotient8.
+DSP Report: Generating DSP macs[4].mac/quotient7, operation Mode is: A*(B:0x3cc23).
+DSP Report: operator macs[4].mac/quotient7 is absorbed into DSP macs[4].mac/quotient7.
+DSP Report: Generating DSP macs[4].mac/quotient6, operation Mode is: A*(B:0x3b78b).
+DSP Report: operator macs[4].mac/quotient6 is absorbed into DSP macs[4].mac/quotient6.
+DSP Report: Generating DSP macs[4].mac/quotient5, operation Mode is: A*(B:0x3d912).
+DSP Report: operator macs[4].mac/quotient5 is absorbed into DSP macs[4].mac/quotient5.
+DSP Report: Generating DSP macs[5].mac/quotient8, operation Mode is: A*(B:0x3d77b).
+DSP Report: operator macs[5].mac/quotient8 is absorbed into DSP macs[5].mac/quotient8.
+DSP Report: Generating DSP macs[5].mac/quotient7, operation Mode is: A*(B:0x6796).
+DSP Report: operator macs[5].mac/quotient7 is absorbed into DSP macs[5].mac/quotient7.
+DSP Report: Generating DSP macs[5].mac/quotient6, operation Mode is: A*(B:0x7df).
+DSP Report: operator macs[5].mac/quotient6 is absorbed into DSP macs[5].mac/quotient6.
+DSP Report: Generating DSP macs[5].mac/quotient5, operation Mode is: A*(B:0x2a8f).
+DSP Report: operator macs[5].mac/quotient5 is absorbed into DSP macs[5].mac/quotient5.
+DSP Report: Generating DSP macs[6].mac/quotient8, operation Mode is: A*(B:0x9d8).
+DSP Report: operator macs[6].mac/quotient8 is absorbed into DSP macs[6].mac/quotient8.
+DSP Report: Generating DSP macs[6].mac/quotient7, operation Mode is: A*(B:0x155e).
+DSP Report: operator macs[6].mac/quotient7 is absorbed into DSP macs[6].mac/quotient7.
+DSP Report: Generating DSP macs[6].mac/quotient6, operation Mode is: A*(B:0x313c).
+DSP Report: operator macs[6].mac/quotient6 is absorbed into DSP macs[6].mac/quotient6.
+DSP Report: Generating DSP macs[6].mac/quotient5, operation Mode is: A*(B:0x3e9cc).
+DSP Report: operator macs[6].mac/quotient5 is absorbed into DSP macs[6].mac/quotient5.
+DSP Report: Generating DSP macs[7].mac/quotient8, operation Mode is: A*(B:0x1f7a).
+DSP Report: operator macs[7].mac/quotient8 is absorbed into DSP macs[7].mac/quotient8.
+DSP Report: Generating DSP macs[7].mac/quotient7, operation Mode is: A*(B:0x39dce).
+DSP Report: operator macs[7].mac/quotient7 is absorbed into DSP macs[7].mac/quotient7.
+DSP Report: Generating DSP macs[7].mac/quotient6, operation Mode is: A*(B:0xf8).
+DSP Report: operator macs[7].mac/quotient6 is absorbed into DSP macs[7].mac/quotient6.
+DSP Report: Generating DSP macs[7].mac/quotient5, operation Mode is: A*(B:0x3d56e).
+DSP Report: operator macs[7].mac/quotient5 is absorbed into DSP macs[7].mac/quotient5.
+DSP Report: Generating DSP macs[1].mac/quotient8, operation Mode is: A*(B:0x2680).
+DSP Report: operator macs[1].mac/quotient8 is absorbed into DSP macs[1].mac/quotient8.
+DSP Report: Generating DSP macs[1].mac/quotient7, operation Mode is: A*(B:0x919a).
+DSP Report: operator macs[1].mac/quotient7 is absorbed into DSP macs[1].mac/quotient7.
+DSP Report: Generating DSP macs[1].mac/quotient6, operation Mode is: A*(B:0x1587).
+DSP Report: operator macs[1].mac/quotient6 is absorbed into DSP macs[1].mac/quotient6.
+DSP Report: Generating DSP macs[1].mac/quotient5, operation Mode is: A*(B:0x3e978).
+DSP Report: operator macs[1].mac/quotient5 is absorbed into DSP macs[1].mac/quotient5.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (address)
+INFO: [Synth 8-4471] merging register 'event_reg_reg[f][9:0]' into 'event_reg_reg[f][9:0]' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv:78]
+DSP Report: Generating DSP quotient5, operation Mode is: A2*(B:0xffff).
+DSP Report: register mean_t_reg is absorbed into DSP quotient5.
+DSP Report: operator quotient5 is absorbed into DSP quotient5.
+DSP Report: Generating DSP quotient5, operation Mode is: (A:0xffff)*B2.
+DSP Report: register mean_f_reg is absorbed into DSP quotient5.
+DSP Report: operator quotient5 is absorbed into DSP quotient5.
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "\graph/u_edges_gen/context_time_reg ",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "\graph/u_edges_gen/context_time_reg ",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "\graph/u_edges_gen/context_time_reg ",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "\graph/u_edges_gen/context_time_reg ",trying to implement using LUTRAM
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\graph/u_edges_gen /neighbour_time3)
+INFO: [Synth 8-12192] Not enough pipeline registers after wide multiplier. Pipeline registers present is 0. Recommended levels of pipeline registers is 3. [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:155]
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x3bf4004)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x3bf4004)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (PCIN>>17)+(A:0x3bf4004)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][39]' (FDRE) to 'partial_sum_reg_reg[1][19]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][39]' (FDRE) to 'partial_sum_reg_reg[0][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][39]' (FDRE) to 'partial_sum_reg_reg[2][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][19]' (FDRE) to 'partial_sum_reg_reg[1][20]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][20]' (FDRE) to 'partial_sum_reg_reg[1][21]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][21]' (FDRE) to 'partial_sum_reg_reg[1][22]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][22]' (FDRE) to 'partial_sum_reg_reg[1][23]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][23]' (FDRE) to 'partial_sum_reg_reg[1][24]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][24]' (FDRE) to 'partial_sum_reg_reg[1][25]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][25]' (FDRE) to 'partial_sum_reg_reg[1][26]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][26]' (FDRE) to 'partial_sum_reg_reg[1][27]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][27]' (FDRE) to 'partial_sum_reg_reg[1][28]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][28]' (FDRE) to 'partial_sum_reg_reg[1][29]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][29]' (FDRE) to 'partial_sum_reg_reg[1][30]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][30]' (FDRE) to 'partial_sum_reg_reg[1][31]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][31]' (FDRE) to 'partial_sum_reg_reg[1][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][32]' (FDRE) to 'partial_sum_reg_reg[1][33]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][33]' (FDRE) to 'partial_sum_reg_reg[1][34]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][34]' (FDRE) to 'partial_sum_reg_reg[1][35]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][35]' (FDRE) to 'partial_sum_reg_reg[1][36]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][36]' (FDRE) to 'partial_sum_reg_reg[1][37]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][37]' (FDRE) to 'partial_sum_reg_reg[1][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][38]' (FDRE) to 'partial_sum_reg_reg[0][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][38]' (FDRE) to 'partial_sum_reg_reg[2][19]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][19]' (FDRE) to 'partial_sum_reg_reg[2][20]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][20]' (FDRE) to 'partial_sum_reg_reg[2][21]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][21]' (FDRE) to 'partial_sum_reg_reg[2][22]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][22]' (FDRE) to 'partial_sum_reg_reg[2][23]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][23]' (FDRE) to 'partial_sum_reg_reg[2][24]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][24]' (FDRE) to 'partial_sum_reg_reg[2][25]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][25]' (FDRE) to 'partial_sum_reg_reg[2][26]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][26]' (FDRE) to 'partial_sum_reg_reg[2][27]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][27]' (FDRE) to 'partial_sum_reg_reg[2][28]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][28]' (FDRE) to 'partial_sum_reg_reg[2][29]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][29]' (FDRE) to 'partial_sum_reg_reg[2][30]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][30]' (FDRE) to 'partial_sum_reg_reg[2][31]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][31]' (FDRE) to 'partial_sum_reg_reg[2][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][32]' (FDRE) to 'partial_sum_reg_reg[0][33]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][32]' (FDRE) to 'partial_sum_reg_reg[2][33]'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (active_message4)
+INFO: [Synth 8-12192] Not enough pipeline registers after wide multiplier. Pipeline registers present is 0. Recommended levels of pipeline registers is 3. [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:155]
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x2bc3b3c)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x2bc3b3c)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (PCIN>>17)+(A:0x2bc3b3c)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (active_message4)
+INFO: [Synth 8-12192] Not enough pipeline registers after wide multiplier. Pipeline registers present is 0. Recommended levels of pipeline registers is 3. [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv:155]
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x2eab604)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (A:0x2eab604)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: Generating DSP quotient_next3, operation Mode is: (PCIN>>17)+(A:0x2eab604)*B2.
+DSP Report: register quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+DSP Report: operator quotient_next3 is absorbed into DSP quotient_next3.
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][39]' (FDRE) to 'partial_sum_reg_reg[1][25]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][39]' (FDRE) to 'partial_sum_reg_reg[3][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][39]' (FDRE) to 'partial_sum_reg_reg[0][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][39]' (FDRE) to 'partial_sum_reg_reg[2][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][25]' (FDRE) to 'partial_sum_reg_reg[1][26]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][26]' (FDRE) to 'partial_sum_reg_reg[1][27]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][27]' (FDRE) to 'partial_sum_reg_reg[1][28]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][28]' (FDRE) to 'partial_sum_reg_reg[1][29]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][29]' (FDRE) to 'partial_sum_reg_reg[1][30]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][30]' (FDRE) to 'partial_sum_reg_reg[1][31]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][31]' (FDRE) to 'partial_sum_reg_reg[1][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][32]' (FDRE) to 'partial_sum_reg_reg[1][33]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][33]' (FDRE) to 'partial_sum_reg_reg[1][34]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][34]' (FDRE) to 'partial_sum_reg_reg[1][35]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][35]' (FDRE) to 'partial_sum_reg_reg[1][36]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][36]' (FDRE) to 'partial_sum_reg_reg[1][37]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[1][37]' (FDRE) to 'partial_sum_reg_reg[1][38]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][38]' (FDRE) to 'partial_sum_reg_reg[3][23]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][38]' (FDRE) to 'partial_sum_reg_reg[0][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][38]' (FDRE) to 'partial_sum_reg_reg[2][25]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][23]' (FDRE) to 'partial_sum_reg_reg[3][24]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][24]' (FDRE) to 'partial_sum_reg_reg[3][25]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][25]' (FDRE) to 'partial_sum_reg_reg[3][26]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][25]' (FDRE) to 'partial_sum_reg_reg[2][26]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][26]' (FDRE) to 'partial_sum_reg_reg[3][27]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][26]' (FDRE) to 'partial_sum_reg_reg[2][27]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][27]' (FDRE) to 'partial_sum_reg_reg[3][28]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][27]' (FDRE) to 'partial_sum_reg_reg[2][28]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][28]' (FDRE) to 'partial_sum_reg_reg[3][29]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][28]' (FDRE) to 'partial_sum_reg_reg[2][29]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][29]' (FDRE) to 'partial_sum_reg_reg[3][30]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][29]' (FDRE) to 'partial_sum_reg_reg[2][30]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][30]' (FDRE) to 'partial_sum_reg_reg[3][31]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][30]' (FDRE) to 'partial_sum_reg_reg[2][31]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][31]' (FDRE) to 'partial_sum_reg_reg[3][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][31]' (FDRE) to 'partial_sum_reg_reg[2][32]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][32]' (FDRE) to 'partial_sum_reg_reg[3][33]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][32]' (FDRE) to 'partial_sum_reg_reg[2][33]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][32]' (FDRE) to 'partial_sum_reg_reg[0][33]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][33]' (FDRE) to 'partial_sum_reg_reg[3][34]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][33]' (FDRE) to 'partial_sum_reg_reg[2][34]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][33]' (FDRE) to 'partial_sum_reg_reg[0][34]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][34]' (FDRE) to 'partial_sum_reg_reg[3][35]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][34]' (FDRE) to 'partial_sum_reg_reg[2][35]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][34]' (FDRE) to 'partial_sum_reg_reg[0][35]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][35]' (FDRE) to 'partial_sum_reg_reg[3][36]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][35]' (FDRE) to 'partial_sum_reg_reg[2][36]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][35]' (FDRE) to 'partial_sum_reg_reg[0][36]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[3][36]' (FDRE) to 'partial_sum_reg_reg[3][37]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[2][36]' (FDRE) to 'partial_sum_reg_reg[2][37]'
+INFO: [Synth 8-3886] merging instance 'partial_sum_reg_reg[0][36]' (FDRE) to 'partial_sum_reg_reg[0][37]'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][9]' (FDRE) to 'active_message4__0'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][8]' (FDRE) to 'active_message4__1'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][7]' (FDRE) to 'active_message4__2'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][6]' (FDRE) to 'active_message4__3'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][5]' (FDRE) to 'active_message4__4'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][4]' (FDRE) to 'active_message4__5'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][3]' (FDRE) to 'active_message4__6'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][2]' (FDRE) to 'active_message4__7'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][1]' (FDRE) to 'active_message4__8'
+INFO: [Synth 8-3886] merging instance 'event_reg_reg[f][0]' (FDRE) to 'active_message4__9'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (active_message4)
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:31 ; elapsed = 00:03:27 . Memory (MB): peak = 3377.984 ; gain = 449.812 ; free physical = 804 ; free virtual = 12017
+---------------------------------------------------------------------------------
+ Sort Area is convolution_tiny_int8_bram_pipelined__parameterized0__GB0 quotient_next3_0 : 0 0 : 2583 5183 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__parameterized0__GB0 quotient_next3_0 : 0 1 : 2600 5183 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__parameterized1__GB0 quotient_next3_0 : 0 0 : 2405 4827 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__parameterized1__GB0 quotient_next3_0 : 0 1 : 2422 4827 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__GB0 quotient_next3_0 : 0 0 : 2272 4561 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__GB0 quotient_next3_0 : 0 1 : 2289 4561 : Used 1 time 0
+ Sort Area is tiny_graph_conv1_absolute__GC0 quotient5_0 : 0 0 : 1233 1233 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[7].mac/quotient7_a : 0 0 : 1198 1198 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[1].mac/quotient7_f : 0 0 : 1080 1080 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[0].mac/quotient5_0 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[0].mac/quotient6_2 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[0].mac/quotient8_5 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[2].mac/quotient5_6 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[3].mac/quotient5_c : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[3].mac/quotient6_d : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[3].mac/quotient7_e : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[4].mac/quotient5_11 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[4].mac/quotient7_13 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[5].mac/quotient5_16 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[5].mac/quotient8_19 : 0 0 : 1029 1029 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[1].mac/quotient5_d : 0 0 : 965 965 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[1].mac/quotient6_e : 0 0 : 965 965 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[6].mac/quotient5_0 : 0 0 : 965 965 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[6].mac/quotient7_4 : 0 0 : 965 965 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[7].mac/quotient8_c : 0 0 : 965 965 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[1].mac/quotient8_11 : 0 0 : 836 836 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[6].mac/quotient6_2 : 0 0 : 836 836 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[7].mac/quotient5_7 : 0 0 : 836 836 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[3].mac/quotient8_f : 0 0 : 803 803 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[4].mac/quotient6_12 : 0 0 : 803 803 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[5].mac/quotient7_18 : 0 0 : 803 803 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[2].mac/quotient6_7 : 0 0 : 754 754 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[2].mac/quotient8_b : 0 0 : 754 754 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[5].mac/quotient6_17 : 0 0 : 754 754 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[0].mac/quotient7_3 : 0 0 : 738 738 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[6].mac/quotient8_5 : 0 0 : 541 541 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[4].mac/quotient8_14 : 0 0 : 525 525 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__parameterized1__GB0 quotient_next3_3 : 0 0 : 518 518 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__parameterized0__GB0 quotient_next3_3 : 0 0 : 515 515 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB0 macs[2].mac/quotient7_9 : 0 0 : 419 419 : Used 1 time 0
+ Sort Area is convolution_tiny_int8_bram_pipelined__GB0 quotient_next3_3 : 0 0 : 390 390 : Used 1 time 0
+ Sort Area is tiny_graph_conv1_absolute__GC0 quotient5_2 : 0 0 : 342 342 : Used 1 time 0
+ Sort Area is convolution_tiny_conv1__GB1 macs[7].mac/quotient6_8 : 0 0 : 327 327 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++-------------------------------------+--------------+---------------+----------------+
+|Module Name                          | RTL Object   | Depth x Width | Implemented As |
++-------------------------------------+--------------+---------------+----------------+
+|convolution_tiny_int8_bram_pipelined | weight_words | 32x64         | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 32x64         | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 128x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 128x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 128x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
+|convolution_tiny_int8_bram_pipelined | weight_words | 512x64        | LUT            |
++-------------------------------------+--------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++-----------------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name                        | RTL Object                  | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights |
++-----------------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|context_mem                        | payload_mem_reg             | 700 x 64(READ_FIRST)   | W |   | 700 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 1,1             |
+|tiny_graph_pool_absolute_pipelined | context_mem/payload_mem_reg | 700 x 128(READ_FIRST)  | W |   | 700 x 128(WRITE_FIRST) |   | R | Port A and B     | 0      | 4      | 1,1,1,1         |
+|context_mem                        | payload_mem_reg             | 700 x 256(READ_FIRST)  | W |   | 700 x 256(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 1,1,1,1,1,1,1,1 |
++-----------------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once.
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++----------------------------+------------------+-----------+----------------------+---------------+
+|Module Name                 | RTL Object       | Inference | Size (Depth x Width) | Primitives    |
++----------------------------+------------------+-----------+----------------------+---------------+
+|convolution_tiny_conv1__GB1 | context_time_reg | Implied   | 1 K x 16             | RAM64M8 x 33  |
+|convolution_tiny_conv1__GB1 | context_freq_reg | Implied   | 1 K x 16             | RAM64M8 x 33  |
+|\graph/u_edges_gen          | context_time_reg | Implied   | 1 K x 20             | RAM64M8 x 33  |
++----------------------------+------------------+-----------+----------------------+---------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++----------------------------------------------------------+-----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                                               | DSP Mapping                 | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG |
++----------------------------------------------------------+-----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|vector_multiplication_tiny                                | A*(B:0x3c04)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x11bb)                | 17     | 14     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3dd82)               | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x25bd)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x6f0)                 | 17     | 12     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x6c)                  | 17     | 8      | -      | -      | 25     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x7d1)                 | 17     | 12     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3eea)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x62f0)                | 17     | 16     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3d0f3)               | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x2513)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x2140)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x928)                 | 17     | 13     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3cc23)               | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3b78b)               | 17     | 16     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3d912)               | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3d77b)               | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x6796)                | 17     | 16     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x7df)                 | 17     | 12     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x2a8f)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x9d8)                 | 17     | 13     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x155e)                | 17     | 14     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x313c)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3e9cc)               | 17     | 14     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x1f7a)                | 17     | 14     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x39dce)               | 17     | 16     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0xf8)                  | 17     | 9      | -      | -      | 26     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3d56e)               | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x2680)                | 17     | 15     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x919a)                | 17     | 17     | -      | -      | 34     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x1587)                | 17     | 14     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*(B:0x3e978)               | 17     | 14     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|feature_gen_tiny_absolute                                 | A2*(B:0xffff)               | 20     | 16     | -      | -      | 36     | 1    | 0    | -    | -    | -     | 0    | 0    |
+|feature_gen_tiny_absolute                                 | (A:0xffff)*B2               | 10     | 16     | -      | -      | 26     | 1    | 0    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__GB0                 | (A:0x3bf4004)*B2            | 27     | 6      | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__GB0                 | (A:0x3bf4004)*B2            | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__GB0                 | (PCIN>>17)+(A:0x3bf4004)*B2 | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized0__GB0 | (A:0x2bc3b3c)*B2            | 27     | 6      | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized0__GB0 | (A:0x2bc3b3c)*B2            | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized0__GB0 | (PCIN>>17)+(A:0x2bc3b3c)*B2 | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized1__GB0 | (A:0x2eab604)*B2            | 27     | 6      | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized1__GB0 | (A:0x2eab604)*B2            | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized1__GB0 | (PCIN>>17)+(A:0x2eab604)*B2 | 27     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
++----------------------------------------------------------+-----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:40 ; elapsed = 00:03:35 . Memory (MB): peak = 4002.922 ; gain = 1074.750 ; free physical = 232 ; free virtual = 9391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:57 ; elapsed = 00:03:53 . Memory (MB): peak = 4297.953 ; gain = 1369.781 ; free physical = 340 ; free virtual = 8604
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++-----------------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name                        | RTL Object                  | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights |
++-----------------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|context_mem                        | payload_mem_reg             | 700 x 64(READ_FIRST)   | W |   | 700 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 1,1             |
+|tiny_graph_pool_absolute_pipelined | context_mem/payload_mem_reg | 700 x 128(READ_FIRST)  | W |   | 700 x 128(WRITE_FIRST) |   | R | Port A and B     | 0      | 4      | 1,1,1,1         |
+|context_mem                        | payload_mem_reg             | 700 x 256(READ_FIRST)  | W |   | 700 x 256(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 1,1,1,1,1,1,1,1 |
++-----------------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+
+Distributed RAM: Final Mapping Report
++----------------------------+------------------+-----------+----------------------+---------------+
+|Module Name                 | RTL Object       | Inference | Size (Depth x Width) | Primitives    |
++----------------------------+------------------+-----------+----------------------+---------------+
+|convolution_tiny_conv1__GB1 | context_time_reg | Implied   | 1 K x 16             | RAM64M8 x 33  |
+|convolution_tiny_conv1__GB1 | context_freq_reg | Implied   | 1 K x 16             | RAM64M8 x 33  |
+|\graph/u_edges_gen          | context_time_reg | Implied   | 1 K x 20             | RAM64M8 x 33  |
++----------------------------+------------------+-----------+----------------------+---------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance conv3_stagei_14/context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stagei_14/context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stagei_14/context_mem/payload_mem_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stagei_14/context_mem/payload_mem_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stagei_25/context_mem/payload_mem_reg_bram_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_stagei_5/conv2_stage/context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_stagei_5/conv2_stage/context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_stagei_5/p_0_out0i_385 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_stagei_5/p_0_out0i_385 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:03:11 ; elapsed = 00:04:12 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 266 ; free virtual = 8230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance conv2_stage/context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv2_stage/context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance p_0_out0i_11008 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance p_0_out0i_11008 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stage/context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stage/context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stage/context_mem/payload_mem_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv3_stage/context_mem/payload_mem_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance conv4_stage/context_mem/payload_mem_reg_bram_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:03:17 ; elapsed = 00:04:18 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 267 ; free virtual = 8236
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:03:17 ; elapsed = 00:04:19 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 267 ; free virtual = 8236
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:03:21 ; elapsed = 00:04:23 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 268 ; free virtual = 8239
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:03:21 ; elapsed = 00:04:23 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 268 ; free virtual = 8239
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:03:23 ; elapsed = 00:04:25 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 276 ; free virtual = 8245
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:03:23 ; elapsed = 00:04:25 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 275 ; free virtual = 8245
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++----------------------------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                                               | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG |
++----------------------------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 13     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 16     | -      | -      | 34     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 13     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 11     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 7      | -      | -      | 25     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 11     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 15     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 15     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 11     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 13     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 14     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 13     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 8      | -      | -      | 26     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|vector_multiplication_tiny                                | A*B           | 16     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    |
+|feature_gen_tiny_absolute                                 | A'*B          | 20     | 16     | -      | -      | 36     | 1    | 0    | -    | -    | -     | 0    | 0    |
+|feature_gen_tiny_absolute                                 | A'*B          | 10     | 16     | -      | -      | 26     | 1    | 0    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__GB0                 | A*B'          | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__GB0                 | A*B'          | 26     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__GB0                 | PCIN>>17+A*B' | 0      | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized0__GB0 | A*B'          | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized0__GB0 | A*B'          | 26     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized0__GB0 | PCIN>>17+A*B' | 0      | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized1__GB0 | A*B'          | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized1__GB0 | A*B'          | 26     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
+|convolution_tiny_int8_bram_pipelined__parameterized1__GB0 | PCIN>>17+A*B' | 0      | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    |
++----------------------------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes:
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage:
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |CARRY8          |  2396|
+|2     |DSP_ALU         |    43|
+|3     |DSP_A_B_DATA    |    43|
+|6     |DSP_C_DATA      |    43|
+|7     |DSP_MULTIPLIER  |    43|
+|8     |DSP_M_DATA      |    43|
+|9     |DSP_OUTPUT      |    43|
+|10    |DSP_PREADD      |    43|
+|11    |DSP_PREADD_DATA |    43|
+|12    |LUT1            |  1115|
+|13    |LUT2            |  8502|
+|14    |LUT3            |  5697|
+|15    |LUT4            |  4054|
+|16    |LUT5            |  5341|
+|17    |LUT6            | 11548|
+|18    |MUXF7           |  1515|
+|19    |MUXF8           |   354|
+|20    |RAM64M8         |    88|
+|21    |RAMB18E2        |     1|
+|22    |RAMB36E2        |    14|
+|24    |FDRE            | 13277|
+|25    |FDSE            |   575|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:03:23 ; elapsed = 00:04:25 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 274 ; free virtual = 8244
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 4 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:03:19 ; elapsed = 00:04:19 . Memory (MB): peak = 4309.879 ; gain = 1320.453 ; free physical = 3429 ; free virtual = 11403
+Synthesis Optimization Complete : Time (s): cpu = 00:03:26 ; elapsed = 00:04:26 . Memory (MB): peak = 4309.879 ; gain = 1381.707 ; free physical = 3435 ; free virtual = 11402
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.24 . Memory (MB): peak = 4309.879 ; gain = 0.000 ; free physical = 2994 ; free virtual = 10959
+INFO: [Netlist 29-17] Analyzing 4396 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Finished Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell partial_sum_reg_reg[2][7]_i_75 has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4309.879 ; gain = 0.000 ; free physical = 2924 ; free virtual = 10873
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 131 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 43 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 88 instances
+
+Synth Design complete | Checksum: 1a22da33
+INFO: [Common 17-83] Releasing license: Synthesis
+206 Infos, 39 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:03:43 ; elapsed = 00:04:43 . Memory (MB): peak = 4309.879 ; gain = 2577.621 ; free physical = 2927 ; free virtual = 10875
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 6657.550; main = 3480.749; forked = 3506.488
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 10803.195; main = 4305.965; forked = 6497.234
+# puts "SYNTH_DESIGN_SECONDS=[expr {[clock seconds]-$started}]"
+SYNTH_DESIGN_SECONDS=283
+# set checkpoint [file join $out_dir tiny_graph_pool_absolute_pipelined_synth.dcp]
+# write_checkpoint -force $checkpoint
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 4309.879 ; gain = 0.000 ; free physical = 3102 ; free virtual = 11132
+INFO: [Common 17-1381] The checkpoint '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/results/synthesis/run_20261229_164807/tiny_graph_pool_absolute_pipelined_synth.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 4309.879 ; gain = 0.000 ; free physical = 3335 ; free virtual = 11311
+# puts "CHECKPOINT_SAVED=$checkpoint"
+CHECKPOINT_SAVED=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/results/synthesis/run_20261229_164807/tiny_graph_pool_absolute_pipelined_synth.dcp
+# report_utilization -file [file join $out_dir utilization.rpt]
+# report_utilization -hierarchical -file [file join $out_dir utilization_hierarchical.rpt]
+# if {[catch {report_ram_utilization -file [file join $out_dir ram_utilization.rpt]} m]} { puts "RAM_REPORT_UNAVAILABLE=$m" }
+report_ram_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4309.879 ; gain = 0.000 ; free physical = 3337 ; free virtual = 11311
+# puts "SYNTHESIS_CHECKPOINT_COMPLETE"
+SYNTHESIS_CHECKPOINT_COMPLETE
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 22:23:11 2026...

@@ -1,0 +1,51 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Tue Dec 29 22:23:11 2026
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/results/synthesis/run_20261229_164807/utilization_hierarchical.rpt
+| Design       : tiny_graph_pool_absolute_pipelined
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|                Instance                |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| tiny_graph_pool_absolute_pipelined     |                                                (top) |      30852 |      30148 |     704 |    0 | 13852 |     14 |      1 |    0 |         43 |
+|   (tiny_graph_pool_absolute_pipelined) |                                                (top) |          0 |          0 |       0 |    0 |     1 |      1 |      0 |    0 |          0 |
+|   conv1_stage                          |                            tiny_graph_conv1_absolute |       9383 |       8679 |     704 |    0 |  4105 |      0 |      0 |    0 |         34 |
+|     graph                              |                         generate_graph_tiny_absolute |       2985 |       2721 |     264 |    0 |  2374 |      0 |      0 |    0 |          2 |
+|       u_feature_gen                    |                            feature_gen_tiny_absolute |       1569 |       1569 |       0 |    0 |   861 |      0 |      0 |    0 |          2 |
+|       u_edges_gen                      |                                       edges_gen_tiny |       1416 |       1152 |     264 |    0 |  1512 |      0 |      0 |    0 |          0 |
+|     conv1                              |                               convolution_tiny_conv1 |       6398 |       5958 |     440 |    0 |  1730 |      0 |      0 |    0 |         32 |
+|       (conv1)                          |                               convolution_tiny_conv1 |       1201 |        761 |     440 |    0 |  1665 |      0 |      0 |    0 |          0 |
+|       macs[0].mac                      |                           vector_multiplication_tiny |        388 |        388 |       0 |    0 |     9 |      0 |      0 |    0 |          4 |
+|       macs[1].mac                      |                         vector_multiplication_tiny_0 |       1466 |       1466 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[2].mac                      |                         vector_multiplication_tiny_1 |        369 |        369 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[3].mac                      |                         vector_multiplication_tiny_2 |        396 |        396 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[4].mac                      |                         vector_multiplication_tiny_3 |        385 |        385 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[5].mac                      |                         vector_multiplication_tiny_4 |        448 |        448 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[6].mac                      |                         vector_multiplication_tiny_5 |        382 |        382 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[7].mac                      |                         vector_multiplication_tiny_6 |       1363 |       1363 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|   conv2_stage                          |                 convolution_tiny_int8_bram_pipelined |       3826 |       3826 |       0 |    0 |  2058 |      2 |      0 |    0 |          3 |
+|     (conv2_stage)                      |                 convolution_tiny_int8_bram_pipelined |       2784 |       2784 |       0 |    0 |  1357 |      0 |      0 |    0 |          3 |
+|     context_mem                        |                       tiny_context_memory_bram_param |       1042 |       1042 |       0 |    0 |   701 |      2 |      0 |    0 |          0 |
+|   conv3_stage                          | convolution_tiny_int8_bram_pipelined__parameterized0 |       5299 |       5299 |       0 |    0 |  2458 |      4 |      0 |    0 |          3 |
+|     (conv3_stage)                      | convolution_tiny_int8_bram_pipelined__parameterized0 |       4586 |       4586 |       0 |    0 |  1757 |      0 |      0 |    0 |          3 |
+|     context_mem                        |       tiny_context_memory_bram_param__parameterized0 |        713 |        713 |       0 |    0 |   701 |      4 |      0 |    0 |          0 |
+|   conv4_stage                          | convolution_tiny_int8_bram_pipelined__parameterized1 |       9268 |       9268 |       0 |    0 |  3239 |      7 |      1 |    0 |          3 |
+|     (conv4_stage)                      | convolution_tiny_int8_bram_pipelined__parameterized1 |       8130 |       8130 |       0 |    0 |  2538 |      0 |      0 |    0 |          3 |
+|     context_mem                        |       tiny_context_memory_bram_param__parameterized1 |       1138 |       1138 |       0 |    0 |   701 |      7 |      1 |    0 |          0 |
+|   pool_stage                           |                                       tiny_mean_pool |       3076 |       3076 |       0 |    0 |  1991 |      0 |      0 |    0 |          0 |
++----------------------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+

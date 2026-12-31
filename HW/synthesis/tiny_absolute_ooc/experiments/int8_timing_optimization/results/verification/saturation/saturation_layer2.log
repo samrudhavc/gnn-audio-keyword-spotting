@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+PIPE_SAT layer=2 events=16 gold_accept=16 pipe_accept=16 gold_outputs=16 pipe_outputs=16 compared=16 checks=1060 issue=256 retire=256 issue_ii=1/1/1.00 arith_latency=3/3/3.00 gold_accept_interval=40/40/40.00 pipe_accept_interval=44/44/44.00 gold_complete_interval=40/40/40.00 pipe_complete_interval=44/44/44.00 gold_latency=40/40/40.00 pipe_latency=44/44/44.00 cycles=711 errors=0
+$finish called at time : 7110 ns : File "/tmp/phase3a3/tb_pipeline_saturation.sv" Line 66
+INFO: xsimkernel Simulation Memory Usage: 508244 KB (Peak: 560552 KB), Simulation CPU Usage: 1640 ms

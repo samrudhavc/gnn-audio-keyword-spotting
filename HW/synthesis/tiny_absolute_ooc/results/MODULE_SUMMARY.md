@@ -127,3 +127,22 @@ closure. Full resource, timing, memory, DRC, hash, and runtime data are in
 Adding this standalone result to the supplied non-overlapping pre-pool OOC
 subtotal gives 32,593 LUTs, 12,913 FFs, 14.5 BRAM36 equivalents, and 43 DSPs.
 This is an OOC subtotal only, not complete integrated accelerator utilization.
+
+## Complete pipelined BRAM graph-to-pool integration
+
+The Phase 3A.6 integrated top, tiny_graph_pool_absolute_pipelined, completed
+OOC synthesis at the same 10 ns clock-only constraint:
+
+| Module | LUTs | Logic LUTs | LUTRAM | FFs | RAMB36/18 | URAM | DSP | CARRY8 | WNS (ns) | TNS (ns) | Failing endpoints | Synth time | Peak RSS (KiB) | Result |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| tiny_graph_pool_absolute_pipelined | 30852 | 30148 | 704 | 13852 | 14/1 | 0 | 43 | 2396 | -8.928 | -5229.615 | 653/32828 | 283 s | 3602244 | complete; 0 synthesis errors |
+
+The total BRAM usage is 14.5 RAMB36 equivalents. The three context payloads
+remain in BRAM: Conv2 uses two RAMB36E2, Conv3 uses four RAMB36E2, Conv4 uses
+seven RAMB36E2 plus one RAMB18E2. One additional RAMB36E2 appears under a
+generated partial_sum register name and is not semantically attributed.
+The global worst path is now the mean-pool sum-to-output arithmetic, 18.909 ns
+with 98 logic levels. Setup fails; this is not timing closure. The complete
+comparison, all reports, source hashes, DCP hash and telemetry are in
+../experiments/tiny_absolute_pipelined_integrated/INTEGRATED_PIPELINED_SYNTHESIS_SUMMARY.md
+and its results/synthesis/run_20261229_164807/ folder.
