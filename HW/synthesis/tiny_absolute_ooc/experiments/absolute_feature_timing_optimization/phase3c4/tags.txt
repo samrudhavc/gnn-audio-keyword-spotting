@@ -1,0 +1,4 @@
+d40f9c05004a638ed85e556ff0988e4575a5f960 refs/tags/tiny-absolute-bram-integrated-verified-v1
+ec99109ab50a57e774179adf8f123e4094b47dd5 refs/tags/tiny-absolute-pipelined-integrated-verified-v1
+c5c24e82d52c7abade8bc9857e67879a8321a6ba refs/tags/tiny-absolute-pipelined-pool-integrated-verified-v1
+02a40376151e9f84ba65e9d7323c31a4e96f6510 refs/tags/tiny-absolute-rtl-verified-v1

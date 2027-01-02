@@ -1,0 +1,55 @@
+{
+  "seed": 62988327,
+  "c31_timestamp_cases_recreated": 100514,
+  "c31_boundary_cases_recreated": 514,
+  "c31_random_cases_recreated": 100000,
+  "paired_channel_cases_for_each_c31_record": 100514,
+  "additional_channel_boundary_cases": 514,
+  "zero_neighbor_records": 1,
+  "total_mean_fixture_records": 101029,
+  "unique_sum_count_tuples": 101029,
+  "repeated_records": 0,
+  "denominators_covered": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "minimum_and_maximum_legal_sum_each_denominator": true,
+  "all_rounding_remainder_boundaries_in_c31_timestamp_cases": true,
+  "all_rounding_remainder_boundaries_in_channel_additions": true,
+  "reciprocal_correction_coverage": {
+    "timestamp_needed": 10894,
+    "timestamp_not_needed": 85371,
+    "channel_needed": 12763,
+    "channel_not_needed": 83502
+  },
+  "maximum_legal_reciprocal_products": {
+    "timestamp": 33554448777216,
+    "channel": 11460608
+  },
+  "representable_input_word_maxima_not_driven": {
+    "sum_t_25bit": 33554431,
+    "sum_f_14bit": 16383,
+    "reason": "outside the documented legal sum/count contract; simulation-only DUT assertions reject these inputs"
+  },
+  "reference": "Python integers, divmod, positive half-up mean; no RTL-derived expected values"
+}

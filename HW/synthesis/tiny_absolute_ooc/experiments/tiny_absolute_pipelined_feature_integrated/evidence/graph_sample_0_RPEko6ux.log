@@ -1,0 +1,3 @@
+GRAPH opt=0 n=11273 s=1 connected=159422 cycles=800383 aborted=1
+GRAPH opt=1 n=11273 s=1 connected=159422 cycles=856748 aborted=1
+C5_PASS graph errors=0

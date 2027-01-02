@@ -1,0 +1,351 @@
+{
+  "stage": "pre-route standalone OOC of integrated accelerator_c5",
+  "comparison": [
+    {
+      "metric": "lut",
+      "2": 31961,
+      "3A": 30852,
+      "3B": 30381,
+      "3C": 29549,
+      "delta": -832,
+      "delta_pct": -2.73855,
+      "estimate": 29193,
+      "vs_estimate": 356
+    },
+    {
+      "metric": "logic_lut",
+      "2": 31257,
+      "3A": 30148,
+      "3B": 29677,
+      "3C": 28845,
+      "delta": -832,
+      "delta_pct": -2.80352,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "lutram",
+      "2": 704,
+      "3A": 704,
+      "3B": 704,
+      "3C": 704,
+      "delta": 0,
+      "delta_pct": 0.0,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "ff",
+      "2": 12919,
+      "3A": 13852,
+      "3B": 14248,
+      "3C": 14429,
+      "delta": 181,
+      "delta_pct": 1.27035,
+      "estimate": 14489,
+      "vs_estimate": -60
+    },
+    {
+      "metric": "carry8",
+      "2": 2450,
+      "3A": 2396,
+      "3B": 2303,
+      "3C": 2201,
+      "delta": -102,
+      "delta_pct": -4.42901,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "ramb36",
+      "2": 14,
+      "3A": 14,
+      "3B": 14,
+      "3C": 14,
+      "delta": 0,
+      "delta_pct": 0.0,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "ramb18",
+      "2": 1,
+      "3A": 1,
+      "3B": 1,
+      "3C": 1,
+      "delta": 0,
+      "delta_pct": 0.0,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "bram36_eq",
+      "2": 14.5,
+      "3A": 14.5,
+      "3B": 14.5,
+      "3C": 14.5,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "estimate": 14.5,
+      "vs_estimate": 0.0
+    },
+    {
+      "metric": "uram",
+      "2": 0,
+      "3A": 0,
+      "3B": 0,
+      "3C": 0,
+      "delta": 0,
+      "delta_pct": null,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "dsp",
+      "2": 43,
+      "3A": 43,
+      "3B": 43,
+      "3C": 50,
+      "delta": 7,
+      "delta_pct": 16.27907,
+      "estimate": 50,
+      "vs_estimate": 0
+    },
+    {
+      "metric": "wns_ns",
+      "2": -16.042,
+      "3A": -8.928,
+      "3B": -8.131,
+      "3C": -4.903,
+      "delta": 3.228,
+      "delta_pct": null,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "tns_ns",
+      "2": -28759.766,
+      "3A": -5229.615,
+      "3B": -658.297,
+      "3C": -569.805,
+      "delta": 88.492,
+      "delta_pct": null,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "failing",
+      "2": 2445,
+      "3A": 653,
+      "3B": 141,
+      "3C": 128,
+      "delta": -13,
+      "delta_pct": -9.21986,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "timed",
+      "2": 30807,
+      "3A": 32828,
+      "3B": 33611,
+      "3C": 34502,
+      "delta": 891,
+      "delta_pct": 2.65092,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "whs_ns",
+      "2": 0.051,
+      "3A": 0.051,
+      "3B": 0.051,
+      "3C": 0.051,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "ths_ns",
+      "2": 0.0,
+      "3A": 0.0,
+      "3B": 0.0,
+      "3C": 0.0,
+      "delta": 0.0,
+      "delta_pct": null,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "hold_failing",
+      "2": 0,
+      "3A": 0,
+      "3B": 0,
+      "3C": 0,
+      "delta": 0,
+      "delta_pct": null,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "hold_timed",
+      "2": 30807,
+      "3A": 32828,
+      "3B": 33611,
+      "3C": 34502,
+      "delta": 891,
+      "delta_pct": 2.65092,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "pulse_width_slack_ns",
+      "2": 4.458,
+      "3A": 4.458,
+      "3B": 4.458,
+      "3C": 4.458,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "data_ns",
+      "2": 25.937,
+      "3A": 18.909,
+      "3B": 17.812,
+      "3C": 14.884,
+      "delta": -2.928,
+      "delta_pct": -16.43836,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "logic_ns",
+      "2": 10.306,
+      "3A": 6.677,
+      "3B": 3.147,
+      "3C": 6.305,
+      "delta": 3.158,
+      "delta_pct": 100.34954,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "route_ns",
+      "2": 15.631,
+      "3A": 12.232,
+      "3B": 14.665,
+      "3C": 8.579,
+      "delta": -6.086,
+      "delta_pct": -41.50017,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "levels",
+      "2": 128,
+      "3A": 98,
+      "3B": 77,
+      "3C": 69,
+      "delta": -8,
+      "delta_pct": -10.38961,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "synth_seconds",
+      "2": 274,
+      "3A": 283,
+      "3B": 274,
+      "3C": 308,
+      "delta": 34,
+      "delta_pct": 12.40876,
+      "estimate": null,
+      "vs_estimate": null
+    },
+    {
+      "metric": "peak_rss_kib",
+      "2": 3593284,
+      "3A": 3602244,
+      "3B": 3603740,
+      "3C": 3671068,
+      "delta": 67328,
+      "delta_pct": 1.86828,
+      "estimate": null,
+      "vs_estimate": null
+    }
+  ],
+  "setup_pass": false,
+  "tns_magnitude_reduction_pct": 13.442564678253143,
+  "setup": {
+    "start": "conv1_stage/conv1/slot_reg[3]/C",
+    "end": "conv1_stage/conv1/macs[3].mac/output_matrix_reg[0]/D",
+    "slack_ns": -4.903,
+    "data_ns": 14.884,
+    "logic_ns": 6.305,
+    "route_ns": 8.579,
+    "levels": 69,
+    "cells": "(CARRY8=34 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=4 LUT3=5 LUT4=4 LUT5=7 LUT6=9)"
+  },
+  "hold": {
+    "start": "conv1_stage/conv1/freq_reg_reg[2]/C",
+    "end": "conv1_stage/conv1/context_freq_reg_0_63_0_6/RAMC/I",
+    "slack_ns": 0.051,
+    "data_ns": 0.132,
+    "logic_ns": 0.038,
+    "route_ns": 0.094,
+    "levels": 0,
+    "cells": ""
+  },
+  "failing_by_destination": {
+    "conv1_stage": 128
+  },
+  "telemetry": [
+    {
+      "session": "synth_20270102_204323",
+      "max_rss_kib": 3671432,
+      "tree_rss_kib": 7873432,
+      "tree_pss_kib": 6885676,
+      "tree_swap_kib": 0,
+      "pswpin": 583,
+      "pswpout": 22916,
+      "gnu_peak_rss_kib": 3671068,
+      "start": "2027-01-02T20:43:25.202193+05:30",
+      "end": "2027-01-02T20:48:56.877599+05:30",
+      "exit_status": "0"
+    },
+    {
+      "session": "report_20270102_204902",
+      "max_rss_kib": 3715028,
+      "tree_rss_kib": 3728272,
+      "tree_pss_kib": 3712132,
+      "tree_swap_kib": 0,
+      "pswpin": 9,
+      "pswpout": 0,
+      "gnu_peak_rss_kib": 3714204,
+      "start": "2027-01-02T20:49:04.063036+05:30",
+      "end": "2027-01-02T20:50:16.885510+05:30",
+      "exit_status": "0"
+    },
+    {
+      "session": "scope_20270102_205058",
+      "max_rss_kib": 3709228,
+      "tree_rss_kib": 3721084,
+      "tree_pss_kib": 3706425,
+      "tree_swap_kib": 0,
+      "pswpin": 107,
+      "pswpout": 0,
+      "gnu_peak_rss_kib": 3708592,
+      "start": "2027-01-02T20:50:59.641049+05:30",
+      "end": "2027-01-02T20:52:20.938409+05:30",
+      "exit_status": "0"
+    }
+  ],
+  "checkpoint": {
+    "path": "runs/synth_20270102_204323/accelerator_c5.dcp",
+    "bytes": 10019564,
+    "sha256": "42fe24e043f8fa9fcf872ed329a7180caa3dd15e77ed9b5a9511028f6edbff7d"
+  }
+}

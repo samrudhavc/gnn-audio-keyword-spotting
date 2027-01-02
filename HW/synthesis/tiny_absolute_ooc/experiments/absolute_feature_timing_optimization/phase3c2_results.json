@@ -1,0 +1,141 @@
+{
+  "phase": "3C.2",
+  "baseline": {
+    "branch": "fedora_tiny_timing_dev",
+    "head": "4f58cae96a13b58c3706720210f105caf39edf39",
+    "tool": "Vivado 2025.2 GUI/XSim",
+    "part": "xczu7ev-ffvc1156-2-e",
+    "synthesis_performed": false
+  },
+  "fixtures": {
+    "seed": 63053863,
+    "mean_rows": 11847,
+    "mean_denominators": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "normalization_rows": 1594
+  },
+  "mean_reciprocal": {
+    "accepted": 11851,
+    "retired": 11849,
+    "reset_flushed": 2,
+    "record_checks": 11849,
+    "errors": 0,
+    "latency_edges": 2,
+    "issue_ii_cycles": 1,
+    "retire_ii_cycles": 1,
+    "timestamp_correction_needed": 2448,
+    "timestamp_correction_not_needed": 9238,
+    "channel_correction_needed": 2980,
+    "channel_correction_not_needed": 8706
+  },
+  "q16_normalization": {
+    "accepted": 1598,
+    "retired": 1596,
+    "reset_flushed": 2,
+    "record_checks": 1596,
+    "errors": 0,
+    "latency_edges": 2,
+    "issue_ii_cycles": 1,
+    "retire_ii_cycles": 1,
+    "timestamp_exact_tie_even_floor": 6,
+    "timestamp_exact_tie_odd_floor": 14,
+    "channel_exact_tie_even_floor": 15,
+    "channel_exact_tie_odd_floor": 19,
+    "timestamp_correction_rows": 351,
+    "channel_correction_rows": 284
+  },
+  "feature_equivalence": {
+    "fixture_events": 32,
+    "accepted_per_engine": 32,
+    "completed_per_engine": 32,
+    "scalar_feature_values_checked_per_engine": 64,
+    "metadata_checks": 64,
+    "reported_output_records_including_recovery": 72,
+    "errors": 0,
+    "baseline_latency_cycles_min_max_avg": [
+      24,
+      24,
+      24
+    ],
+    "experimental_latency_cycles_min_max_avg": [
+      29,
+      29,
+      29
+    ],
+    "baseline_min_acceptance_interval_cycles": 25,
+    "experimental_min_acceptance_interval_cycles": 30,
+    "reset_probes_per_engine": 4,
+    "baseline_reset_aborted": 2,
+    "experimental_reset_aborted": 4,
+    "recovery_outputs_per_engine": 4,
+    "connected_edges": 220,
+    "zero_neighbor_events": 6,
+    "maximum_connected_neighbors": 21,
+    "center_channel_min_max": [
+      0,
+      699
+    ],
+    "connected_dt_min_max": [
+      1,
+      20000
+    ],
+    "positive_and_negative_channel_offsets": true,
+    "independent_scalar_feature_comparisons_total": 128,
+    "metadata_edge_records_compared": 64,
+    "all_five_immutable_fixtures_run": false
+  },
+  "overhead_projection": {
+    "added_cycles_per_event": 5,
+    "events": {
+      "shd_sample_0": 11273,
+      "shd_sample_1": 9386,
+      "shd_sample_2": 10424
+    },
+    "hypothetical_100MHz_ms": {
+      "shd_sample_0": 0.56365,
+      "shd_sample_1": 0.4693,
+      "shd_sample_2": 0.5212
+    },
+    "hypothetical_200MHz_ms": {
+      "shd_sample_0": 0.281825,
+      "shd_sample_1": 0.23465,
+      "shd_sample_2": 0.2606
+    }
+  },
+  "run_evidence": {
+    "final_log": "results/run_20270102_123735.log",
+    "compact_log": "results/compact_20270102_123735.log",
+    "failed_attempts_preserved": [
+      "results/run_phase3c2_gui_attempt01.log",
+      "results/run_20270102_121918.log"
+    ],
+    "full_gui_elapsed_seconds_approx": 53,
+    "no_active_simulator_at_completion": true,
+    "previous_complete_run": "results/run_20270102_122956.log",
+    "exact_allowlist_final_run": true
+  },
+  "limitation": "Phase 3C.1 checksum manifest was not present; source-recorded C3.1 artifact hashes and all available prior manifests were checked. No synthesis or full integrated regression was performed.",
+  "aggregate_recorded_output_check_records": 13517
+}

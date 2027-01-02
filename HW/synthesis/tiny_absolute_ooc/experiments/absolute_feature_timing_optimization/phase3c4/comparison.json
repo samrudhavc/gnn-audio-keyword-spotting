@@ -1,0 +1,205 @@
+{
+  "metrics": [
+    {
+      "metric": "LUT",
+      "baseline": 1568,
+      "optimized": 380,
+      "delta": -1188,
+      "percent_change": -75.77
+    },
+    {
+      "metric": "logic_LUT",
+      "baseline": 1568,
+      "optimized": 380,
+      "delta": -1188,
+      "percent_change": -75.77
+    },
+    {
+      "metric": "LUTRAM",
+      "baseline": 0,
+      "optimized": 0,
+      "delta": 0,
+      "percent_change": null
+    },
+    {
+      "metric": "FF",
+      "baseline": 861,
+      "optimized": 1102,
+      "delta": 241,
+      "percent_change": 27.99
+    },
+    {
+      "metric": "CARRY8",
+      "baseline": null,
+      "optimized": 47,
+      "delta": null,
+      "percent_change": null
+    },
+    {
+      "metric": "DSP48E2",
+      "baseline": 2,
+      "optimized": 9,
+      "delta": 7,
+      "percent_change": 350.0
+    },
+    {
+      "metric": "RAMB18E2",
+      "baseline": 0,
+      "optimized": 0,
+      "delta": 0,
+      "percent_change": null
+    },
+    {
+      "metric": "RAMB36E2",
+      "baseline": 0,
+      "optimized": 0,
+      "delta": 0,
+      "percent_change": null
+    },
+    {
+      "metric": "URAM",
+      "baseline": 0,
+      "optimized": 0,
+      "delta": 0,
+      "percent_change": null
+    },
+    {
+      "metric": "WNS_ns",
+      "baseline": -8.131,
+      "optimized": 6.025,
+      "delta": 14.156,
+      "percent_change": null
+    },
+    {
+      "metric": "TNS_ns",
+      "baseline": -53.357,
+      "optimized": 0,
+      "delta": 53.357,
+      "percent_change": null
+    },
+    {
+      "metric": "setup_failing",
+      "baseline": 13,
+      "optimized": 0,
+      "delta": -13,
+      "percent_change": -100.0
+    },
+    {
+      "metric": "setup_endpoints",
+      "baseline": 1365,
+      "optimized": 2313,
+      "delta": 948,
+      "percent_change": 69.45
+    },
+    {
+      "metric": "WHS_ns",
+      "baseline": null,
+      "optimized": 0.058,
+      "delta": null,
+      "percent_change": null
+    },
+    {
+      "metric": "THS_ns",
+      "baseline": null,
+      "optimized": 0,
+      "delta": null,
+      "percent_change": null
+    },
+    {
+      "metric": "hold_failing",
+      "baseline": null,
+      "optimized": 0,
+      "delta": null,
+      "percent_change": null
+    },
+    {
+      "metric": "hold_endpoints",
+      "baseline": null,
+      "optimized": 2313,
+      "delta": null,
+      "percent_change": null
+    },
+    {
+      "metric": "data_ns",
+      "baseline": 17.812,
+      "optimized": 3.657,
+      "delta": -14.155,
+      "percent_change": -79.47
+    },
+    {
+      "metric": "logic_ns",
+      "baseline": 3.147,
+      "optimized": 2.105,
+      "delta": -1.042,
+      "percent_change": -33.11
+    },
+    {
+      "metric": "route_ns",
+      "baseline": 14.665,
+      "optimized": 1.552,
+      "delta": -13.113,
+      "percent_change": -89.42
+    },
+    {
+      "metric": "levels",
+      "baseline": 77,
+      "optimized": 12,
+      "delta": -65,
+      "percent_change": -84.42
+    },
+    {
+      "metric": "synth_seconds",
+      "baseline": 82,
+      "optimized": 39,
+      "delta": -43,
+      "percent_change": -52.44
+    },
+    {
+      "metric": "peak_RSS_KiB",
+      "baseline": 3814360,
+      "optimized": 3373392,
+      "delta": -440968,
+      "percent_change": -11.56
+    },
+    {
+      "metric": "latency_cycles",
+      "baseline": 24,
+      "optimized": 29,
+      "delta": 5,
+      "percent_change": 20.83
+    },
+    {
+      "metric": "interval_cycles",
+      "baseline": 25,
+      "optimized": 30,
+      "delta": 5,
+      "percent_change": 20.0
+    },
+    {
+      "metric": "unconstrained_internal",
+      "baseline": 0,
+      "optimized": 0,
+      "delta": 0,
+      "percent_change": null
+    },
+    {
+      "metric": "missing_input_delay",
+      "baseline": 390,
+      "optimized": 390,
+      "delta": 0,
+      "percent_change": 0.0
+    },
+    {
+      "metric": "missing_output_delay",
+      "baseline": 422,
+      "optimized": 422,
+      "delta": 0,
+      "percent_change": 0.0
+    }
+  ],
+  "tns_magnitude_reduction_percent": 100,
+  "phase": "3C.4",
+  "checkpoint_sha256": "71287c10ba72248fbd90ae0f65523577ca742fb38ba5eaa8d4353c6f51532893",
+  "stage": "standalone OOC synthesis, pre-route",
+  "setup_target_met": true
+}

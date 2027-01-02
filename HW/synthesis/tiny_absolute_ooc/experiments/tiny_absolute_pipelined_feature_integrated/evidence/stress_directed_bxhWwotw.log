@@ -1,0 +1,65 @@
+TARGET opt=0 id=0 phase=0 pending=0 cycle=8
+TARGET opt=1 id=0 phase=0 pending=0 cycle=8
+RECOVERY opt=0 id=0 accept=1 valid=386 transfer=386
+TARGET opt=0 id=1 phase=1 pending=0 cycle=399
+RECOVERY opt=1 id=0 accept=1 valid=391 transfer=391
+TARGET opt=1 id=1 phase=1 pending=0 cycle=404
+RECOVERY opt=0 id=1 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=1 accept=1 valid=391 transfer=391
+TARGET opt=0 id=2 phase=2 pending=0 cycle=845
+TARGET opt=1 id=2 phase=2 pending=0 cycle=855
+RECOVERY opt=0 id=2 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=2 accept=1 valid=391 transfer=391
+TARGET opt=0 id=3 phase=2 pending=0 cycle=1302
+TARGET opt=1 id=3 phase=2 pending=0 cycle=1319
+RECOVERY opt=0 id=3 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=3 accept=1 valid=391 transfer=391
+TARGET opt=0 id=4 phase=2 pending=0 cycle=1760
+TARGET opt=1 id=4 phase=2 pending=0 cycle=1786
+RECOVERY opt=0 id=4 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=4 accept=1 valid=391 transfer=391
+TARGET opt=0 id=5 phase=2 pending=0 cycle=2219
+TARGET opt=1 id=5 phase=2 pending=0 cycle=2255
+RECOVERY opt=0 id=5 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=5 accept=1 valid=391 transfer=391
+TARGET opt=0 id=6 phase=3 pending=0 cycle=2680
+TARGET opt=1 id=6 phase=3 pending=0 cycle=2726
+RECOVERY opt=0 id=6 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=6 accept=1 valid=391 transfer=391
+TARGET opt=0 id=7 phase=4 pending=0 cycle=3212
+TARGET opt=1 id=7 phase=4 pending=0 cycle=3268
+RECOVERY opt=0 id=7 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=7 accept=1 valid=391 transfer=391
+TARGET opt=0 id=8 phase=5 pending=0 cycle=3788
+TARGET opt=1 id=8 phase=5 pending=0 cycle=3854
+RECOVERY opt=0 id=8 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=8 accept=1 valid=391 transfer=391
+TARGET opt=0 id=9 phase=6 pending=0 cycle=4424
+TARGET opt=1 id=9 phase=6 pending=0 cycle=4500
+RECOVERY opt=0 id=9 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=9 accept=1 valid=391 transfer=391
+TARGET opt=0 id=10 phase=0 pending=0 cycle=5127
+TARGET opt=1 id=10 phase=0 pending=0 cycle=5213
+RECOVERY opt=0 id=10 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=10 accept=1 valid=391 transfer=391
+TARGET opt=0 id=11 phase=0 pending=1 cycle=6276
+TARGET opt=1 id=11 phase=0 pending=1 cycle=6377
+RECOVERY opt=0 id=11 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=11 accept=1 valid=391 transfer=391
+TARGET opt=0 id=12 phase=0 pending=1 cycle=7498
+TARGET opt=1 id=12 phase=0 pending=1 cycle=7614
+RECOVERY opt=0 id=12 accept=1 valid=386 transfer=386
+RECOVERY opt=1 id=12 accept=1 valid=391 transfer=391
+HOLD opt=0 sample=0 valid=2866 transfer=2877
+HOLD opt=1 sample=0 valid=2871 transfer=2882
+HOLD opt=0 sample=1 valid=510 transfer=522
+HOLD opt=1 sample=1 valid=515 transfer=527
+HOLD opt=0 sample=2 valid=386 transfer=399
+HOLD opt=1 sample=2 valid=391 transfer=404
+HOLD opt=0 sample=3 valid=386 transfer=400
+HOLD opt=1 sample=3 valid=391 transfer=405
+HOLD opt=0 sample=4 valid=510 transfer=525
+STRESS opt=0 accepted=59 completed=50 aborted=9 finals=20 transferred=18 discarded=2 active=45690 stalled=37050 held=74 isolated=26 maximum=2
+HOLD opt=1 sample=4 valid=515 transfer=530
+STRESS opt=1 accepted=59 completed=50 aborted=9 finals=20 transferred=18 discarded=2 active=45971 stalled=37205 held=74 isolated=26 maximum=2
+C5_PASS stress errors=0

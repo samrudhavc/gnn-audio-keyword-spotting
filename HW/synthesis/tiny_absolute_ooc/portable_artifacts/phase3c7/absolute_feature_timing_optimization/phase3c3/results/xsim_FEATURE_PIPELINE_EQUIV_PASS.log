@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+FEATURE_PIPELINE_EQUIV_PASS events=32 accepted=32 completed=32 feature_values_each=64 checks=72 metadata_checks=64 base_latency_avg=24.000000 min=24 max=24 pipe_latency_avg=29.000000 min=29 max=29 accept_interval_base=25 pipe=30 errors=0
+FEATURE_RESET_RECOVERY_PASS reset_accepted=4 baseline_completed_before_reset=2 baseline_aborted=2 pipelined_completed_before_reset=0 pipelined_aborted=4 recovery_outputs_each=4 accumulation=1 mean_pipe=1 normalization_pipe=1 pre_retirement=1
+$finish called at time : 12020 ns : File "<repo>/HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tb_feature_gen_tiny_absolute_pipelined_equiv.sv" Line 231

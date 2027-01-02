@@ -1,0 +1,52 @@
+scope,start,end,slack_ns,data_ns,logic_ns,route_ns,levels,cells,report
+1,counter_reg[0]/C,FSM_onehot_state_reg[0]/CE,8.947,0.948,0.191,0.757,3,(LUT3=1 LUT6=2),runs/report_20270102_174105/scopes/1.rpt
+10,edges_reg_reg[3][dt][1]/C,sum_t_reg[20]/D,8.116,1.865,1.021,0.844,10,(CARRY8=4 LUT2=2 LUT6=2 MUXF7=1 MUXF8=1),runs/report_20270102_174105/scopes/10.rpt
+11,normalize_pipe/out_valid_reg/C,t_feature_reg[0]/CE,9.443,0.452,0.115,0.337,1,(LUT2=1),runs/report_20270102_174105/scopes/11.rpt
+12,mean_pipe/s2_product_f_reg/DSP_OUTPUT_INST/CLK,mean_pipe/out_mean_f_reg[8]/D,6.474,3.477,2.105,1.372,12,(CARRY8=2 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT3=1 LUT4=1 LUT5=1 LUT6=1),runs/report_20270102_174105/scopes/12.rpt
+13,mean_pipe/s2_product_t_reg/DSP_OUTPUT_INST/CLK,mean_pipe/out_mean_t_reg[0]/D,6.988,2.963,2.102,0.861,9,(CARRY8=1 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT5=1),runs/report_20270102_174105/scopes/13.rpt
+14,mean_pipe/s2_valid_reg/C,mean_pipe/out_valid_reg/D,9.659,0.322,0.077,0.245,0,,runs/report_20270102_174105/scopes/14.rpt
+15,FSM_onehot_state_reg[2]/C,mean_pipe/s1_count_reg[0]/CE,9.607,0.288,0.077,0.211,0,,runs/report_20270102_174105/scopes/15.rpt
+16,FSM_onehot_state_reg[2]/C,mean_pipe/s1_valid_reg/D,9.648,0.333,0.077,0.256,0,,runs/report_20270102_174105/scopes/16.rpt
+17,num_edges_reg[2]/C,mean_pipe/s1_x_f_reg[13]/D,9.304,0.677,0.427,0.250,3,(CARRY8=2 LUT2=1),runs/report_20270102_174105/scopes/17.rpt
+18,num_edges_reg[2]/C,mean_pipe/s1_x_t_reg[23]/D,9.276,0.705,0.449,0.256,4,(CARRY8=3 LUT2=1),runs/report_20270102_174105/scopes/18.rpt
+19,mean_pipe/s1_valid_reg/C,mean_pipe/s2_count_reg[0]/CE,9.612,0.283,0.077,0.206,0,,runs/report_20270102_174105/scopes/19.rpt
+2,counter_reg[0]/C,counter_reg[0]/CE,9.175,0.720,0.153,0.567,2,(LUT3=1 LUT5=1),runs/report_20270102_174105/scopes/2.rpt
+20,mean_pipe/s1_valid_reg/C,mean_pipe/s2_valid_reg/D,9.653,0.328,0.077,0.251,0,,runs/report_20270102_174105/scopes/20.rpt
+21,mean_pipe/s1_valid_reg/C,mean_pipe/s2_x_f_reg[0]/CE,9.612,0.283,0.077,0.206,0,,runs/report_20270102_174105/scopes/21.rpt
+22,mean_pipe/s1_valid_reg/C,mean_pipe/s2_x_t_reg[0]/CE,9.612,0.283,0.077,0.206,0,,runs/report_20270102_174105/scopes/22.rpt
+23,num_edges_reg[2]/C,mean_pipe/multiply_25x25_return/DSP_A_B_DATA_INST/B[16],8.878,0.846,0.389,0.457,4,(CARRY8=3 LUT2=1),runs/report_20270102_174105/scopes/23.rpt
+26,mean_pipe/q_t_corrected3/DSP_A_B_DATA_INST/CLK,mean_pipe/q_f_corrected3/DSP_A_B_DATA_INST/BCIN[15],9.144,0.418,0.414,0.004,0,,runs/report_20270102_174105/scopes/26.rpt
+29,num_edges_reg[0]/C,mean_pipe/q_t_corrected3/DSP_A_B_DATA_INST/B[0],9.398,0.307,0.077,0.230,0,,runs/report_20270102_174105/scopes/29.rpt
+3,FSM_onehot_state_reg[0]/C,edges_reg_reg[0][dt][0]/CE,9.415,0.480,0.130,0.350,1,(LUT2=1),runs/report_20270102_174105/scopes/3.rpt
+32,num_edges_reg[2]/C,mean_pipe/s2_product_f_reg/DSP_A_B_DATA_INST/A[13],8.873,0.833,0.427,0.406,3,(CARRY8=2 LUT2=1),runs/report_20270102_174105/scopes/32.rpt
+34,mean_pipe/s2_product_f_reg/DSP_A_B_DATA_INST/CLK,mean_pipe/s2_product_f_reg/DSP_OUTPUT_INST/ALU_OUT[0],8.452,1.511,1.511,0.000,4,(DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1),runs/report_20270102_174105/scopes/34.rpt
+35,num_edges_reg[2]/C,mean_pipe/s2_product_t_reg/DSP_A_B_DATA_INST/B[4],8.844,0.870,0.449,0.421,4,(CARRY8=3 LUT2=1),runs/report_20270102_174105/scopes/35.rpt
+37,mean_pipe/multiply_25x25_return/DSP_A_B_DATA_INST/CLK,mean_pipe/s2_product_t_reg/DSP_OUTPUT_INST/ALU_OUT[0],7.770,2.193,2.179,0.014,6,(DSP_ALU=2 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1),runs/report_20270102_174105/scopes/37.rpt
+38,normalize_pipe/floor_q_f2/DSP_OUTPUT_INST/CLK,normalize_pipe/out_feature_f_reg[11]/D,7.306,2.645,0.970,1.675,12,(CARRY8=4 LUT3=1 LUT4=1 LUT5=1 LUT6=5),runs/report_20270102_174105/scopes/38.rpt
+39,normalize_pipe/floor_q_t2/DSP_OUTPUT_INST/CLK,normalize_pipe/out_feature_t_reg[11]/D,7.106,2.845,1.004,1.841,13,(CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=5),runs/report_20270102_174105/scopes/39.rpt
+4,FSM_onehot_state_reg[0]/C,event_reg_reg[f][0]/CE,9.415,0.480,0.130,0.350,1,(LUT2=1),runs/report_20270102_174105/scopes/4.rpt
+40,normalize_pipe/s2_valid_reg/C,normalize_pipe/out_valid_reg/D,9.659,0.322,0.077,0.245,0,,runs/report_20270102_174105/scopes/40.rpt
+41,mean_pipe/out_mean_f_reg[2]/C,normalize_pipe/s1_numerator_f_reg[21]/D,9.357,0.624,0.427,0.197,3,(CARRY8=2 LUT1=1),runs/report_20270102_174105/scopes/41.rpt
+42,mean_pipe/out_mean_t_reg[2]/C,normalize_pipe/s1_numerator_t_reg[32]/D,9.303,0.678,0.471,0.207,5,(CARRY8=4 LUT1=1),runs/report_20270102_174105/scopes/42.rpt
+43,mean_pipe/out_valid_reg/C,normalize_pipe/s1_valid_reg/D,9.645,0.336,0.077,0.259,0,,runs/report_20270102_174105/scopes/43.rpt
+44,normalize_pipe/s1_recip_product_f_reg/DSP_OUTPUT_INST/CLK,normalize_pipe/s2_q0_f_reg[11]/D,9.427,0.524,0.225,0.299,0,,runs/report_20270102_174105/scopes/44.rpt
+45,normalize_pipe/s1_recip_product_t_reg/DSP_OUTPUT_INST/CLK,normalize_pipe/s2_q0_t_reg[9]/D,9.423,0.528,0.224,0.304,0,,runs/report_20270102_174105/scopes/45.rpt
+46,normalize_pipe/s1_valid_reg/C,normalize_pipe/s2_valid_reg/D,9.656,0.325,0.077,0.248,0,,runs/report_20270102_174105/scopes/46.rpt
+49,normalize_pipe/s1_recip_product_f_reg/DSP_OUTPUT_INST/CLK,normalize_pipe/floor_q_f2/DSP_OUTPUT_INST/ALU_OUT[15],8.111,1.852,1.682,0.170,5,(DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1),runs/report_20270102_174105/scopes/49.rpt
+5,normalize_pipe/out_valid_reg/C,f_feature_reg[0]/CE,9.443,0.452,0.115,0.337,1,(LUT2=1),runs/report_20270102_174105/scopes/5.rpt
+52,normalize_pipe/s1_recip_product_t_reg/DSP_OUTPUT_INST/CLK,normalize_pipe/floor_q_t2/DSP_OUTPUT_INST/ALU_OUT[10],8.067,1.896,1.727,0.169,5,(DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1),runs/report_20270102_174105/scopes/52.rpt
+53,mean_pipe/s2_product_f_reg/DSP_OUTPUT_INST/CLK,normalize_pipe/s1_recip_product_f_reg/DSP_A_B_DATA_INST/A[8],6.025,3.657,2.105,1.552,12,(CARRY8=2 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT3=1 LUT4=1 LUT5=1 LUT6=1),runs/report_20270102_174105/scopes/53.rpt
+55,normalize_pipe/s1_recip_product_f_reg/DSP_A_B_DATA_INST/CLK,normalize_pipe/s1_recip_product_f_reg/DSP_OUTPUT_INST/ALU_OUT[10],8.516,1.447,1.447,0.000,4,(DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1),runs/report_20270102_174105/scopes/55.rpt
+56,mean_pipe/s2_product_t_reg/DSP_OUTPUT_INST/CLK,normalize_pipe/s1_recip_product_t_reg/DSP_A_B_DATA_INST/A[0],6.514,3.137,2.102,1.035,9,(CARRY8=1 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT5=1),runs/report_20270102_174105/scopes/56.rpt
+58,normalize_pipe/s1_recip_product_t_reg/DSP_A_B_DATA_INST/CLK,normalize_pipe/s1_recip_product_t_reg/DSP_OUTPUT_INST/ALU_OUT[10],8.516,1.447,1.447,0.000,4,(DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1),runs/report_20270102_174105/scopes/58.rpt
+6,edges_reg_reg[19][is_connected]/C,num_edges_reg[0]/CE,8.893,1.002,0.318,0.684,3,(LUT3=1 LUT5=1 LUT6=1),runs/report_20270102_174105/scopes/6.rpt
+7,FSM_onehot_state_reg[5]/C,out_edges_reg[0][dt][0]/CE,9.562,0.333,0.077,0.256,0,,runs/report_20270102_174105/scopes/7.rpt
+8,FSM_onehot_state_reg[5]/C,out_event_reg[f][0]/CE,9.562,0.333,0.077,0.256,0,,runs/report_20270102_174105/scopes/8.rpt
+9,counter_reg[3]/C,sum_f_reg[12]/D,7.995,1.986,0.924,1.062,8,(CARRY8=4 LUT2=3 LUT5=1),runs/report_20270102_174105/scopes/9.rpt
+data_f_feature_reg,normalize_pipe/out_feature_f_reg[0]/C,f_feature_reg[0]/D,9.719,0.262,0.077,0.185,0,,runs/pins_20270102_174236/data_f_feature_reg.rpt
+data_out_edges_reg,edges_reg_reg[0][dt][0]/C,out_edges_reg[0][dt][0]/D,9.719,0.262,0.077,0.185,0,,runs/pins_20270102_174236/data_out_edges_reg.rpt
+data_out_event_reg,FSM_onehot_state_reg[5]/C,out_event_reg[valid]/D,9.603,0.378,0.077,0.301,0,,runs/pins_20270102_174236/data_out_event_reg.rpt
+data_t_feature_reg,normalize_pipe/out_feature_t_reg[0]/C,t_feature_reg[0]/D,9.719,0.262,0.077,0.185,0,,runs/pins_20270102_174236/data_t_feature_reg.rpt
+lookup_channel,num_edges_reg[0]/C,mean_pipe/s2_product_f_reg/DSP_A_B_DATA_INST/B[0],9.112,0.593,0.202,0.391,1,(LUT5=1),runs/pins_20270102_174236/lookup_channel.rpt
+lookup_high,num_edges_reg[0]/C,mean_pipe/s2_product_t_reg/DSP_A_B_DATA_INST/A[24],9.065,0.631,0.240,0.391,1,(LUT5=1),runs/pins_20270102_174236/lookup_high.rpt
+lookup_time,num_edges_reg[0]/C,mean_pipe/multiply_25x25_return/DSP_A_B_DATA_INST/A[24],9.065,0.631,0.240,0.391,1,(LUT5=1),runs/pins_20270102_174236/lookup_time.rpt

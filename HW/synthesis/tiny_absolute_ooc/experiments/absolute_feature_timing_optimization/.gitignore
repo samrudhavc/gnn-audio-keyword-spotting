@@ -1,0 +1,10 @@
+# Generated GUI project, XSim products, and local run output for Phase 3C.2.
+/results/gui_project/
+/results/tmp/
+/results/*/xsim.dir/
+/results/*/*.wdb
+/results/*/*.vcd
+/results/*/vivado.log
+/results/*/vivado.jou
+__pycache__/
+*.pyc

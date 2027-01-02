@@ -1,0 +1,11 @@
+# Phase 3C.2 GUI/XSim source allowlist, in compile order.
+# Synthesis sources:
+HW/src/mnist_pkg.sv
+HW/src/feature_gen_tiny_absolute.sv
+HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tiny_absolute_mean_reciprocal.sv
+HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tiny_absolute_q16_normalization.sv
+HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/feature_gen_tiny_absolute_pipelined.sv
+# Simulation-only testbenches:
+HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tb_tiny_absolute_mean_reciprocal.sv
+HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tb_tiny_absolute_q16_normalization.sv
+HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tb_feature_gen_tiny_absolute_pipelined_equiv.sv

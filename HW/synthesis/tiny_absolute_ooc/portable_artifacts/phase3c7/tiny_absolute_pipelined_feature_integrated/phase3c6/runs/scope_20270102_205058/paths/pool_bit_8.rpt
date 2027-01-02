@@ -1,0 +1,73 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sat Jan  2 20:52:17 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -to [get_pins -quiet -of_objects [get_cells -quiet -hierarchical -filter {NAME =~ pool_stage/divider/g_quotient_bit?8?.remainder_pipe_reg* && REF_NAME =~ FD*}] -filter {REF_PIN_NAME == D}] -max_paths 1 -input_pins -path_type full_clock_expanded -file paths/pool_bit_8.rpt
+| Design            : accelerator_c5
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.845ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[7].remainder_pipe_reg[7][0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.136ns  (logic 0.483ns (42.518%)  route 0.653ns (57.482%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15270, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[7].remainder_pipe_reg[7][0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[7].remainder_pipe_reg[7][0]/Q
+                         net (fo=5, unplaced)         0.110     0.217    pool_stage/divider/g_quotient_bit[7].remainder_pipe_reg[7]_7[0]
+                                                                      r  pool_stage/divider/g_quotient_bit[8].quotient_pipe[8][0]_i_16/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.139     0.356 r  pool_stage/divider/g_quotient_bit[8].quotient_pipe[8][0]_i_16/O
+                         net (fo=1, unplaced)         0.260     0.616    pool_stage/divider/g_quotient_bit[8].quotient_pipe[8][0]_i_16_n_0
+                                                                      r  pool_stage/divider/g_quotient_bit[8].quotient_pipe_reg[8][0]_i_2/DI[0]
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     0.756 r  pool_stage/divider/g_quotient_bit[8].quotient_pipe_reg[8][0]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.761    pool_stage/divider/g_quotient_bit[8].quotient_pipe_reg[8][0]_i_2_n_0
+                                                                      r  pool_stage/divider/g_quotient_bit[8].quotient_pipe_reg[8][0]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.818 r  pool_stage/divider/g_quotient_bit[8].quotient_pipe_reg[8][0]_i_1/CO[2]
+                         net (fo=16, unplaced)        0.230     1.048    pool_stage/divider/g_quotient_bit[8].take_bit
+                                                                      r  pool_stage/divider/g_quotient_bit[8].remainder_pipe[8][11]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.118 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe[8][11]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.166    pool_stage/divider/g_quotient_bit[8].next_remainder[11]
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15270, unset)        0.021    10.021    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][11]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][11]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.166
+  -------------------------------------------------------------------
+                         slack                                  8.845

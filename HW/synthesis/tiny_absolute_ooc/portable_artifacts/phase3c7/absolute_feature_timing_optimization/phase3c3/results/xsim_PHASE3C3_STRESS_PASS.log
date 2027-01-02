@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+PHASE3C3_STRESS_PASS mean_accepted=147 mean_retired=144 mean_reset_flushed=3 norm_accepted=147 norm_retired=144 norm_reset_flushed=3 issue_ii=1 errors=0
+$finish called at time : 1955 ns : File "<repo>/HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_arithmetic_stress.sv" Line 112

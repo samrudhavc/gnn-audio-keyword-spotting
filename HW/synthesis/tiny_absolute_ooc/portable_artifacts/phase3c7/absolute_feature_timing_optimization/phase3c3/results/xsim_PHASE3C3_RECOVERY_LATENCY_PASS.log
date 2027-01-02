@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+PHASE3C3_RECOVERY_LATENCY_PASS accepted_protected=2 completed_protected=2 aborted_protected=0 accepted_experimental=2 completed_experimental=1 aborted_experimental=1 protected_recovery_latency=24 experimental_recovery_latency=29 errors=0
+$finish called at time : 666 ns : File "<repo>/HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_recovery_latency.sv" Line 77

@@ -1,0 +1,29 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Jan  2 17:41:31 2027
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : feature_gen_tiny_absolute_pipelined
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------+---------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                 Instance                |              Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------------------------------+---------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| feature_gen_tiny_absolute_pipelined     |                           (top) |        380 |        380 |       0 |    0 | 1102 |      0 |      0 |    0 |          9 |
+|   (feature_gen_tiny_absolute_pipelined) |                           (top) |        180 |        180 |       0 |    0 |  864 |      0 |      0 |    0 |          0 |
+|   mean_pipe                             |   tiny_absolute_mean_reciprocal |        142 |        142 |       0 |    0 |  112 |      0 |      0 |    0 |          5 |
+|   normalize_pipe                        | tiny_absolute_q16_normalization |         58 |         58 |       0 |    0 |  126 |      0 |      0 |    0 |          4 |
++-----------------------------------------+---------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+

@@ -1,0 +1,41 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sat Jan  2 17:41:49 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -to mean_pipe/q_f_corrected3/DSP_OUTPUT_INST -max_paths 1 -input_pins -file scopes/28.rpt
+| Design            : feature_gen_tiny_absolute_pipelined
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 mean_pipe/q_f_corrected3/DSP_C_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_C_DATA clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            mean_pipe/q_f_corrected3/DSP_OUTPUT_INST/C_DATA[0]
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.192ns  (logic 0.192ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1155, unset)         0.060     0.060    mean_pipe/q_f_corrected3/CLK
+                         DSP_C_DATA                                   r  mean_pipe/q_f_corrected3/DSP_C_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+                         DSP_C_DATA (Prop_DSP_C_DATA_CLK_C_DATA[0])
+                                                      0.192     0.252 r  mean_pipe/q_f_corrected3/DSP_C_DATA_INST/C_DATA[0]
+                         net (fo=2, unplaced)         0.000     0.252    mean_pipe/q_f_corrected3/DSP_C_DATA.C_DATA<0>
+                         DSP_OUTPUT                                   r  mean_pipe/q_f_corrected3/DSP_OUTPUT_INST/C_DATA[0]
+  -------------------------------------------------------------------    -------------------

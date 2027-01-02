@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+PHASE3C3_MEAN_PASS records=101029 accepted=101029 retired=101029 aborted=0 scalar_output_checks=808232 reciprocal_internal_checks=770120 latency_edges=2 issue_ii=1 retire_ii=1 errors=0
+$finish called at time : 1010385 ns : File "<repo>/HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_mean_full.sv" Line 137

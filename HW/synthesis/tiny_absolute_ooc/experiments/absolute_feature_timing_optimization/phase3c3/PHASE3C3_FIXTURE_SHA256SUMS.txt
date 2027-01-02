@@ -1,0 +1,3 @@
+# Generated arithmetic fixture; recreated by generate_phase3c3_fixtures.py.
+01e1ee41485b0026873ba16245365378d1d58af81a937747b83ae960357f53c5  HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/fixtures/mean_phase3c3_cases.mem
+8dbed4826e0907c4f60bf24f65649512b0c336af2a83cefbec269ffdaed55c92  HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/fixtures/phase3c3_fixture_coverage.json

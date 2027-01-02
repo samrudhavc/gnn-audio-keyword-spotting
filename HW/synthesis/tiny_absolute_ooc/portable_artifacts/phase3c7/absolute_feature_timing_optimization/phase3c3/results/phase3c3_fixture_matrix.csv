@@ -1,0 +1,6 @@
+dataset,events,samples,connected_edges,zero_neighbor_events,maximum_neighbors,protected_latency_min_cycles,protected_latency_avg_cycles,protected_latency_max_cycles,experimental_latency_min_cycles,experimental_latency_avg_cycles,experimental_latency_max_cycles,protected_accept_interval_cycles,experimental_accept_interval_cycles,feature_scalars_per_path,errors
+directed,32,5,220,6,21,24,24.0,24,29,29.0,29,25,30,64,0
+random,4671,20,19427,1062,17,24,24.0,24,29,29.0,29,25,30,9342,0
+sample_0,11273,1,159422,177,21,24,24.0,24,29,29.0,29,25,30,22546,0
+sample_1,9386,1,136625,200,21,24,24.0,24,29,29.0,29,25,30,18772,0
+sample_2,10424,1,138353,202,21,24,24.0,24,29,29.0,29,25,30,20848,0

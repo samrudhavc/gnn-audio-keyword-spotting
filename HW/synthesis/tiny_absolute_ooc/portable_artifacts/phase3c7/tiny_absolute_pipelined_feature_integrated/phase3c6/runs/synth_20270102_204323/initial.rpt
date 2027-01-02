@@ -1,0 +1,56 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Jan  2 20:48:55 2027
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file initial.rpt
+| Design       : accelerator_c5
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|         Instance        |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| accelerator_c5          |                                                (top) |      29549 |      28845 |     704 |    0 | 14429 |     14 |      1 |    0 |         50 |
+|   (accelerator_c5)      |                                                (top) |          0 |          0 |       0 |    0 |     1 |      1 |      0 |    0 |          0 |
+|   conv1_stage           |                                          frontend_c5 |       8519 |       7815 |     704 |    0 |  4286 |      0 |      0 |    0 |         41 |
+|     graph               |                                             graph_c5 |       1971 |       1707 |     264 |    0 |  2559 |      0 |      0 |    0 |          9 |
+|       u_feature_gen     |                  feature_gen_tiny_absolute_pipelined |        372 |        372 |       0 |    0 |  1045 |      0 |      0 |    0 |          9 |
+|         (u_feature_gen) |                  feature_gen_tiny_absolute_pipelined |        186 |        186 |       0 |    0 |   864 |      0 |      0 |    0 |          0 |
+|         mean_pipe       |                        tiny_absolute_mean_reciprocal |        125 |        125 |       0 |    0 |   112 |      0 |      0 |    0 |          5 |
+|         normalize_pipe  |                      tiny_absolute_q16_normalization |         61 |         61 |       0 |    0 |    69 |      0 |      0 |    0 |          4 |
+|       u_edges_gen       |                                       edges_gen_tiny |       1599 |       1335 |     264 |    0 |  1513 |      0 |      0 |    0 |          0 |
+|     conv1               |                               convolution_tiny_conv1 |       6535 |       6095 |     440 |    0 |  1726 |      0 |      0 |    0 |         32 |
+|       (conv1)           |                               convolution_tiny_conv1 |       1769 |       1329 |     440 |    0 |  1661 |      0 |      0 |    0 |          0 |
+|       macs[0].mac       |                           vector_multiplication_tiny |        399 |        399 |       0 |    0 |     9 |      0 |      0 |    0 |          4 |
+|       macs[1].mac       |                         vector_multiplication_tiny_0 |       2035 |       2035 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[2].mac       |                         vector_multiplication_tiny_1 |        377 |        377 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[3].mac       |                         vector_multiplication_tiny_2 |        401 |        401 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[4].mac       |                         vector_multiplication_tiny_3 |        389 |        389 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[5].mac       |                         vector_multiplication_tiny_4 |        387 |        387 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[6].mac       |                         vector_multiplication_tiny_5 |        390 |        390 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|       macs[7].mac       |                         vector_multiplication_tiny_6 |        388 |        388 |       0 |    0 |     8 |      0 |      0 |    0 |          4 |
+|   conv2_stage           |                 convolution_tiny_int8_bram_pipelined |       3827 |       3827 |       0 |    0 |  2058 |      2 |      0 |    0 |          3 |
+|     (conv2_stage)       |                 convolution_tiny_int8_bram_pipelined |       2785 |       2785 |       0 |    0 |  1357 |      0 |      0 |    0 |          3 |
+|     context_mem         |                       tiny_context_memory_bram_param |       1042 |       1042 |       0 |    0 |   701 |      2 |      0 |    0 |          0 |
+|   conv3_stage           | convolution_tiny_int8_bram_pipelined__parameterized0 |       5299 |       5299 |       0 |    0 |  2458 |      4 |      0 |    0 |          3 |
+|     (conv3_stage)       | convolution_tiny_int8_bram_pipelined__parameterized0 |       4586 |       4586 |       0 |    0 |  1757 |      0 |      0 |    0 |          3 |
+|     context_mem         |       tiny_context_memory_bram_param__parameterized0 |        713 |        713 |       0 |    0 |   701 |      4 |      0 |    0 |          0 |
+|   conv4_stage           | convolution_tiny_int8_bram_pipelined__parameterized1 |       9295 |       9295 |       0 |    0 |  3239 |      7 |      1 |    0 |          3 |
+|     (conv4_stage)       | convolution_tiny_int8_bram_pipelined__parameterized1 |       8157 |       8157 |       0 |    0 |  2538 |      0 |      0 |    0 |          3 |
+|     context_mem         |       tiny_context_memory_bram_param__parameterized1 |       1138 |       1138 |       0 |    0 |   701 |      7 |      1 |    0 |          0 |
+|   pool_stage            |                             tiny_mean_pool_pipelined |       2609 |       2609 |       0 |    0 |  2387 |      0 |      0 |    0 |          0 |
+|     (pool_stage)        |                             tiny_mean_pool_pipelined |       1803 |       1803 |       0 |    0 |  1962 |      0 |      0 |    0 |          0 |
+|     divider             |                       tiny_bounded_divider_pipelined |        806 |        806 |       0 |    0 |   425 |      0 |      0 |    0 |          0 |
++-------------------------+------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+

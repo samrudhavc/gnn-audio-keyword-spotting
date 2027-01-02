@@ -1,0 +1,93 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sat Jan  2 17:41:47 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -to {{sum_t_reg[0]} {sum_t_reg[10]} {sum_t_reg[11]} {sum_t_reg[12]} {sum_t_reg[13]} {sum_t_reg[14]} {sum_t_reg[15]} {sum_t_reg[16]} {sum_t_reg[17]} {sum_t_reg[18]} {sum_t_reg[19]} {sum_t_reg[1]} {sum_t_reg[20]} {sum_t_reg[21]} {sum_t_reg[22]} {sum_t_reg[23]} {sum_t_reg[24]} {sum_t_reg[2]} {sum_t_reg[3]} {sum_t_reg[4]} {sum_t_reg[5]} {sum_t_reg[6]} {sum_t_reg[7]} {sum_t_reg[8]} {sum_t_reg[9]}} -max_paths 1 -input_pins -file scopes/10.rpt
+| Design            : feature_gen_tiny_absolute_pipelined
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.116ns  (required time - arrival time)
+  Source:                 edges_reg_reg[3][dt][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            sum_t_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.865ns  (logic 1.021ns (54.745%)  route 0.844ns (45.255%))
+  Logic Levels:           10  (CARRY8=4 LUT2=2 LUT6=2 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1155, unset)         0.030     0.030    clk
+                         FDRE                                         r  edges_reg_reg[3][dt][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  edges_reg_reg[3][dt][1]/Q
+                         net (fo=2, unplaced)         0.154     0.261    edges_reg_reg[3][dt][1]
+                                                                      r  sum_t[7]_i_76/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.145     0.406 r  sum_t[7]_i_76/O
+                         net (fo=1, unplaced)         0.032     0.438    sum_t[7]_i_76_n_0
+                                                                      r  sum_t_reg[7]_i_48/I0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     0.507 r  sum_t_reg[7]_i_48/O
+                         net (fo=1, unplaced)         0.000     0.507    sum_t_reg[7]_i_48_n_0
+                                                                      r  sum_t_reg[7]_i_32/I0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     0.537 r  sum_t_reg[7]_i_32/O
+                         net (fo=1, unplaced)         0.186     0.723    sum_t_reg[7]_i_32_n_0
+                                                                      r  sum_t[7]_i_18/I1
+                         LUT6 (Prop_LUT6_I1_O)        0.037     0.760 r  sum_t[7]_i_18/O
+                         net (fo=1, unplaced)         0.023     0.783    sum_t[7]_i_18_n_0
+                                                                      r  sum_t_reg[7]_i_11/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     0.980 r  sum_t_reg[7]_i_11/CO[7]
+                         net (fo=1, unplaced)         0.005     0.985    sum_t_reg[7]_i_11_n_0
+                                                                      r  sum_t_reg[15]_i_11/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     1.061 r  sum_t_reg[15]_i_11/O[1]
+                         net (fo=1, unplaced)         0.184     1.245    sum_t_reg[15]_i_11_n_14
+                                                                      r  sum_t[15]_i_9/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.037     1.282 r  sum_t[15]_i_9/O
+                         net (fo=1, unplaced)         0.023     1.305    sum_t[15]_i_9_n_0
+                                                                      r  sum_t_reg[15]_i_2/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     1.502 r  sum_t_reg[15]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     1.507    sum_t_reg[15]_i_2_n_0
+                                                                      r  sum_t_reg[23]_i_2/CI
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086     1.593 r  sum_t_reg[23]_i_2/O[4]
+                         net (fo=1, unplaced)         0.184     1.777    in10[20]
+                                                                      r  sum_t[20]_i_1/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     1.847 r  sum_t[20]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.895    sum_t[20]_i_1_n_0
+                         FDRE                                         r  sum_t_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1155, unset)         0.021    10.021    clk
+                         FDRE                                         r  sum_t_reg[20]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    sum_t_reg[20]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.895
+  -------------------------------------------------------------------
+                         slack                                  8.116

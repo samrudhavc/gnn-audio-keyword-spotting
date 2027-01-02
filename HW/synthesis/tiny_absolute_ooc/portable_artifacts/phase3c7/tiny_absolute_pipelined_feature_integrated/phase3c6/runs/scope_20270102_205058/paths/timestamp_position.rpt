@@ -1,0 +1,288 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sat Jan  2 20:52:15 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -from [get_cells -quiet -hierarchical -filter {NAME =~ conv1_stage/conv1/edges_reg_reg*dt* && REF_NAME =~ FD*}] -through [get_cells -quiet -hierarchical -filter {NAME =~ conv1_stage/conv1/macs*.mac/quotient6/DSP_MULTIPLIER_INST}] -to [get_pins -quiet -of_objects [get_cells -quiet -hierarchical -filter {NAME =~ conv1_stage/conv1/macs*.mac/output_matrix_reg* && REF_NAME =~ FD*}] -filter {REF_PIN_NAME == D}] -max_paths 1 -input_pins -path_type full_clock_expanded -file paths/timestamp_position.rpt
+| Design            : accelerator_c5
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -3.140ns  (required time - arrival time)
+  Source:                 conv1_stage/conv1/edges_reg_reg[3][dt][11]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv1_stage/conv1/macs[3].mac/output_matrix_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.121ns  (logic 6.057ns (46.163%)  route 7.064ns (53.837%))
+  Logic Levels:           65  (CARRY8=28 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=4 LUT3=5 LUT4=5 LUT5=6 LUT6=9 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15270, unset)        0.030     0.030    conv1_stage/conv1/clk
+                         FDRE                                         r  conv1_stage/conv1/edges_reg_reg[3][dt][11]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv1_stage/conv1/edges_reg_reg[3][dt][11]/Q
+                         net (fo=2, unplaced)         0.154     0.261    conv1_stage/conv1/macs[1].mac/quotient6_i_530_4[11]
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_804/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.145     0.406 r  conv1_stage/conv1/macs[1].mac/quotient6_i_804/O
+                         net (fo=1, unplaced)         0.032     0.438    conv1_stage/conv1/macs[1].mac/quotient6_i_804_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_606/I0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     0.507 r  conv1_stage/conv1/macs[1].mac/quotient6_i_606/O
+                         net (fo=1, unplaced)         0.000     0.507    conv1_stage/conv1/macs[1].mac/quotient6_i_606_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_454/I0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     0.537 r  conv1_stage/conv1/macs[1].mac/quotient6_i_454/O
+                         net (fo=1, unplaced)         0.186     0.723    conv1_stage/conv1/macs[1].mac/quotient6_i_454_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_245/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     0.761 f  conv1_stage/conv1/macs[1].mac/quotient6_i_245/O
+                         net (fo=46, unplaced)        0.208     0.969    conv1_stage/conv1/macs[1].mac/quotient6_i_245_n_0
+                                                                      f  conv1_stage/conv1/macs[1].mac/quotient6_i_303/I0
+                         LUT3 (Prop_LUT3_I0_O)        0.112     1.081 r  conv1_stage/conv1/macs[1].mac/quotient6_i_303/O
+                         net (fo=4, unplaced)         0.232     1.313    conv1_stage/conv1/macs[1].mac/quotient6_i_303_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_311/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.037     1.350 r  conv1_stage/conv1/macs[1].mac/quotient6_i_311/O
+                         net (fo=1, unplaced)         0.023     1.373    conv1_stage/conv1/macs[1].mac/quotient6_i_311_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_166/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     1.570 r  conv1_stage/conv1/macs[1].mac/quotient6_i_166/CO[7]
+                         net (fo=1, unplaced)         0.005     1.575    conv1_stage/conv1/macs[1].mac/quotient6_i_166_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_162/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     1.632 r  conv1_stage/conv1/macs[1].mac/quotient6_i_162/CO[2]
+                         net (fo=29, unplaced)        0.243     1.875    conv1_stage/conv1/macs[1].mac/quotient6_i_162_n_5
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_173/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.913 f  conv1_stage/conv1/macs[1].mac/quotient6_i_173/O
+                         net (fo=2, unplaced)         0.186     2.099    conv1_stage/conv1/macs[1].mac/quotient6_i_173_n_0
+                                                                      f  conv1_stage/conv1/macs[1].mac/quotient6_i_134/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     2.137 r  conv1_stage/conv1/macs[1].mac/quotient6_i_134/O
+                         net (fo=2, unplaced)         0.186     2.323    conv1_stage/conv1/macs[1].mac/quotient6_i_134_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_142/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     2.361 r  conv1_stage/conv1/macs[1].mac/quotient6_i_142/O
+                         net (fo=1, unplaced)         0.020     2.381    conv1_stage/conv1/macs[1].mac/quotient6_i_142_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_57/S[0]
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199     2.580 r  conv1_stage/conv1/macs[1].mac/quotient6_i_57/CO[7]
+                         net (fo=1, unplaced)         0.005     2.585    conv1_stage/conv1/macs[1].mac/quotient6_i_57_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_53/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.652 r  conv1_stage/conv1/macs[1].mac/quotient6_i_53/O[2]
+                         net (fo=21, unplaced)        0.236     2.888    conv1_stage/conv1/macs[1].mac/quotient6_i_53_n_13
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_581/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.074     2.962 r  conv1_stage/conv1/macs[1].mac/quotient6_i_581/O
+                         net (fo=2, unplaced)         0.216     3.178    conv1_stage/conv1/macs[1].mac/quotient6_i_581_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_589/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.215 r  conv1_stage/conv1/macs[1].mac/quotient6_i_589/O
+                         net (fo=1, unplaced)         0.023     3.238    conv1_stage/conv1/macs[1].mac/quotient6_i_589_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_425/S[6]
+                         CARRY8 (Prop_CARRY8_S[6]_CO[7])
+                                                      0.124     3.362 r  conv1_stage/conv1/macs[1].mac/quotient6_i_425/CO[7]
+                         net (fo=1, unplaced)         0.005     3.367    conv1_stage/conv1/macs[1].mac/quotient6_i_425_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_226/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[6])
+                                                      0.092     3.459 r  conv1_stage/conv1/macs[1].mac/quotient6_i_226/CO[6]
+                         net (fo=42, unplaced)        0.204     3.663    conv1_stage/conv1/macs[1].mac/quotient6_i_226_n_1
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_554/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.701 f  conv1_stage/conv1/macs[1].mac/quotient6_i_554/O
+                         net (fo=2, unplaced)         0.186     3.887    conv1_stage/conv1/macs[1].mac/quotient6_i_554_n_0
+                                                                      f  conv1_stage/conv1/macs[1].mac/quotient6_i_395/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     3.925 r  conv1_stage/conv1/macs[1].mac/quotient6_i_395/O
+                         net (fo=2, unplaced)         0.186     4.111    conv1_stage/conv1/macs[1].mac/quotient6_i_395_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_403/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     4.148 r  conv1_stage/conv1/macs[1].mac/quotient6_i_403/O
+                         net (fo=1, unplaced)         0.029     4.177    conv1_stage/conv1/macs[1].mac/quotient6_i_403_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_208/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     4.343 r  conv1_stage/conv1/macs[1].mac/quotient6_i_208/CO[7]
+                         net (fo=1, unplaced)         0.005     4.348    conv1_stage/conv1/macs[1].mac/quotient6_i_208_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_109/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     4.415 r  conv1_stage/conv1/macs[1].mac/quotient6_i_109/O[2]
+                         net (fo=3, unplaced)         0.192     4.607    conv1_stage/conv1/macs[1].mac/quotient6_i_109_n_13
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_235/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     4.677 r  conv1_stage/conv1/macs[1].mac/quotient6_i_235/O
+                         net (fo=1, unplaced)         0.260     4.937    conv1_stage/conv1/macs[1].mac/quotient6_i_235_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_121/DI[0]
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     5.077 r  conv1_stage/conv1/macs[1].mac/quotient6_i_121/CO[7]
+                         net (fo=1, unplaced)         0.005     5.082    conv1_stage/conv1/macs[1].mac/quotient6_i_121_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_55/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     5.139 r  conv1_stage/conv1/macs[1].mac/quotient6_i_55/CO[2]
+                         net (fo=38, unplaced)        0.250     5.389    conv1_stage/conv1/macs[1].mac/quotient6_i_55_n_5
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_65/I2
+                         LUT4 (Prop_LUT4_I2_O)        0.037     5.426 r  conv1_stage/conv1/macs[1].mac/quotient6_i_65/O
+                         net (fo=1, unplaced)         0.023     5.449    conv1_stage/conv1/macs[1].mac/quotient6_i_65_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_27/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     5.646 r  conv1_stage/conv1/macs[1].mac/quotient6_i_27/CO[7]
+                         net (fo=1, unplaced)         0.005     5.651    conv1_stage/conv1/macs[1].mac/quotient6_i_27_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_18/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     5.673 r  conv1_stage/conv1/macs[1].mac/quotient6_i_18/CO[7]
+                         net (fo=1, unplaced)         0.005     5.678    conv1_stage/conv1/macs[1].mac/quotient6_i_18_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_85/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     5.745 f  conv1_stage/conv1/macs[1].mac/quotient6_i_85/O[2]
+                         net (fo=1, unplaced)         0.186     5.931    conv1_stage/conv1/macs[1].mac/p_1_in__0__0[19]
+                                                                      f  conv1_stage/conv1/macs[1].mac/quotient6_i_39/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.100     6.031 r  conv1_stage/conv1/macs[1].mac/quotient6_i_39/O
+                         net (fo=1, unplaced)         0.186     6.217    conv1_stage/conv1/macs[1].mac/quotient6_i_39_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_17/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     6.255 r  conv1_stage/conv1/macs[1].mac/quotient6_i_17/O
+                         net (fo=16, unplaced)        0.230     6.485    conv1_stage/conv1/macs[1].mac/quotient6_i_17_n_0
+                                                                      r  conv1_stage/conv1/macs[1].mac/quotient6_i_16/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     6.523 f  conv1_stage/conv1/macs[1].mac/quotient6_i_16/O
+                         net (fo=8, unplaced)         0.250     6.773    conv1_stage/conv1/macs[3].mac/quotient6/A[0]
+                                                                      f  conv1_stage/conv1/macs[3].mac/quotient6/DSP_A_B_DATA_INST/A[0]
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_A[0]_A2_DATA[0])
+                                                      0.192     6.965 r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_A_B_DATA_INST/A2_DATA[0]
+                         net (fo=1, unplaced)         0.000     6.965    conv1_stage/conv1/macs[3].mac/quotient6/DSP_A_B_DATA.A2_DATA<0>
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_PREADD_DATA_INST/A2_DATA[0]
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_A2_DATA[0]_A2A1[0])
+                                                      0.076     7.041 r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_PREADD_DATA_INST/A2A1[0]
+                         net (fo=1, unplaced)         0.000     7.041    conv1_stage/conv1/macs[3].mac/quotient6/DSP_PREADD_DATA.A2A1<0>
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_MULTIPLIER_INST/A2A1[0]
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_A2A1[0]_U[6])
+                                                      0.505     7.546 f  conv1_stage/conv1/macs[3].mac/quotient6/DSP_MULTIPLIER_INST/U[6]
+                         net (fo=1, unplaced)         0.000     7.546    conv1_stage/conv1/macs[3].mac/quotient6/DSP_MULTIPLIER.U<6>
+                                                                      f  conv1_stage/conv1/macs[3].mac/quotient6/DSP_M_DATA_INST/U[6]
+                         DSP_M_DATA (Prop_DSP_M_DATA_U[6]_U_DATA[6])
+                                                      0.047     7.593 r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_M_DATA_INST/U_DATA[6]
+                         net (fo=1, unplaced)         0.000     7.593    conv1_stage/conv1/macs[3].mac/quotient6/DSP_M_DATA.U_DATA<6>
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_ALU_INST/U_DATA[6]
+                         DSP_ALU (Prop_DSP_ALU_U_DATA[6]_ALU_OUT[6])
+                                                      0.585     8.178 f  conv1_stage/conv1/macs[3].mac/quotient6/DSP_ALU_INST/ALU_OUT[6]
+                         net (fo=1, unplaced)         0.000     8.178    conv1_stage/conv1/macs[3].mac/quotient6/DSP_ALU.ALU_OUT<6>
+                                                                      f  conv1_stage/conv1/macs[3].mac/quotient6/DSP_OUTPUT_INST/ALU_OUT[6]
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[6]_P[6])
+                                                      0.109     8.287 r  conv1_stage/conv1/macs[3].mac/quotient6/DSP_OUTPUT_INST/P[6]
+                         net (fo=6, unplaced)         0.193     8.480    conv1_stage/conv1/macs[3].mac/quotient6_n_99
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_23/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.630 r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_23/O
+                         net (fo=2, unplaced)         0.186     8.816    conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_23_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_16__1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     8.854 r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_16__1/O
+                         net (fo=3, unplaced)         0.192     9.046    conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_16__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_1__4/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     9.084 r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_1__4/O
+                         net (fo=2, unplaced)         0.186     9.270    conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_1__4_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_8__1/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.039     9.309 r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_8__1/O
+                         net (fo=1, unplaced)         0.022     9.331    conv1_stage/conv1/macs[3].mac/quotient4__3_carry_i_8__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     9.455 r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry/CO[7]
+                         net (fo=1, unplaced)         0.005     9.460    conv1_stage/conv1/macs[3].mac/quotient4__3_carry_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     9.576 r  conv1_stage/conv1/macs[3].mac/quotient4__3_carry__0/O[5]
+                         net (fo=13, unplaced)        0.180     9.756    conv1_stage/conv1/macs[3].mac/quotient4__3_carry__0_n_10
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient3__113_carry__1_i_8/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.100     9.856 r  conv1_stage/conv1/macs[3].mac/quotient3__113_carry__1_i_8/O
+                         net (fo=1, unplaced)         0.260    10.116    conv1_stage/conv1/macs[3].mac/quotient3__113_carry__1_i_8_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient3__113_carry__1/DI[0]
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.178    10.294 r  conv1_stage/conv1/macs[3].mac/quotient3__113_carry__1/O[4]
+                         net (fo=4, unplaced)         0.198    10.492    conv1_stage/conv1/macs[3].mac/quotient3__113_carry__1_n_11
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_i_3/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.090    10.582 r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_i_3/O
+                         net (fo=2, unplaced)         0.137    10.719    conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_i_3_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_i_11/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.051    10.770 r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_i_11/O
+                         net (fo=1, unplaced)         0.029    10.799    conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_i_11_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166    10.965 r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1/CO[7]
+                         net (fo=1, unplaced)         0.005    10.970    conv1_stage/conv1/macs[3].mac/quotient3__223_carry__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__2/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067    11.037 r  conv1_stage/conv1/macs[3].mac/quotient3__223_carry__2/O[2]
+                         net (fo=3, unplaced)         0.192    11.229    conv1_stage/conv1/macs[3].mac/quotient3__223_carry__2_n_13
+                                                                      r  conv1_stage/conv1/macs[3].mac/result2_carry_i_13__1/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038    11.267 r  conv1_stage/conv1/macs[3].mac/result2_carry_i_13__1/O
+                         net (fo=1, unplaced)         0.186    11.453    conv1_stage/conv1/macs[3].mac/result2_carry_i_13__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result2_carry_i_9__1/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038    11.491 r  conv1_stage/conv1/macs[3].mac/result2_carry_i_9__1/O
+                         net (fo=1, unplaced)         0.186    11.677    conv1_stage/conv1/macs[3].mac/result2_carry_i_9__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result2_carry_i_6__1/I2
+                         LUT6 (Prop_LUT6_I2_O)        0.038    11.715 r  conv1_stage/conv1/macs[3].mac/result2_carry_i_6__1/O
+                         net (fo=1, unplaced)         0.020    11.735    conv1_stage/conv1/macs[3].mac/result2_carry_i_6__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result2_carry/S[0]
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199    11.934 f  conv1_stage/conv1/macs[3].mac/result2_carry/CO[7]
+                         net (fo=1, unplaced)         0.005    11.939    conv1_stage/conv1/macs[3].mac/result2_carry_n_0
+                                                                      f  conv1_stage/conv1/macs[3].mac/result2_carry__0/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.961 f  conv1_stage/conv1/macs[3].mac/result2_carry__0/CO[7]
+                         net (fo=1, unplaced)         0.005    11.966    conv1_stage/conv1/macs[3].mac/result2_carry__0_n_0
+                                                                      f  conv1_stage/conv1/macs[3].mac/result2_carry__1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    11.988 f  conv1_stage/conv1/macs[3].mac/result2_carry__1/CO[7]
+                         net (fo=1, unplaced)         0.005    11.993    conv1_stage/conv1/macs[3].mac/result2_carry__1_n_0
+                                                                      f  conv1_stage/conv1/macs[3].mac/result2_carry__2/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    12.015 f  conv1_stage/conv1/macs[3].mac/result2_carry__2/CO[7]
+                         net (fo=1, unplaced)         0.005    12.020    conv1_stage/conv1/macs[3].mac/result2_carry__2_n_0
+                                                                      f  conv1_stage/conv1/macs[3].mac/result2_carry__3/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    12.042 f  conv1_stage/conv1/macs[3].mac/result2_carry__3/CO[7]
+                         net (fo=1, unplaced)         0.005    12.047    conv1_stage/conv1/macs[3].mac/result2_carry__3_n_0
+                                                                      f  conv1_stage/conv1/macs[3].mac/result2_carry__4/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[0])
+                                                      0.052    12.099 f  conv1_stage/conv1/macs[3].mac/result2_carry__4/CO[0]
+                         net (fo=56, unplaced)        0.258    12.357    conv1_stage/conv1/macs[3].mac/result2_carry__4_n_7
+                                                                      f  conv1_stage/conv1/macs[3].mac/result1_carry__1_i_8__1/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070    12.427 r  conv1_stage/conv1/macs[3].mac/result1_carry__1_i_8__1/O
+                         net (fo=1, unplaced)         0.260    12.687    conv1_stage/conv1/macs[3].mac/result1_carry__1_i_8__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result1_carry__1/DI[0]
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140    12.827 r  conv1_stage/conv1/macs[3].mac/result1_carry__1/CO[7]
+                         net (fo=1, unplaced)         0.005    12.832    conv1_stage/conv1/macs[3].mac/result1_carry__1_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result1_carry__2/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    12.854 r  conv1_stage/conv1/macs[3].mac/result1_carry__2/CO[7]
+                         net (fo=1, unplaced)         0.005    12.859    conv1_stage/conv1/macs[3].mac/result1_carry__2_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result1_carry__3/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    12.881 r  conv1_stage/conv1/macs[3].mac/result1_carry__3/CO[7]
+                         net (fo=1, unplaced)         0.005    12.886    conv1_stage/conv1/macs[3].mac/result1_carry__3_n_0
+                                                                      r  conv1_stage/conv1/macs[3].mac/result1_carry__4/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    12.946 r  conv1_stage/conv1/macs[3].mac/result1_carry__4/CO[3]
+                         net (fo=8, unplaced)         0.119    13.065    conv1_stage/conv1/macs[3].mac/result1_carry__4_n_4
+                                                                      r  conv1_stage/conv1/macs[3].mac/output_matrix[0]_i_1/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.038    13.103 r  conv1_stage/conv1/macs[3].mac/output_matrix[0]_i_1/O
+                         net (fo=1, unplaced)         0.048    13.151    conv1_stage/conv1/macs[3].mac/output_matrix[0]_i_1_n_0
+                         FDRE                                         r  conv1_stage/conv1/macs[3].mac/output_matrix_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15270, unset)        0.021    10.021    conv1_stage/conv1/macs[3].mac/clk
+                         FDRE                                         r  conv1_stage/conv1/macs[3].mac/output_matrix_reg[0]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv1_stage/conv1/macs[3].mac/output_matrix_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                         -13.151
+  -------------------------------------------------------------------
+                         slack                                 -3.140

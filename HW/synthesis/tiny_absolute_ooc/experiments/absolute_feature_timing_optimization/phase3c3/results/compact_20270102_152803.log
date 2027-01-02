@@ -1,0 +1,41 @@
+#     puts "PHASE3C3_BEGIN $top"
+#     puts "PHASE3C3_END $evidence_name"
+# p3c3_run tb_phase3c3_mean_full [list -testplusarg "FIXTURE=$mean_fixture" -testplusarg "N=101029"] PHASE3C3_MEAN_PASS
+PHASE3C3_BEGIN tb_phase3c3_mean_full
+PHASE3C3_MEAN_PASS records=101029 accepted=101029 retired=101029 aborted=0 scalar_output_checks=808232 reciprocal_internal_checks=770120 latency_edges=2 issue_ii=1 retire_ii=1 errors=0
+PHASE3C3_END PHASE3C3_MEAN_PASS
+# p3c3_run tb_phase3c3_norm_exhaustive {} PHASE3C3_NORM_EXHAUSTIVE_PASS
+PHASE3C3_BEGIN tb_phase3c3_norm_exhaustive
+PHASE3C3_NORM_EXHAUSTIVE_PASS timestamp_unique=1048576 channel_unique=1024 channel_repeated_records=1047552 accepted=1048576 retired=1048576 output_records=1048576 scalar_checks=8388608 latency_edges=2 issue_ii=1 retire_ii=1 errors=0
+PHASE3C3_END PHASE3C3_NORM_EXHAUSTIVE_PASS
+# p3c3_run tb_phase3c3_arithmetic_stress {} PHASE3C3_STRESS_PASS
+PHASE3C3_BEGIN tb_phase3c3_arithmetic_stress
+PHASE3C3_STRESS_PASS mean_accepted=147 mean_retired=144 mean_reset_flushed=3 norm_accepted=147 norm_retired=144 norm_reset_flushed=3 issue_ii=1 errors=0
+PHASE3C3_END PHASE3C3_STRESS_PASS
+#         PHASE3C3_FEATURE_PASS "feature_$name"
+PHASE3C3_BEGIN tb_phase3c3_feature_fixture
+PHASE3C3_FEATURE_PASS events=32 edges=220 zero_neighbors=6 max_neighbors=21 accepted_protected=32 completed_protected=32 accepted_experimental=32 completed_experimental=32 protected_scalar_ref_checks=64 experimental_scalar_ref_checks=64 ab_scalar_checks=64 metadata_edge_reference_records=64 protected_latency_avg=24.000000 min=24 max=24 experimental_latency_avg=29.000000 min=29 max=29 protected_accept_ii=25 experimental_accept_ii=30 errors=0
+PHASE3C3_END feature_directed
+PHASE3C3_BEGIN tb_phase3c3_feature_fixture
+PHASE3C3_FEATURE_PASS events=4671 edges=19427 zero_neighbors=1062 max_neighbors=17 accepted_protected=4671 completed_protected=4671 accepted_experimental=4671 completed_experimental=4671 protected_scalar_ref_checks=9342 experimental_scalar_ref_checks=9342 ab_scalar_checks=9342 metadata_edge_reference_records=9342 protected_latency_avg=24.000000 min=24 max=24 experimental_latency_avg=29.000000 min=29 max=29 protected_accept_ii=25 experimental_accept_ii=30 errors=0
+PHASE3C3_END feature_random
+PHASE3C3_BEGIN tb_phase3c3_feature_fixture
+PHASE3C3_FEATURE_PASS events=11273 edges=159422 zero_neighbors=177 max_neighbors=21 accepted_protected=11273 completed_protected=11273 accepted_experimental=11273 completed_experimental=11273 protected_scalar_ref_checks=22546 experimental_scalar_ref_checks=22546 ab_scalar_checks=22546 metadata_edge_reference_records=22546 protected_latency_avg=24.000000 min=24 max=24 experimental_latency_avg=29.000000 min=29 max=29 protected_accept_ii=25 experimental_accept_ii=30 errors=0
+PHASE3C3_END feature_sample_0
+PHASE3C3_BEGIN tb_phase3c3_feature_fixture
+PHASE3C3_FEATURE_PASS events=9386 edges=136625 zero_neighbors=200 max_neighbors=21 accepted_protected=9386 completed_protected=9386 accepted_experimental=9386 completed_experimental=9386 protected_scalar_ref_checks=18772 experimental_scalar_ref_checks=18772 ab_scalar_checks=18772 metadata_edge_reference_records=18772 protected_latency_avg=24.000000 min=24 max=24 experimental_latency_avg=29.000000 min=29 max=29 protected_accept_ii=25 experimental_accept_ii=30 errors=0
+PHASE3C3_END feature_sample_1
+PHASE3C3_BEGIN tb_phase3c3_feature_fixture
+PHASE3C3_FEATURE_PASS events=10424 edges=138353 zero_neighbors=202 max_neighbors=21 accepted_protected=10424 completed_protected=10424 accepted_experimental=10424 completed_experimental=10424 protected_scalar_ref_checks=20848 experimental_scalar_ref_checks=20848 ab_scalar_checks=20848 metadata_edge_reference_records=20848 protected_latency_avg=24.000000 min=24 max=24 experimental_latency_avg=29.000000 min=29 max=29 protected_accept_ii=25 experimental_accept_ii=30 errors=0
+PHASE3C3_END feature_sample_2
+#     [list -testplusarg "DIR=$directed_link"] FEATURE_PIPELINE_EQUIV_PASS
+PHASE3C3_BEGIN tb_feature_gen_tiny_absolute_pipelined_equiv
+FEATURE_PIPELINE_EQUIV_PASS events=32 accepted=32 completed=32 feature_values_each=64 checks=72 metadata_checks=64 base_latency_avg=24.000000 min=24 max=24 pipe_latency_avg=29.000000 min=29 max=29 accept_interval_base=25 pipe=30 errors=0
+FEATURE_RESET_RECOVERY_PASS reset_accepted=4 baseline_completed_before_reset=2 baseline_aborted=2 pipelined_completed_before_reset=0 pipelined_aborted=4 recovery_outputs_each=4 accumulation=1 mean_pipe=1 normalization_pipe=1 pre_retirement=1
+PHASE3C3_END FEATURE_PIPELINE_EQUIV_PASS
+# p3c3_run tb_phase3c3_recovery_latency {} PHASE3C3_RECOVERY_LATENCY_PASS
+PHASE3C3_BEGIN tb_phase3c3_recovery_latency
+PHASE3C3_RECOVERY_LATENCY_PASS accepted_protected=2 completed_protected=2 aborted_protected=0 accepted_experimental=2 completed_experimental=1 aborted_experimental=1 protected_recovery_latency=24 experimental_recovery_latency=29 errors=0
+PHASE3C3_END PHASE3C3_RECOVERY_LATENCY_PASS
+# puts "PHASE3C3_ALL_RUNS_RETURNED"
+PHASE3C3_ALL_RUNS_RETURNED

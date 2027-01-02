@@ -1,0 +1,3 @@
+FULL opt=0 n=9386 s=1 cycles=19879392 stalls=19869620
+FULL opt=1 n=9386 s=1 cycles=19926322 stalls=19916545
+C5_PASS full errors=0

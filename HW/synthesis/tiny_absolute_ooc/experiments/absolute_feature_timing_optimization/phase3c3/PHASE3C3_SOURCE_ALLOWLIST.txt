@@ -1,0 +1,14 @@
+Vivado source order and testbench allowlist (all paths repository-relative)
+1. HW/src/mnist_pkg.sv
+2. HW/src/feature_gen_tiny_absolute.sv (protected comparison DUT)
+3. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tiny_absolute_mean_reciprocal.sv
+4. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tiny_absolute_q16_normalization.sv
+5. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/feature_gen_tiny_absolute_pipelined.sv
+Simulation-only sources:
+6. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_mean_full.sv
+7. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_norm_exhaustive.sv
+8. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_arithmetic_stress.sv
+9. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_feature_fixture.sv
+10. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/phase3c3/tb_phase3c3_recovery_latency.sv
+11. HW/synthesis/tiny_absolute_ooc/experiments/absolute_feature_timing_optimization/tb_feature_gen_tiny_absolute_pipelined_equiv.sv (existing reset/recovery regression)
+No edge generator or graph wrapper is instantiated. Event metadata and edge vectors are read directly from the immutable fixture files. No protected RTL was edited.

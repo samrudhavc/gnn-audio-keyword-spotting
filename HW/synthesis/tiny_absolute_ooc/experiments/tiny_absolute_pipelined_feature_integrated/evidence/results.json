@@ -1,0 +1,1967 @@
+{
+  "phase": "3C.5",
+  "comparison_paths": [
+    "protected/reference",
+    "optimized/reference",
+    "optimized/protected"
+  ],
+  "pool_hash_order": [
+    "protected",
+    "optimized",
+    "integer",
+    "phase3b_capture"
+  ],
+  "errors": 0,
+  "graph": [
+    {
+      "dataset": "directed",
+      "run": "graph_directed_Ggf5OAJH",
+      "events": 32,
+      "samples": 5,
+      "connected": 220,
+      "isolated": 6,
+      "maximum": 2,
+      "lanes": [
+        {
+          "interval": {
+            "min": 71,
+            "max": 71,
+            "mean": 71.0,
+            "count": 31,
+            "total": 2201
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 32,
+            "total": 2240
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 32,
+            "total": 800
+          },
+          "cycles": 2272,
+          "accepted": 33,
+          "completed": 32,
+          "aborted": 1
+        },
+        {
+          "interval": {
+            "min": 76,
+            "max": 76,
+            "mean": 76.0,
+            "count": 31,
+            "total": 2356
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 32,
+            "total": 2400
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 32,
+            "total": 960
+          },
+          "cycles": 2432,
+          "accepted": 33,
+          "completed": 32,
+          "aborted": 1
+        }
+      ],
+      "capture_sha256": [
+        "04e57befc0a4ba55c0d91d6d1782bbdb620c18a189cd78ece11c17ac3e424d6a",
+        "4c78f20f7eb6b5330685270432953694840d8d193588e592fc1486d1850cd363"
+      ],
+      "per_path": {
+        "event_words": 32,
+        "edge_slots": 672,
+        "feature_scalars": 64
+      }
+    },
+    {
+      "dataset": "random",
+      "run": "graph_random_NLePNev2",
+      "events": 4671,
+      "samples": 20,
+      "connected": 19427,
+      "isolated": 1062,
+      "maximum": 0,
+      "lanes": [
+        {
+          "interval": {
+            "min": 71,
+            "max": 71,
+            "mean": 71.0,
+            "count": 4670,
+            "total": 331570
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 4671,
+            "total": 326970
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 4671,
+            "total": 116775
+          },
+          "cycles": 331641,
+          "accepted": 4672,
+          "completed": 4671,
+          "aborted": 1
+        },
+        {
+          "interval": {
+            "min": 76,
+            "max": 76,
+            "mean": 76.0,
+            "count": 4670,
+            "total": 354920
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 4671,
+            "total": 350325
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 4671,
+            "total": 140130
+          },
+          "cycles": 354996,
+          "accepted": 4672,
+          "completed": 4671,
+          "aborted": 1
+        }
+      ],
+      "capture_sha256": [
+        "9562c64f996bd1ca3393597771c903d8f78c434decb365f3f56889a2a9094295",
+        "20744293d40ee677f25bd2b495a72e035b0c62ccf0f6edbda0aa5bf8c6b62cc0"
+      ],
+      "per_path": {
+        "event_words": 4671,
+        "edge_slots": 98091,
+        "feature_scalars": 9342
+      }
+    },
+    {
+      "dataset": "sample_0",
+      "run": "graph_sample_0_RPEko6ux",
+      "events": 11273,
+      "samples": 1,
+      "connected": 159422,
+      "isolated": 177,
+      "maximum": 628,
+      "lanes": [
+        {
+          "interval": {
+            "min": 71,
+            "max": 71,
+            "mean": 71.0,
+            "count": 11272,
+            "total": 800312
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 11273,
+            "total": 789110
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 11273,
+            "total": 281825
+          },
+          "cycles": 800383,
+          "accepted": 11274,
+          "completed": 11273,
+          "aborted": 1
+        },
+        {
+          "interval": {
+            "min": 76,
+            "max": 76,
+            "mean": 76.0,
+            "count": 11272,
+            "total": 856672
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 11273,
+            "total": 845475
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 11273,
+            "total": 338190
+          },
+          "cycles": 856748,
+          "accepted": 11274,
+          "completed": 11273,
+          "aborted": 1
+        }
+      ],
+      "capture_sha256": [
+        "0b881e5cf03fc1b677630b09cfbc005f0a814bb9381b9c8abed017da1ebcdb13",
+        "4e103ff54bb08c68e00ef31c54087033ad4e8d9c0ce48c02cccce8ceff37b36b"
+      ],
+      "per_path": {
+        "event_words": 11273,
+        "edge_slots": 236733,
+        "feature_scalars": 22546
+      }
+    },
+    {
+      "dataset": "sample_1",
+      "run": "graph_sample_1_qbHwwTaZ",
+      "events": 9386,
+      "samples": 1,
+      "connected": 136625,
+      "isolated": 200,
+      "maximum": 696,
+      "lanes": [
+        {
+          "interval": {
+            "min": 71,
+            "max": 71,
+            "mean": 71.0,
+            "count": 9385,
+            "total": 666335
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 9386,
+            "total": 657020
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 9386,
+            "total": 234650
+          },
+          "cycles": 666406,
+          "accepted": 9387,
+          "completed": 9386,
+          "aborted": 1
+        },
+        {
+          "interval": {
+            "min": 76,
+            "max": 76,
+            "mean": 76.0,
+            "count": 9385,
+            "total": 713260
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 9386,
+            "total": 703950
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 9386,
+            "total": 281580
+          },
+          "cycles": 713336,
+          "accepted": 9387,
+          "completed": 9386,
+          "aborted": 1
+        }
+      ],
+      "capture_sha256": [
+        "7945b17bfb061f506dfa79966bd731c1a13f39629fee261feab6282ceea6cd3a",
+        "ed4ada7657e0fa5da550d2608d3676e0e4b9da800c79a5e1add53ded8f226015"
+      ],
+      "per_path": {
+        "event_words": 9386,
+        "edge_slots": 197106,
+        "feature_scalars": 18772
+      }
+    },
+    {
+      "dataset": "sample_2",
+      "run": "graph_sample_2_YRrqYkAm",
+      "events": 10424,
+      "samples": 1,
+      "connected": 138353,
+      "isolated": 202,
+      "maximum": 536,
+      "lanes": [
+        {
+          "interval": {
+            "min": 71,
+            "max": 71,
+            "mean": 71.0,
+            "count": 10423,
+            "total": 740033
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 10424,
+            "total": 729680
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 10424,
+            "total": 260600
+          },
+          "cycles": 740104,
+          "accepted": 10425,
+          "completed": 10424,
+          "aborted": 1
+        },
+        {
+          "interval": {
+            "min": 76,
+            "max": 76,
+            "mean": 76.0,
+            "count": 10423,
+            "total": 792148
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 10424,
+            "total": 781800
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 10424,
+            "total": 312720
+          },
+          "cycles": 792224,
+          "accepted": 10425,
+          "completed": 10424,
+          "aborted": 1
+        }
+      ],
+      "capture_sha256": [
+        "7f337c9ccca11e44c9b8b552827e24f27b8757132a926cd39c4789ef41141aea",
+        "1b47a107910dcab30127d91566c8c1c96999ad9d573b0f13cf13efe2f4d2840b"
+      ],
+      "per_path": {
+        "event_words": 10424,
+        "edge_slots": 218904,
+        "feature_scalars": 20848
+      }
+    }
+  ],
+  "full": [
+    {
+      "dataset": "directed",
+      "run": "full_directed_VXgzldum",
+      "events": 32,
+      "samples": 5,
+      "connected": 220,
+      "isolated": 6,
+      "maximum": 2,
+      "lanes": [
+        {
+          "interval": {
+            "min": 313,
+            "max": 2917,
+            "mean": 1198.548387,
+            "count": 31,
+            "total": 37155
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 32,
+            "total": 2240
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 32,
+            "total": 800
+          },
+          "cycles": 37666,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 32,
+            "total": 1472
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 181.5,
+            "count": 32,
+            "total": 5808
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 307.5,
+            "count": 32,
+            "total": 9840
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 559.5,
+            "count": 32,
+            "total": 17904
+          },
+          "event": {
+            "min": 312,
+            "max": 2916,
+            "mean": 1164.5,
+            "count": 32,
+            "total": 37264
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 5,
+            "total": 370
+          },
+          "final_to_transfer": {
+            "min": 386,
+            "max": 2866,
+            "mean": 931.6,
+            "count": 5,
+            "total": 4658
+          },
+          "sample_cycles": [
+            34494,
+            824,
+            700,
+            387,
+            1261
+          ],
+          "events_per_cycle": 0.0008495725588063505,
+          "stalled_valid_cycles": 37124,
+          "accepted": 32,
+          "completed": 32,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 386,
+            "max": 2866,
+            "mean": 931.6,
+            "count": 5,
+            "total": 4658
+          }
+        },
+        {
+          "interval": {
+            "min": 318,
+            "max": 2922,
+            "mean": 1203.548387,
+            "count": 31,
+            "total": 37310
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 32,
+            "total": 2400
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 32,
+            "total": 960
+          },
+          "cycles": 37826,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 32,
+            "total": 1472
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 181.5,
+            "count": 32,
+            "total": 5808
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 307.5,
+            "count": 32,
+            "total": 9840
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 559.5,
+            "count": 32,
+            "total": 17904
+          },
+          "event": {
+            "min": 317,
+            "max": 2921,
+            "mean": 1169.5,
+            "count": 32,
+            "total": 37424
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 5,
+            "total": 370
+          },
+          "final_to_transfer": {
+            "min": 391,
+            "max": 2871,
+            "mean": 936.6,
+            "count": 5,
+            "total": 4683
+          },
+          "sample_cycles": [
+            34614,
+            834,
+            710,
+            392,
+            1276
+          ],
+          "events_per_cycle": 0.0008459789562734627,
+          "stalled_valid_cycles": 37279,
+          "accepted": 32,
+          "completed": 32,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 391,
+            "max": 2871,
+            "mean": 936.6,
+            "count": 5,
+            "total": 4683
+          }
+        }
+      ],
+      "capture_sha256": [
+        "2f95f0bc36437a8a1f3303bda8e3686cb764b0de249aa7117f3f01c08238d130",
+        "da5016af88c5f20540c3dee30464e7d947e3c83abcd2a5944f065eff736065b0"
+      ],
+      "pool_sha256": [
+        "c0c0c78968336cb66a0b46e73a7d7800ca7127b2f332282c5b40563797bd6e75",
+        "c0c0c78968336cb66a0b46e73a7d7800ca7127b2f332282c5b40563797bd6e75",
+        "c0c0c78968336cb66a0b46e73a7d7800ca7127b2f332282c5b40563797bd6e75",
+        "c0c0c78968336cb66a0b46e73a7d7800ca7127b2f332282c5b40563797bd6e75"
+      ],
+      "per_path": {
+        "event_words": 160,
+        "edge_slots": 3360,
+        "feature_scalars": 64,
+        "bytes": [
+          256,
+          512,
+          1024,
+          2048,
+          320
+        ]
+      }
+    },
+    {
+      "dataset": "random",
+      "run": "full_random_3TY2ODpy",
+      "events": 4671,
+      "samples": 20,
+      "connected": 19427,
+      "isolated": 1062,
+      "maximum": 0,
+      "lanes": [
+        {
+          "interval": {
+            "min": 313,
+            "max": 2421,
+            "mean": 828.92334,
+            "count": 4670,
+            "total": 3871072
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 4671,
+            "total": 326970
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 4671,
+            "total": 116775
+          },
+          "cycles": 3872451,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 4671,
+            "total": 214866
+          },
+          "conv2": {
+            "min": 44,
+            "max": 384,
+            "mean": 127.181332,
+            "count": 4671,
+            "total": 594064
+          },
+          "conv3": {
+            "min": 60,
+            "max": 672,
+            "mean": 209.726397,
+            "count": 4671,
+            "total": 979632
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1248,
+            "mean": 374.816528,
+            "count": 4671,
+            "total": 1750768
+          },
+          "event": {
+            "min": 312,
+            "max": 2420,
+            "mean": 827.724256,
+            "count": 4671,
+            "total": 3866300
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 20,
+            "total": 1480
+          },
+          "final_to_transfer": {
+            "min": 386,
+            "max": 2122,
+            "mean": 739.4,
+            "count": 20,
+            "total": 14788
+          },
+          "sample_cycles": [
+            160651,
+            134043,
+            2076,
+            46650,
+            579545,
+            5578,
+            37337,
+            160997,
+            16934,
+            591767,
+            108924,
+            191956,
+            27310,
+            47276,
+            737803,
+            29389,
+            56777,
+            151395,
+            70189,
+            715854
+          ],
+          "events_per_cycle": 0.0012062128094067555,
+          "stalled_valid_cycles": 3866402,
+          "accepted": 4671,
+          "completed": 4671,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 386,
+            "max": 2122,
+            "mean": 739.4,
+            "count": 20,
+            "total": 14788
+          }
+        },
+        {
+          "interval": {
+            "min": 318,
+            "max": 2426,
+            "mean": 833.92334,
+            "count": 4670,
+            "total": 3894422
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 4671,
+            "total": 350325
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 4671,
+            "total": 140130
+          },
+          "cycles": 3895806,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 4671,
+            "total": 214866
+          },
+          "conv2": {
+            "min": 44,
+            "max": 384,
+            "mean": 127.181332,
+            "count": 4671,
+            "total": 594064
+          },
+          "conv3": {
+            "min": 60,
+            "max": 672,
+            "mean": 209.726397,
+            "count": 4671,
+            "total": 979632
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1248,
+            "mean": 374.816528,
+            "count": 4671,
+            "total": 1750768
+          },
+          "event": {
+            "min": 317,
+            "max": 2425,
+            "mean": 832.724256,
+            "count": 4671,
+            "total": 3889655
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 20,
+            "total": 1480
+          },
+          "final_to_transfer": {
+            "min": 391,
+            "max": 2127,
+            "mean": 744.4,
+            "count": 20,
+            "total": 14888
+          },
+          "sample_cycles": [
+            162816,
+            135468,
+            2106,
+            47190,
+            581540,
+            5658,
+            37752,
+            162912,
+            17134,
+            593672,
+            110334,
+            193906,
+            27650,
+            47826,
+            740268,
+            29784,
+            57352,
+            153220,
+            71004,
+            718214
+          ],
+          "events_per_cycle": 0.0011989816741388047,
+          "stalled_valid_cycles": 3889752,
+          "accepted": 4671,
+          "completed": 4671,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 391,
+            "max": 2127,
+            "mean": 744.4,
+            "count": 20,
+            "total": 14888
+          }
+        }
+      ],
+      "capture_sha256": [
+        "39e23ad06b167b2a9c5983501e348ecedd2664f5d464e4f97afbcc1fccd13635",
+        "3d688d7eb648894d2ef88b03b0907077a5763f1d8a86abc05e2137c89fd0832f"
+      ],
+      "pool_sha256": [
+        "6344fcde73bd0f2286ba57711d98886f4b16c2f447bc238f6237823666bff936",
+        "6344fcde73bd0f2286ba57711d98886f4b16c2f447bc238f6237823666bff936",
+        "6344fcde73bd0f2286ba57711d98886f4b16c2f447bc238f6237823666bff936",
+        "6344fcde73bd0f2286ba57711d98886f4b16c2f447bc238f6237823666bff936"
+      ],
+      "per_path": {
+        "event_words": 23355,
+        "edge_slots": 490455,
+        "feature_scalars": 9342,
+        "bytes": [
+          37368,
+          74736,
+          149472,
+          298944,
+          1280
+        ]
+      }
+    },
+    {
+      "dataset": "sample_0",
+      "run": "full_sample_0_mdpbi3Vf",
+      "events": 11273,
+      "samples": 1,
+      "connected": 159422,
+      "isolated": 177,
+      "maximum": 628,
+      "lanes": [
+        {
+          "interval": {
+            "min": 313,
+            "max": 2917,
+            "mean": 2066.755145,
+            "count": 11272,
+            "total": 23296464
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 11273,
+            "total": 789110
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 11273,
+            "total": 281825
+          },
+          "cycles": 23296851,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 11273,
+            "total": 518558
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 326.838641,
+            "count": 11273,
+            "total": 3684452
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 569.109554,
+            "count": 11273,
+            "total": 6415572
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 1053.651379,
+            "count": 11273,
+            "total": 11877812
+          },
+          "event": {
+            "min": 312,
+            "max": 2916,
+            "mean": 2065.599574,
+            "count": 11273,
+            "total": 23285504
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 1,
+            "total": 74
+          },
+          "final_to_transfer": {
+            "min": 386,
+            "max": 386,
+            "mean": 386.0,
+            "count": 1,
+            "total": 386
+          },
+          "sample_cycles": [
+            23296851
+          ],
+          "events_per_cycle": 0.00048388513966973474,
+          "stalled_valid_cycles": 23285192,
+          "accepted": 11273,
+          "completed": 11273,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 386,
+            "max": 386,
+            "mean": 386.0,
+            "count": 1,
+            "total": 386
+          }
+        },
+        {
+          "interval": {
+            "min": 318,
+            "max": 2922,
+            "mean": 2071.755145,
+            "count": 11272,
+            "total": 23352824
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 11273,
+            "total": 845475
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 11273,
+            "total": 338190
+          },
+          "cycles": 23353216,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 11273,
+            "total": 518558
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 326.838641,
+            "count": 11273,
+            "total": 3684452
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 569.109554,
+            "count": 11273,
+            "total": 6415572
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 1053.651379,
+            "count": 11273,
+            "total": 11877812
+          },
+          "event": {
+            "min": 317,
+            "max": 2921,
+            "mean": 2070.599574,
+            "count": 11273,
+            "total": 23341869
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 1,
+            "total": 74
+          },
+          "final_to_transfer": {
+            "min": 391,
+            "max": 391,
+            "mean": 391.0,
+            "count": 1,
+            "total": 391
+          },
+          "sample_cycles": [
+            23353216
+          ],
+          "events_per_cycle": 0.0004827172411714087,
+          "stalled_valid_cycles": 23341552,
+          "accepted": 11273,
+          "completed": 11273,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 391,
+            "max": 391,
+            "mean": 391.0,
+            "count": 1,
+            "total": 391
+          }
+        }
+      ],
+      "capture_sha256": [
+        "ad2a3737c7164c9fc50bb963a6f92b5e47fa361cf2aaf2bb0b6f3dd8da8fd6e0",
+        "1c3ca62b276051dbd6b78aa43150be43f060ecfc535cf875b779784347af15a0"
+      ],
+      "pool_sha256": [
+        "c6fd5a8ee3f7fa5b802dead4bfcd2f499a2aacc4d43a2718c2f347b72780f729",
+        "c6fd5a8ee3f7fa5b802dead4bfcd2f499a2aacc4d43a2718c2f347b72780f729",
+        "c6fd5a8ee3f7fa5b802dead4bfcd2f499a2aacc4d43a2718c2f347b72780f729",
+        "c6fd5a8ee3f7fa5b802dead4bfcd2f499a2aacc4d43a2718c2f347b72780f729"
+      ],
+      "per_path": {
+        "event_words": 56365,
+        "edge_slots": 1183665,
+        "feature_scalars": 22546,
+        "bytes": [
+          90184,
+          180368,
+          360736,
+          721472,
+          64
+        ]
+      }
+    },
+    {
+      "dataset": "sample_1",
+      "run": "full_sample_1_pXjYqQB4",
+      "events": 9386,
+      "samples": 1,
+      "connected": 136625,
+      "isolated": 200,
+      "maximum": 696,
+      "lanes": [
+        {
+          "interval": {
+            "min": 313,
+            "max": 2917,
+            "mean": 2118.167821,
+            "count": 9385,
+            "total": 19879005
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 9386,
+            "total": 657020
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 9386,
+            "total": 234650
+          },
+          "cycles": 19879392,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 9386,
+            "total": 431756
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 335.12508,
+            "count": 9386,
+            "total": 3145484
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 584.025144,
+            "count": 9386,
+            "total": 5481660
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 1081.825272,
+            "count": 9386,
+            "total": 10154012
+          },
+          "event": {
+            "min": 312,
+            "max": 2916,
+            "mean": 2116.975495,
+            "count": 9386,
+            "total": 19869932
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 1,
+            "total": 74
+          },
+          "final_to_transfer": {
+            "min": 386,
+            "max": 386,
+            "mean": 386.0,
+            "count": 1,
+            "total": 386
+          },
+          "sample_cycles": [
+            19879392
+          ],
+          "events_per_cycle": 0.0004721472366961726,
+          "stalled_valid_cycles": 19869620,
+          "accepted": 9386,
+          "completed": 9386,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 386,
+            "max": 386,
+            "mean": 386.0,
+            "count": 1,
+            "total": 386
+          }
+        },
+        {
+          "interval": {
+            "min": 318,
+            "max": 2922,
+            "mean": 2123.167821,
+            "count": 9385,
+            "total": 19925930
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 9386,
+            "total": 703950
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 9386,
+            "total": 281580
+          },
+          "cycles": 19926322,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 9386,
+            "total": 431756
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 335.12508,
+            "count": 9386,
+            "total": 3145484
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 584.025144,
+            "count": 9386,
+            "total": 5481660
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 1081.825272,
+            "count": 9386,
+            "total": 10154012
+          },
+          "event": {
+            "min": 317,
+            "max": 2921,
+            "mean": 2121.975495,
+            "count": 9386,
+            "total": 19916862
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 1,
+            "total": 74
+          },
+          "final_to_transfer": {
+            "min": 391,
+            "max": 391,
+            "mean": 391.0,
+            "count": 1,
+            "total": 391
+          },
+          "sample_cycles": [
+            19926322
+          ],
+          "events_per_cycle": 0.0004710352467454857,
+          "stalled_valid_cycles": 19916545,
+          "accepted": 9386,
+          "completed": 9386,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 391,
+            "max": 391,
+            "mean": 391.0,
+            "count": 1,
+            "total": 391
+          }
+        }
+      ],
+      "capture_sha256": [
+        "4164e48f53fbbf7020aafd972d126506043899f6d5808c1067d9a305f8519fd9",
+        "bb16c8633bfa5408a835f1fd7393c7d57bab431399ed58305d22e94b7e46dfee"
+      ],
+      "pool_sha256": [
+        "c44d4a35727c9f0e374980d7592112427edeaa88839ad2b1c716d5d04d3c1078",
+        "c44d4a35727c9f0e374980d7592112427edeaa88839ad2b1c716d5d04d3c1078",
+        "c44d4a35727c9f0e374980d7592112427edeaa88839ad2b1c716d5d04d3c1078",
+        "c44d4a35727c9f0e374980d7592112427edeaa88839ad2b1c716d5d04d3c1078"
+      ],
+      "per_path": {
+        "event_words": 46930,
+        "edge_slots": 985530,
+        "feature_scalars": 18772,
+        "bytes": [
+          75088,
+          150176,
+          300352,
+          600704,
+          64
+        ]
+      }
+    },
+    {
+      "dataset": "sample_2",
+      "run": "full_sample_2_aujWuicD",
+      "events": 10424,
+      "samples": 1,
+      "connected": 138353,
+      "isolated": 202,
+      "maximum": 536,
+      "lanes": [
+        {
+          "interval": {
+            "min": 313,
+            "max": 2917,
+            "mean": 1958.953372,
+            "count": 10423,
+            "total": 20418171
+          },
+          "graph": {
+            "min": 70,
+            "max": 70,
+            "mean": 70.0,
+            "count": 10424,
+            "total": 729680
+          },
+          "feature": {
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "count": 10424,
+            "total": 260600
+          },
+          "cycles": 20418558,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 10424,
+            "total": 479504
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 309.450883,
+            "count": 10424,
+            "total": 3225716
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 537.811589,
+            "count": 10424,
+            "total": 5606148
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 994.533001,
+            "count": 10424,
+            "total": 10367012
+          },
+          "event": {
+            "min": 312,
+            "max": 2916,
+            "mean": 1957.795472,
+            "count": 10424,
+            "total": 20408060
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 1,
+            "total": 74
+          },
+          "final_to_transfer": {
+            "min": 386,
+            "max": 386,
+            "mean": 386.0,
+            "count": 1,
+            "total": 386
+          },
+          "sample_cycles": [
+            20418558
+          ],
+          "events_per_cycle": 0.0005105159727733957,
+          "stalled_valid_cycles": 20407748,
+          "accepted": 10424,
+          "completed": 10424,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 386,
+            "max": 386,
+            "mean": 386.0,
+            "count": 1,
+            "total": 386
+          }
+        },
+        {
+          "interval": {
+            "min": 318,
+            "max": 2922,
+            "mean": 1963.953372,
+            "count": 10423,
+            "total": 20470286
+          },
+          "graph": {
+            "min": 75,
+            "max": 75,
+            "mean": 75.0,
+            "count": 10424,
+            "total": 781800
+          },
+          "feature": {
+            "min": 30,
+            "max": 30,
+            "mean": 30.0,
+            "count": 10424,
+            "total": 312720
+          },
+          "cycles": 20470678,
+          "conv1": {
+            "min": 46,
+            "max": 46,
+            "mean": 46.0,
+            "count": 10424,
+            "total": 479504
+          },
+          "conv2": {
+            "min": 44,
+            "max": 464,
+            "mean": 309.450883,
+            "count": 10424,
+            "total": 3225716
+          },
+          "conv3": {
+            "min": 60,
+            "max": 816,
+            "mean": 537.811589,
+            "count": 10424,
+            "total": 5606148
+          },
+          "conv4": {
+            "min": 92,
+            "max": 1520,
+            "mean": 994.533001,
+            "count": 10424,
+            "total": 10367012
+          },
+          "event": {
+            "min": 317,
+            "max": 2921,
+            "mean": 1962.795472,
+            "count": 10424,
+            "total": 20460180
+          },
+          "pool": {
+            "min": 74,
+            "max": 74,
+            "mean": 74.0,
+            "count": 1,
+            "total": 74
+          },
+          "final_to_transfer": {
+            "min": 391,
+            "max": 391,
+            "mean": 391.0,
+            "count": 1,
+            "total": 391
+          },
+          "sample_cycles": [
+            20470678
+          ],
+          "events_per_cycle": 0.0005092161578624802,
+          "stalled_valid_cycles": 20459863,
+          "accepted": 10424,
+          "completed": 10424,
+          "aborted": 0,
+          "final_to_valid": {
+            "min": 391,
+            "max": 391,
+            "mean": 391.0,
+            "count": 1,
+            "total": 391
+          }
+        }
+      ],
+      "capture_sha256": [
+        "f738acd1b17ffb796d25ad5db7318cc5d605293a8e0d23a98655d86dd63e2f86",
+        "6458cf44137b31d17cbad10184d6335ac8cfb1e2ea50cf80d38aecee56d69f2c"
+      ],
+      "pool_sha256": [
+        "238c144d06dcfb3306fe7ed0bbcf96480621fc8b0652011eccdf56858183af0d",
+        "238c144d06dcfb3306fe7ed0bbcf96480621fc8b0652011eccdf56858183af0d",
+        "238c144d06dcfb3306fe7ed0bbcf96480621fc8b0652011eccdf56858183af0d",
+        "238c144d06dcfb3306fe7ed0bbcf96480621fc8b0652011eccdf56858183af0d"
+      ],
+      "per_path": {
+        "event_words": 52120,
+        "edge_slots": 1094520,
+        "feature_scalars": 20848,
+        "bytes": [
+          83392,
+          166784,
+          333568,
+          667136,
+          64
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "graph": {
+      "events": 35786,
+      "samples": 28,
+      "connected": 454047,
+      "isolated": 1647,
+      "maximum": 1862,
+      "monitored_cycles": [
+        2540806,
+        2719736
+      ]
+    },
+    "full": {
+      "events": 35786,
+      "samples": 28,
+      "connected": 454047,
+      "isolated": 1647,
+      "maximum": 1862,
+      "monitored_cycles": [
+        67504918,
+        67683848
+      ]
+    }
+  },
+  "stress": {
+    "run": "stress_directed_bxhWwotw",
+    "TARGET": [
+      {
+        "opt": 0,
+        "id": 0,
+        "phase": 0,
+        "pending": 0,
+        "cycle": 8
+      },
+      {
+        "opt": 1,
+        "id": 0,
+        "phase": 0,
+        "pending": 0,
+        "cycle": 8
+      },
+      {
+        "opt": 0,
+        "id": 1,
+        "phase": 1,
+        "pending": 0,
+        "cycle": 399
+      },
+      {
+        "opt": 1,
+        "id": 1,
+        "phase": 1,
+        "pending": 0,
+        "cycle": 404
+      },
+      {
+        "opt": 0,
+        "id": 2,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 845
+      },
+      {
+        "opt": 1,
+        "id": 2,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 855
+      },
+      {
+        "opt": 0,
+        "id": 3,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 1302
+      },
+      {
+        "opt": 1,
+        "id": 3,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 1319
+      },
+      {
+        "opt": 0,
+        "id": 4,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 1760
+      },
+      {
+        "opt": 1,
+        "id": 4,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 1786
+      },
+      {
+        "opt": 0,
+        "id": 5,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 2219
+      },
+      {
+        "opt": 1,
+        "id": 5,
+        "phase": 2,
+        "pending": 0,
+        "cycle": 2255
+      },
+      {
+        "opt": 0,
+        "id": 6,
+        "phase": 3,
+        "pending": 0,
+        "cycle": 2680
+      },
+      {
+        "opt": 1,
+        "id": 6,
+        "phase": 3,
+        "pending": 0,
+        "cycle": 2726
+      },
+      {
+        "opt": 0,
+        "id": 7,
+        "phase": 4,
+        "pending": 0,
+        "cycle": 3212
+      },
+      {
+        "opt": 1,
+        "id": 7,
+        "phase": 4,
+        "pending": 0,
+        "cycle": 3268
+      },
+      {
+        "opt": 0,
+        "id": 8,
+        "phase": 5,
+        "pending": 0,
+        "cycle": 3788
+      },
+      {
+        "opt": 1,
+        "id": 8,
+        "phase": 5,
+        "pending": 0,
+        "cycle": 3854
+      },
+      {
+        "opt": 0,
+        "id": 9,
+        "phase": 6,
+        "pending": 0,
+        "cycle": 4424
+      },
+      {
+        "opt": 1,
+        "id": 9,
+        "phase": 6,
+        "pending": 0,
+        "cycle": 4500
+      },
+      {
+        "opt": 0,
+        "id": 10,
+        "phase": 0,
+        "pending": 0,
+        "cycle": 5127
+      },
+      {
+        "opt": 1,
+        "id": 10,
+        "phase": 0,
+        "pending": 0,
+        "cycle": 5213
+      },
+      {
+        "opt": 0,
+        "id": 11,
+        "phase": 0,
+        "pending": 1,
+        "cycle": 6276
+      },
+      {
+        "opt": 1,
+        "id": 11,
+        "phase": 0,
+        "pending": 1,
+        "cycle": 6377
+      },
+      {
+        "opt": 0,
+        "id": 12,
+        "phase": 0,
+        "pending": 1,
+        "cycle": 7498
+      },
+      {
+        "opt": 1,
+        "id": 12,
+        "phase": 0,
+        "pending": 1,
+        "cycle": 7614
+      }
+    ],
+    "HOLD": [
+      {
+        "opt": 0,
+        "sample": 0,
+        "valid": 2866,
+        "transfer": 2877
+      },
+      {
+        "opt": 1,
+        "sample": 0,
+        "valid": 2871,
+        "transfer": 2882
+      },
+      {
+        "opt": 0,
+        "sample": 1,
+        "valid": 510,
+        "transfer": 522
+      },
+      {
+        "opt": 1,
+        "sample": 1,
+        "valid": 515,
+        "transfer": 527
+      },
+      {
+        "opt": 0,
+        "sample": 2,
+        "valid": 386,
+        "transfer": 399
+      },
+      {
+        "opt": 1,
+        "sample": 2,
+        "valid": 391,
+        "transfer": 404
+      },
+      {
+        "opt": 0,
+        "sample": 3,
+        "valid": 386,
+        "transfer": 400
+      },
+      {
+        "opt": 1,
+        "sample": 3,
+        "valid": 391,
+        "transfer": 405
+      },
+      {
+        "opt": 0,
+        "sample": 4,
+        "valid": 510,
+        "transfer": 525
+      },
+      {
+        "opt": 1,
+        "sample": 4,
+        "valid": 515,
+        "transfer": 530
+      }
+    ],
+    "RECOVERY": [
+      {
+        "opt": 0,
+        "id": 0,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 0,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 1,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 1,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 2,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 2,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 3,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 3,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 4,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 4,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 5,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 5,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 6,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 6,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 7,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 7,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 8,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 8,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 9,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 9,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 10,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 10,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 11,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 11,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      },
+      {
+        "opt": 0,
+        "id": 12,
+        "accept": 1,
+        "valid": 386,
+        "transfer": 386
+      },
+      {
+        "opt": 1,
+        "id": 12,
+        "accept": 1,
+        "valid": 391,
+        "transfer": 391
+      }
+    ],
+    "STRESS": [
+      {
+        "opt": 0,
+        "accepted": 59,
+        "completed": 50,
+        "aborted": 9,
+        "finals": 20,
+        "transferred": 18,
+        "discarded": 2,
+        "active": 45690,
+        "stalled": 37050,
+        "held": 74,
+        "isolated": 26,
+        "maximum": 2
+      },
+      {
+        "opt": 1,
+        "accepted": 59,
+        "completed": 50,
+        "aborted": 9,
+        "finals": 20,
+        "transferred": 18,
+        "discarded": 2,
+        "active": 45971,
+        "stalled": 37205,
+        "held": 74,
+        "isolated": 26,
+        "maximum": 2
+      }
+    ]
+  }
+}

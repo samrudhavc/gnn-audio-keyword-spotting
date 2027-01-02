@@ -1,0 +1,74 @@
+{
+  "seed": 63053863,
+  "mean_fixture_rows": 11847,
+  "mean_denominators": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "mean_reciprocal_correction_coverage": {
+    "timestamp": {
+      "needed": 2448,
+      "not_needed": 9238
+    },
+    "channel": {
+      "needed": 2980,
+      "not_needed": 8706
+    }
+  },
+  "normalization_fixture_rows": 1594,
+  "normalization_ties": {
+    "timestamp_even_floor": 6,
+    "timestamp_odd_floor": 14,
+    "channel_even_floor": 15,
+    "channel_odd_floor": 19
+  },
+  "normalization_tie_means": {
+    "timestamp_even_floor": [
+      300000,
+      700000
+    ],
+    "timestamp_odd_floor": [
+      100000,
+      500000,
+      900000
+    ],
+    "channel_even_floor": [
+      210,
+      490,
+      770
+    ],
+    "channel_odd_floor": [
+      70,
+      350,
+      630,
+      910
+    ]
+  },
+  "normalization_reciprocal_correction_rows": {
+    "timestamp": 351,
+    "channel": 284
+  },
+  "mean_format_bits": 84,
+  "normalization_format_bits": 126,
+  "reference": "Python integer divmod and exact positive half-up / nearest-even rules"
+}

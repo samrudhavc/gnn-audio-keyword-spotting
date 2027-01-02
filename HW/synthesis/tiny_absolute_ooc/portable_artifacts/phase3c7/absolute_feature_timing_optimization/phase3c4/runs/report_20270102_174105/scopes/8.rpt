@@ -1,0 +1,59 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sat Jan  2 17:41:47 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -to {{out_event_reg[f][0]} {out_event_reg[f][1]} {out_event_reg[f][2]} {out_event_reg[f][3]} {out_event_reg[f][4]} {out_event_reg[f][5]} {out_event_reg[f][6]} {out_event_reg[f][7]} {out_event_reg[f][8]} {out_event_reg[f][9]} {out_event_reg[is_last]} {out_event_reg[t][0]} {out_event_reg[t][10]} {out_event_reg[t][11]} {out_event_reg[t][12]} {out_event_reg[t][13]} {out_event_reg[t][14]} {out_event_reg[t][15]} {out_event_reg[t][16]} {out_event_reg[t][17]} {out_event_reg[t][18]} {out_event_reg[t][19]} {out_event_reg[t][1]} {out_event_reg[t][2]} {out_event_reg[t][3]} {out_event_reg[t][4]} {out_event_reg[t][5]} {out_event_reg[t][6]} {out_event_reg[t][7]} {out_event_reg[t][8]} {out_event_reg[t][9]} {out_event_reg[valid]}} -max_paths 1 -input_pins -file scopes/8.rpt
+| Design            : feature_gen_tiny_absolute_pipelined
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             9.562ns  (required time - arrival time)
+  Source:                 FSM_onehot_state_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            out_event_reg[f][0]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.333ns  (logic 0.077ns (23.123%)  route 0.256ns (76.877%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1155, unset)         0.030     0.030    clk
+                         FDRE                                         r  FSM_onehot_state_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  FSM_onehot_state_reg[5]/Q
+                         net (fo=391, unplaced)       0.256     0.363    out_event[0]
+                         FDRE                                         r  out_event_reg[f][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1155, unset)         0.021    10.021    clk
+                         FDRE                                         r  out_event_reg[f][0]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_CE)      -0.061     9.925    out_event_reg[f][0]
+  -------------------------------------------------------------------
+                         required time                          9.925
+                         arrival time                          -0.363
+  -------------------------------------------------------------------
+                         slack                                  9.562

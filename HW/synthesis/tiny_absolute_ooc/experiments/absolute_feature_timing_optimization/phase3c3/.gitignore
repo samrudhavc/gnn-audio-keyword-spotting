@@ -1,0 +1,5 @@
+results/gui_project/
+results/tmp/
+results/run_*.log
+results/run_*.jou
+__pycache__/

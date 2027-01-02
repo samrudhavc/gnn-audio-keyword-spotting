@@ -1,0 +1,216 @@
+{
+  "phase": "3C.3",
+  "vivado": "2025.2",
+  "simulation_method": "GUI-launched XSim, single Vivado process, no-wave custom Tcl",
+  "source_manifest": "PHASE3C3_SOURCE_ALLOWLIST.txt",
+  "successful_compact_log": "compact_20270102_152803.log",
+  "fixture_matrix": [
+    {
+      "dataset": "directed",
+      "events": 32,
+      "samples": 5,
+      "connected_edges": 220,
+      "zero_neighbor_events": 6,
+      "maximum_neighbors": 21,
+      "protected_completed": 32,
+      "experimental_completed": 32,
+      "feature_scalars_vs_integer_each": 64,
+      "feature_scalars_experimental_vs_protected": 64,
+      "metadata_edge_records_per_engine": 32,
+      "protected_latency_cycles_min_avg_max": [
+        24,
+        24.0,
+        24
+      ],
+      "experimental_latency_cycles_min_avg_max": [
+        29,
+        29.0,
+        29
+      ],
+      "protected_accept_interval_cycles": 25,
+      "experimental_accept_interval_cycles": 30,
+      "comparison_errors": 0,
+      "capture_sha256": "cc310cf5f16c9863734d58afd7b4a249ab6ca3b0d0684495f3c5e6f2b4c2e98a"
+    },
+    {
+      "dataset": "random",
+      "events": 4671,
+      "samples": 20,
+      "connected_edges": 19427,
+      "zero_neighbor_events": 1062,
+      "maximum_neighbors": 17,
+      "protected_completed": 4671,
+      "experimental_completed": 4671,
+      "feature_scalars_vs_integer_each": 9342,
+      "feature_scalars_experimental_vs_protected": 9342,
+      "metadata_edge_records_per_engine": 4671,
+      "protected_latency_cycles_min_avg_max": [
+        24,
+        24.0,
+        24
+      ],
+      "experimental_latency_cycles_min_avg_max": [
+        29,
+        29.0,
+        29
+      ],
+      "protected_accept_interval_cycles": 25,
+      "experimental_accept_interval_cycles": 30,
+      "comparison_errors": 0,
+      "capture_sha256": "5ee03ab03bc156228331d008ece1beba6651cdcffe2ce4679096623a5eb4eeb8"
+    },
+    {
+      "dataset": "sample_0",
+      "events": 11273,
+      "samples": 1,
+      "connected_edges": 159422,
+      "zero_neighbor_events": 177,
+      "maximum_neighbors": 21,
+      "protected_completed": 11273,
+      "experimental_completed": 11273,
+      "feature_scalars_vs_integer_each": 22546,
+      "feature_scalars_experimental_vs_protected": 22546,
+      "metadata_edge_records_per_engine": 11273,
+      "protected_latency_cycles_min_avg_max": [
+        24,
+        24.0,
+        24
+      ],
+      "experimental_latency_cycles_min_avg_max": [
+        29,
+        29.0,
+        29
+      ],
+      "protected_accept_interval_cycles": 25,
+      "experimental_accept_interval_cycles": 30,
+      "comparison_errors": 0,
+      "capture_sha256": "7d50fe33ae4cb9e6cec15f3985084f59f1d186c2156656a4f0ec2d902f5867ee"
+    },
+    {
+      "dataset": "sample_1",
+      "events": 9386,
+      "samples": 1,
+      "connected_edges": 136625,
+      "zero_neighbor_events": 200,
+      "maximum_neighbors": 21,
+      "protected_completed": 9386,
+      "experimental_completed": 9386,
+      "feature_scalars_vs_integer_each": 18772,
+      "feature_scalars_experimental_vs_protected": 18772,
+      "metadata_edge_records_per_engine": 9386,
+      "protected_latency_cycles_min_avg_max": [
+        24,
+        24.0,
+        24
+      ],
+      "experimental_latency_cycles_min_avg_max": [
+        29,
+        29.0,
+        29
+      ],
+      "protected_accept_interval_cycles": 25,
+      "experimental_accept_interval_cycles": 30,
+      "comparison_errors": 0,
+      "capture_sha256": "09749a945cc212be1e24e0b764226aa35ca0492d9e55b9118ac9c2ea44d22ec7"
+    },
+    {
+      "dataset": "sample_2",
+      "events": 10424,
+      "samples": 1,
+      "connected_edges": 138353,
+      "zero_neighbor_events": 202,
+      "maximum_neighbors": 21,
+      "protected_completed": 10424,
+      "experimental_completed": 10424,
+      "feature_scalars_vs_integer_each": 20848,
+      "feature_scalars_experimental_vs_protected": 20848,
+      "metadata_edge_records_per_engine": 10424,
+      "protected_latency_cycles_min_avg_max": [
+        24,
+        24.0,
+        24
+      ],
+      "experimental_latency_cycles_min_avg_max": [
+        29,
+        29.0,
+        29
+      ],
+      "protected_accept_interval_cycles": 25,
+      "experimental_accept_interval_cycles": 30,
+      "comparison_errors": 0,
+      "capture_sha256": "ab6d39ad06de2503a1fe4594ee66346db5d191dbab4632c8272b8d537a5e30e4"
+    }
+  ],
+  "fixture_totals": {
+    "events": 35786,
+    "samples": 28,
+    "connected_edges": 454047,
+    "feature_scalars_per_numerical_path": 71572,
+    "feature_scalars_three_paths_combined": 214716,
+    "metadata_edge_records_two_engines": 71572,
+    "actual_capture_files_matching_immutable_integer_references": 5
+  },
+  "mean_reciprocal": {
+    "fixture_records": 101029,
+    "unique_records": 101029,
+    "repeated_records": 0,
+    "denominators": "0..21",
+    "output_checks": 808232,
+    "internal_reciprocal_and_correction_checks": 770120,
+    "latency_cycles": 2,
+    "issue_ii_cycles": 1,
+    "retirement_ii_cycles": 1,
+    "accepted": 101029,
+    "retired": 101029,
+    "reset_flushed": 0,
+    "errors": 0
+  },
+  "q16_normalization": {
+    "unique_timestamp_inputs": 1048576,
+    "unique_channel_inputs": 1024,
+    "channel_records": 1048576,
+    "repeated_channel_records": 1047552,
+    "accepted": 1048576,
+    "retired": 1048576,
+    "reset_flushed": 0,
+    "scalar_and_latency_checks": 8388608,
+    "latency_cycles": 2,
+    "issue_ii_cycles": 1,
+    "retirement_ii_cycles": 1,
+    "errors": 0
+  },
+  "arithmetic_flow_reset_stress": {
+    "mean_accepted": 147,
+    "mean_retired": 144,
+    "mean_reset_flushed": 3,
+    "normalization_accepted": 147,
+    "normalization_retired": 144,
+    "normalization_reset_flushed": 3,
+    "remaining_inflight": 0,
+    "continuous_pulsed_bubbled_and_reset_occupied_stages": true,
+    "errors": 0
+  },
+  "feature_reset_protocol": {
+    "accepted_reset_probe_transactions_per_engine": 4,
+    "protected_completed_before_reset": 2,
+    "protected_aborted": 2,
+    "experimental_completed_before_reset": 0,
+    "experimental_aborted": 4,
+    "recovery_outputs_per_engine": 4,
+    "errors": 0
+  },
+  "measured_reset_recovery_latency": {
+    "accepted_protected": 2,
+    "completed_protected": 2,
+    "aborted_protected": 0,
+    "accepted_experimental": 2,
+    "completed_experimental": 1,
+    "aborted_experimental": 1,
+    "protected_recovery_latency_cycles": 24,
+    "experimental_recovery_latency_cycles": 29,
+    "errors": 0
+  },
+  "initial_testbench_correction": "First run compared live protected and experimental feature buses on the same cycle. Because latency differs, this produced A/B-only false failures. Both engines matched immutable references. The corrected bench stores protected results by transaction index; rerun passed all fixtures.",
+  "synthesis_performed": false,
+  "integration_performed": false
+}
