@@ -1,0 +1,77 @@
+mode=synth
+run_id=run_20270101_01
+run_dir=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01
+session_dir=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/synthesis_session
+TMPDIR=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/synthesis_session/tmp
+vivado_version=vivado v2025.2 (64-bit)
+part=xczu7ev-ffvc1156-2-e
+top=tiny_graph_pool_absolute_pipelined_pool
+clock_period_ns=10.000
+threads=1
+flatten_hierarchy=rebuilt
+virtual_address_limit_kib=6291456
+timeout_seconds=600
+mem_available_before_kib=11059196
+swap_free_before_kib=8333348
+disk_free_before_kib=54130692
+inodes_free=0
+
+--- memory ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       4.8Gi       3.0Gi       656Mi       8.5Gi        10Gi
+Swap:          8.0Gi        53Mi       7.9Gi
+
+--- swap ---
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition   8G  54M  100
+
+--- filesystems ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p8  279G  225G   52G  82% /home
+/dev/nvme0n1p8  279G  225G   52G  82% /home
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/nvme0n1p8      0     0     0     - /home
+/dev/nvme0n1p8      0     0     0     - /home
+
+--- process limits ---
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 62475
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 524288
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 62475
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+--- active Vivado/XSim processes ---
+
+--- XDC ---
+create_clock -name clk -period 10.000 [get_ports clk]
+
+--- source, weights, and baseline hashes ---
+f451147135a144259013796e53790e5e4b10585dc6ba4efbc5586c15fcc6a903  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv
+d60f3f2fc8419f5cfc4567f998496931e2efdc31b15513a585ae4aae0dcb54eb  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/edges_gen_tiny.sv
+54284dfcc2b6a4a2594a8fec1004c2067c06953f5246ba7e0a328f284182b5f9  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv
+d0a27bcca087976e66bdc8a47b594f8f686f2e5ff041546e06dbc007a92bae59  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/generate_graph_tiny_absolute.sv
+6cc25b04dba3bf2567286bd806a5960dc3025e722860fdfc0a9402415294701f  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/vector_multiplication_tiny.sv
+414d431114ff9655b4151fb31162c1b44567cef2b72f3ba244ed8200c8159e27  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv
+3666c533ce6c6d43444f492af098fd32d89e4e29a2dbe25fb068a55c88e08955  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_graph_conv1_absolute.sv
+b7a271f82b0bfc1eea5d2c566f897332a9cbb65cb3f76bca37a0760eae13368c  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv
+72b622582ec595558ca94880c9d2e486ba9464848626e4571b5cbc889ebf2bd2  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv
+1728ad99a673ca09d544e9c1574f2e824347a61263806ff0e7c89001f65da613  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv
+3a3bd409a5f7419e2de3c3bc8f27ae3391e4c037e60803c1fa8ce49d5ce64a2f  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv
+61f4601682cc0d95f4a764d6ae1af73ca58722058b1b2d7013e110d08c77687c  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/tiny_graph_pool_absolute_pipelined_pool.sv
+97a4408eef2cd89f61a731dde14533833aca2c997016d8bf96357e3b7d1ffb69  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem
+792ae030c889b6e200bdf7cc2f4ccc244e34181d90012d1f3ec3b75d2cbd5183  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem
+85ab9b434580a09d1301d8b347891b4b790cdd5b5dcb4412e1b2918474e33506  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem
+a9e404d30b0b72fd996befbf4b9c129888ce9050938b8237a27a6a948c7c62e9  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem
+e40b660c623a53d4bdcb584dc75e36c3a44f7d3a46b5cdfa164154edf04a9af6  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc

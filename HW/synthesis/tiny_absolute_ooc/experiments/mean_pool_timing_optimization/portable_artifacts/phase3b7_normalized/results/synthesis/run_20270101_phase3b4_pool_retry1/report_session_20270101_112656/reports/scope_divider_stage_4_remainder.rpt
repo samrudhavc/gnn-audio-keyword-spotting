@@ -1,0 +1,1180 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Jan  1 11:27:40 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -from [get_pins -quiet -hier -filter {NAME =~ *remainder_pipe_reg?4?*/Q}] -to [get_pins -quiet -hier -filter {NAME =~ *remainder_pipe_reg?5?*/D}] -max_paths 20 -nworst 1 -input_pins -path_type full_clock_expanded -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/scope_divider_stage_4_remainder.rpt
+| Design            : tiny_mean_pool_pipelined
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][13]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][13]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[13]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][13]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][13]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][15]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][15]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[15]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][15]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][15]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][18]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][18]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][18]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[18]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][18]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][18]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][3]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][3]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[3]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][3]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][3]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][5]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][5]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[5]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][5]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][5]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][7]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][7]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[7]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.876ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.105ns  (logic 0.458ns (41.448%)  route 0.647ns (58.552%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][9]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.070     1.087 r  divider/g_quotient_bit[5].remainder_pipe[5][9]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.135    divider/g_quotient_bit[5].next_remainder[9]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][9]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][9]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.135
+  -------------------------------------------------------------------
+                         slack                                  8.876
+
+Slack (MET) :             8.896ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][20]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.085ns  (logic 0.488ns (44.977%)  route 0.597ns (55.023%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.185     0.967    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][20]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.100     1.067 r  divider/g_quotient_bit[5].remainder_pipe[5][20]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.115    divider/g_quotient_bit[5].next_remainder[20]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][20]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][20]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.115
+  -------------------------------------------------------------------
+                         slack                                  8.896
+
+Slack (MET) :             8.896ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][21]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.085ns  (logic 0.488ns (44.977%)  route 0.597ns (55.023%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.185     0.967    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][21]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.100     1.067 r  divider/g_quotient_bit[5].remainder_pipe[5][21]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.115    divider/g_quotient_bit[5].next_remainder[21]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][21]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][21]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.115
+  -------------------------------------------------------------------
+                         slack                                  8.896
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][10]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][10]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][10]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[10]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][10]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][10]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][11]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][11]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[11]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][11]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][11]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][12]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][12]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][12]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[12]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][12]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][12]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][14]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][14]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[14]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][14]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][14]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][16]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][16]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][16]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[16]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][16]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][16]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][17]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][17]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][17]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[17]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][17]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][17]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][4]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][4]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[4]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][6]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][6]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][6]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[6]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][6]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][6]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.908ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][8]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.073ns  (logic 0.426ns (39.702%)  route 0.647ns (60.298%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.235     1.017    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][8]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     1.055 r  divider/g_quotient_bit[5].remainder_pipe[5][8]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.103    divider/g_quotient_bit[5].next_remainder[8]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][8]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][8]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.103
+  -------------------------------------------------------------------
+                         slack                                  8.908
+
+Slack (MET) :             8.943ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][19]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.038ns  (logic 0.441ns (42.486%)  route 0.597ns (57.514%))
+  Logic Levels:           4  (CARRY8=2 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][4]/Q
+                         net (fo=6, unplaced)         0.114     0.221    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[4]
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.137     0.358 r  divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14/O
+                         net (fo=1, unplaced)         0.245     0.603    divider/g_quotient_bit[5].quotient_pipe[5][3]_i_14_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[7])
+                                                      0.117     0.720 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2/CO[7]
+                         net (fo=1, unplaced)         0.005     0.725    divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_2_n_0
+                                                                      r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     0.782 r  divider/g_quotient_bit[5].quotient_pipe_reg[5][3]_i_1/CO[2]
+                         net (fo=20, unplaced)        0.185     0.967    divider/g_quotient_bit[5].take_bit
+                                                                      r  divider/g_quotient_bit[5].remainder_pipe[5][19]_i_1/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.053     1.020 r  divider/g_quotient_bit[5].remainder_pipe[5][19]_i_1/O
+                         net (fo=1, unplaced)         0.048     1.068    divider/g_quotient_bit[5].next_remainder[19]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][19]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][19]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.068
+  -------------------------------------------------------------------
+                         slack                                  8.943
+
+Slack (MET) :             9.713ns  (required time - arrival time)
+  Source:                 divider/g_quotient_bit[4].remainder_pipe_reg[4][0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            divider/g_quotient_bit[5].remainder_pipe_reg[5][0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.268ns  (logic 0.077ns (28.731%)  route 0.191ns (71.269%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=2388, unset)         0.030     0.030    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[4].remainder_pipe_reg[4][0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  divider/g_quotient_bit[4].remainder_pipe_reg[4][0]/Q
+                         net (fo=3, unplaced)         0.191     0.298    divider/g_quotient_bit[4].remainder_pipe_reg[4]_3[0]
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=2388, unset)         0.021    10.021    divider/clk
+                         FDRE                                         r  divider/g_quotient_bit[5].remainder_pipe_reg[5][0]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    divider/g_quotient_bit[5].remainder_pipe_reg[5][0]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -0.298
+  -------------------------------------------------------------------
+                         slack                                  9.713

@@ -1,0 +1,40 @@
+{
+  "tool": "Vivado 2025.2",
+  "part": "xczu7ev-ffvc1156-2-e",
+  "clock_period_ns": 10.0,
+  "phase3a": {
+    "lut": 30852,
+    "logic_lut": 30148,
+    "lutram": 704,
+    "ff": 13852,
+    "carry8": 2396,
+    "ramb36": 14,
+    "ramb18": 1,
+    "dsp48e2": 43,
+    "wns_ns": -8.928,
+    "tns_ns": -5229.615,
+    "failing_setup_endpoints": 653,
+    "total_setup_endpoints": 32828,
+    "worst_data_delay_ns": 18.909,
+    "worst_logic_levels": 98,
+    "pool_finalization_cycles": 64
+  },
+  "phase3b6": {
+    "lut": 30381,
+    "logic_lut": 29677,
+    "lutram": 704,
+    "ff": 14248,
+    "carry8": 2303,
+    "ramb36": 14,
+    "ramb18": 1,
+    "dsp48e2": 43,
+    "wns_ns": -8.131,
+    "tns_ns": -658.297,
+    "failing_setup_endpoints": 141,
+    "total_setup_endpoints": 33611,
+    "worst_data_delay_ns": 17.812,
+    "worst_logic_levels": 77,
+    "pool_finalization_cycles": 73,
+    "checkpoint_sha256": "839ae8e7cafe2f54f09d3adce9f30737f1a9bfafbaf9e00382511891244402f6"
+  }
+}

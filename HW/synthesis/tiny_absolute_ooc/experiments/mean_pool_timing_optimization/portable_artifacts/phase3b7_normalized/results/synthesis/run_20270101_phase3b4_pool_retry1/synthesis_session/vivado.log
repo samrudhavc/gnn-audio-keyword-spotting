@@ -1,0 +1,323 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Jan  1 10:58:15 2027
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/synth_pipelined_pool_checkpoint.tcl
+# if {[llength $argv] != 1} {
+#     error "usage: synth_pipelined_pool_checkpoint.tcl <run-directory>"
+# }
+# set out_dir [file normalize [lindex $argv 0]]
+# set exp_dir [file dirname [file normalize [info script]]]
+# set root [file normalize [file join $exp_dir .. .. .. .. ..]]
+# set part xczu7ev-ffvc1156-2-e
+# set top tiny_mean_pool_pipelined
+# set channels 64
+# set max_events 16384
+# set count_width 15
+# set sum_width 22
+# set channel_width 6
+# set rtl_pool [file join $exp_dir tiny_mean_pool_pipelined.sv]
+# set rtl_divider [file join $exp_dir tiny_bounded_divider_pipelined.sv]
+# set xdc [file join $root HW synthesis tiny_absolute_ooc clock_10ns.xdc]
+# foreach path [list $rtl_pool $rtl_divider $xdc] {
+#     if {![file exists $path]} {error "missing synthesis input: $path"}
+# }
+# file mkdir $out_dir
+# cd $out_dir
+# set_param general.maxThreads 1
+# puts "TOOL_VERSION=[version -short]"
+TOOL_VERSION=2025.2
+# puts "TOP=$top"
+TOP=tiny_mean_pool_pipelined
+# puts "PART=$part"
+PART=xczu7ev-ffvc1156-2-e
+# puts "THREADS=1"
+THREADS=1
+# puts "CLOCK_XDC=$xdc"
+CLOCK_XDC=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc
+# puts "PARAMETERS CHANNELS=$channels MAX_EVENTS=$max_events COUNT_WIDTH=$count_width SUM_WIDTH=$sum_width CHANNEL_WIDTH=$channel_width"
+PARAMETERS CHANNELS=64 MAX_EVENTS=16384 COUNT_WIDTH=15 SUM_WIDTH=22 CHANNEL_WIDTH=6
+# puts "SOURCE_ALLOWLIST=$rtl_divider $rtl_pool"
+SOURCE_ALLOWLIST=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv
+# create_project -in_memory -part $part
+# read_verilog -sv $rtl_divider
+# read_verilog -sv $rtl_pool
+# read_xdc $xdc
+# set synth_args [list synth_design -top $top -part $part -mode out_of_context -flatten_hierarchy rebuilt]
+# foreach {name value} [list CHANNELS $channels MAX_EVENTS $max_events COUNT_WIDTH $count_width SUM_WIDTH $sum_width CHANNEL_WIDTH $channel_width] {
+#     lappend synth_args -generic "$name=$value"
+# }
+# puts "SYNTHESIS_COMMAND=$synth_args"
+SYNTHESIS_COMMAND=synth_design -top tiny_mean_pool_pipelined -part xczu7ev-ffvc1156-2-e -mode out_of_context -flatten_hierarchy rebuilt -generic CHANNELS=64 -generic MAX_EVENTS=16384 -generic COUNT_WIDTH=15 -generic SUM_WIDTH=22 -generic CHANNEL_WIDTH=6
+# set start_ms [clock milliseconds]
+# if {[catch {{*}$synth_args} message options]} {
+#     puts stderr "SYNTHESIS_FAILED: $message"
+#     puts stderr $options
+#     exit 1
+# }
+Command: synth_design -top tiny_mean_pool_pipelined -part xczu7ev-ffvc1156-2-e -mode out_of_context -flatten_hierarchy rebuilt -generic CHANNELS=64 -generic MAX_EVENTS=16384 -generic COUNT_WIDTH=15 -generic SUM_WIDTH=22 -generic CHANNEL_WIDTH=6
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 37533
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3076.918 ; gain = 149.688 ; free physical = 179 ; free virtual = 17847
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'tiny_mean_pool_pipelined' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv:8]
+	Parameter CHANNELS bound to: 32'sb00000000000000000000000001000000
+	Parameter MAX_EVENTS bound to: 32'sb00000000000000000100000000000000
+	Parameter COUNT_WIDTH bound to: 32'sb00000000000000000000000000001111
+	Parameter SUM_WIDTH bound to: 32'sb00000000000000000000000000010110
+	Parameter CHANNEL_WIDTH bound to: 32'sb00000000000000000000000000000110
+INFO: [Synth 8-6157] synthesizing module 'tiny_bounded_divider_pipelined' [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv:6]
+	Parameter SUM_WIDTH bound to: 32'sb00000000000000000000000000010110
+	Parameter COUNT_WIDTH bound to: 32'sb00000000000000000000000000001111
+	Parameter CHANNELS bound to: 32'sb00000000000000000000000001000000
+	Parameter CHANNEL_WIDTH bound to: 32'sb00000000000000000000000000000110
+WARNING: [Synth 8-693] zero replication count - replication ignored [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv:43]
+INFO: [Synth 8-6155] done synthesizing module 'tiny_bounded_divider_pipelined' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv:6]
+INFO: [Synth 8-226] default block is never used [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv:101]
+INFO: [Synth 8-6155] done synthesizing module 'tiny_mean_pool_pipelined' (0#1) [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv:8]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3192.887 ; gain = 265.656 ; free physical = 204 ; free virtual = 17739
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3192.887 ; gain = 265.656 ; free physical = 203 ; free virtual = 17739
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3192.887 ; gain = 265.656 ; free physical = 203 ; free virtual = 17739
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3192.887 ; gain = 0.000 ; free physical = 211 ; free virtual = 17747
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Finished Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3249.668 ; gain = 0.000 ; free physical = 210 ; free virtual = 17760
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3249.703 ; gain = 0.000 ; free physical = 208 ; free virtual = 17759
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3249.703 ; gain = 322.473 ; free physical = 294 ; free virtual = 17847
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3257.672 ; gain = 330.441 ; free physical = 293 ; free virtual = 17847
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3257.672 ; gain = 330.441 ; free physical = 293 ; free virtual = 17847
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'tiny_mean_pool_pipelined'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding
+---------------------------------------------------------------------------------------------------
+              ACCUMULATE |                               00 |                               00
+                   ISSUE |                               01 |                               01
+                   DRAIN |                               10 |                               10
+                    HOLD |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'tiny_mean_pool_pipelined'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 3257.672 ; gain = 330.441 ; free physical = 285 ; free virtual = 17839
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics
+---------------------------------------------------------------------------------
+Detailed RTL Component Info :
++---Adders :
+	   2 Input   23 Bit       Adders := 64
+	   3 Input   22 Bit       Adders := 7
+	   2 Input   22 Bit       Adders := 64
+	   2 Input   15 Bit       Adders := 1
+	   2 Input    9 Bit       Adders := 1
+	   2 Input    6 Bit       Adders := 1
++---Registers :
+	               22 Bit    Registers := 73
+	               15 Bit    Registers := 10
+	                8 Bit    Registers := 73
+	                6 Bit    Registers := 10
+	                1 Bit    Registers := 11
++---Muxes :
+	   2 Input   22 Bit        Muxes := 7
+	   4 Input   22 Bit        Muxes := 64
+	   4 Input   15 Bit        Muxes := 1
+	   2 Input    8 Bit        Muxes := 1
+	   4 Input    8 Bit        Muxes := 1
+	   4 Input    6 Bit        Muxes := 1
+	   4 Input    2 Bit        Muxes := 1
+	   2 Input    2 Bit        Muxes := 3
+	   2 Input    1 Bit        Muxes := 70
+	   4 Input    1 Bit        Muxes := 71
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:54 ; elapsed = 00:00:54 . Memory (MB): peak = 3257.672 ; gain = 330.441 ; free physical = 922 ; free virtual = 17689
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:00 ; elapsed = 00:01:01 . Memory (MB): peak = 3878.469 ; gain = 951.238 ; free physical = 295 ; free virtual = 17167
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:04 ; elapsed = 00:01:05 . Memory (MB): peak = 3976.102 ; gain = 1048.871 ; free physical = 420 ; free virtual = 16931
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:06 ; elapsed = 00:01:07 . Memory (MB): peak = 3976.102 ; gain = 1048.871 ; free physical = 419 ; free virtual = 16736
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 347 ; free virtual = 16649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 347 ; free virtual = 16649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 346 ; free virtual = 16649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 346 ; free virtual = 16649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 345 ; free virtual = 16649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 345 ; free virtual = 16649
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes:
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage:
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |   422|
+|2     |LUT1   |     2|
+|3     |LUT2   |  2626|
+|4     |LUT3   |   195|
+|5     |LUT4   |   287|
+|6     |LUT5   |    16|
+|7     |LUT6   |   473|
+|8     |MUXF7  |   176|
+|9     |MUXF8  |    88|
+|10    |FDRE   |  2389|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:09 ; elapsed = 00:01:10 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 345 ; free virtual = 16649
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:04 ; elapsed = 00:01:05 . Memory (MB): peak = 4110.914 ; gain = 1126.867 ; free physical = 439 ; free virtual = 16743
+Synthesis Optimization Complete : Time (s): cpu = 00:01:09 ; elapsed = 00:01:11 . Memory (MB): peak = 4110.914 ; gain = 1183.684 ; free physical = 439 ; free virtual = 16743
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 4110.914 ; gain = 0.000 ; free physical = 483 ; free virtual = 16803
+INFO: [Netlist 29-17] Analyzing 686 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+Finished Parsing XDC File [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4110.914 ; gain = 0.000 ; free physical = 544 ; free virtual = 16865
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 1d3db828
+INFO: [Common 17-83] Releasing license: Synthesis
+22 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:23 ; elapsed = 00:01:22 . Memory (MB): peak = 4110.914 ; gain = 2378.652 ; free physical = 543 ; free virtual = 16864
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3482.417; main = 3298.053; forked = 345.669
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 5756.672; main = 4110.918; forked = 1645.754
+# puts "SYNTH_DESIGN_ELAPSED_SECONDS=[expr {([clock milliseconds]-$start_ms)/1000.0}]"
+SYNTH_DESIGN_ELAPSED_SECONDS=82.515
+# set dcp [file join $out_dir tiny_mean_pool_pipelined_synth.dcp]
+# write_checkpoint -force $dcp
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4110.914 ; gain = 0.000 ; free physical = 841 ; free virtual = 17164
+INFO: [Common 17-1381] The checkpoint '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/tiny_mean_pool_pipelined_synth.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 4110.914 ; gain = 0.000 ; free physical = 841 ; free virtual = 17159
+# puts "CHECKPOINT=$dcp"
+CHECKPOINT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/tiny_mean_pool_pipelined_synth.dcp
+# puts "CHECKPOINT_BYTES=[file size $dcp]"
+CHECKPOINT_BYTES=988003
+# puts "SYNTHESIS_COMPLETE top=$top part=$part"
+SYNTHESIS_COMPLETE top=tiny_mean_pool_pipelined part=xczu7ev-ffvc1156-2-e
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Fri Jan  1 10:59:52 2027...

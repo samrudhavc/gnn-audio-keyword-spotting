@@ -1,0 +1,165 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Jan  1 20:50:29 2027
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/report_integrated_pool_checkpoint.tcl
+# set run_dir [file normalize [lindex $argv 0]]
+# set checkpoint [file join $run_dir tiny_graph_pool_absolute_pipelined_pool_synth.dcp]
+# if {![file isfile $checkpoint]} { error "missing integrated pooled DCP: $checkpoint" }
+# cd $run_dir
+# set_param general.maxThreads 1
+# open_checkpoint $checkpoint
+Command: open_checkpoint /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/tiny_graph_pool_absolute_pipelined_pool_synth.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1707.969 ; gain = 0.000 ; free physical = 5204 ; free virtual = 18456
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2931.742 ; gain = 0.000 ; free physical = 4714 ; free virtual = 17964
+INFO: [Netlist 29-17] Analyzing 4384 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2931.742 ; gain = 0.000 ; free physical = 4699 ; free virtual = 17955
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3620.602 ; gain = 0.000 ; free physical = 4310 ; free virtual = 17563
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 131 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 43 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 88 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 3620.637 ; gain = 1912.668 ; free physical = 4310 ; free virtual = 17563
+# set design_part [get_property PART [current_design]]
+# set design_name [get_property NAME [current_design]]
+# puts "REPORT_DESIGN=$design_name"
+REPORT_DESIGN=checkpoint_tiny_graph_pool_absolute_pipelined_pool_synth
+# puts "REPORT_PART=$design_part"
+REPORT_PART=xczu7ev-ffvc1156-2-e
+# if {$design_part ne "xczu7ev-ffvc1156-2-e"} { error "unexpected part $design_part" }
+# if {$design_name ne "checkpoint_tiny_graph_pool_absolute_pipelined_pool_synth"} { error "unexpected checkpoint design $design_name" }
+# puts "REPORT_SOURCE_TOP=tiny_graph_pool_absolute_pipelined_pool (verified from synthesis command and saved checkpoint identity)"
+REPORT_SOURCE_TOP=tiny_graph_pool_absolute_pipelined_pool (verified from synthesis command and saved checkpoint identity)
+# foreach expected_scope {conv1_stage conv2_stage conv3_stage conv4_stage pool_stage} {
+#     set scope_cells [get_cells -quiet -hier -filter "NAME =~ *${expected_scope}*"]
+#     puts "REPORT_HIERARCHY_SCOPE=$expected_scope CELL_COUNT=[llength $scope_cells]"
+#     if {[llength $scope_cells] == 0} { error "expected integrated hierarchy scope missing: $expected_scope" }
+# }
+REPORT_HIERARCHY_SCOPE=conv1_stage CELL_COUNT=16670
+REPORT_HIERARCHY_SCOPE=conv2_stage CELL_COUNT=7201
+REPORT_HIERARCHY_SCOPE=conv3_stage CELL_COUNT=9855
+REPORT_HIERARCHY_SCOPE=conv4_stage CELL_COUNT=15351
+REPORT_HIERARCHY_SCOPE=pool_stage CELL_COUNT=6688
+# set clocks [get_clocks -quiet clk]
+# if {[llength $clocks] == 0} { error "expected 10 ns clock absent" }
+# foreach clock $clocks {
+#     set period [get_property PERIOD $clock]
+#     puts "REPORT_CLOCK=$clock PERIOD_NS=$period"
+#     if {abs($period - 10.0) > 0.001} { error "unexpected clock period $period" }
+# }
+REPORT_CLOCK=clk PERIOD_NS=10.000
+# report_clocks -file [file join $run_dir clock_information.rpt]
+# check_timing -verbose -file [file join $run_dir timing_constraint_coverage.rpt]
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+check_timing: Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 4504.062 ; gain = 820.867 ; free physical = 2885 ; free virtual = 16153
+# report_exceptions -file [file join $run_dir timing_exceptions.rpt]
+# report_timing_summary -delay_type max -report_unconstrained -check_timing_verbose -file [file join $run_dir setup_timing_summary.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+# report_timing_summary -delay_type min -report_unconstrained -check_timing_verbose -file [file join $run_dir hold_timing_summary_preroute.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min.
+# report_timing -delay_type max -max_paths 100 -nworst 3 -path_type full_clock_expanded -input_pins -file [file join $run_dir worst_setup_paths.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 100 -nworst 3 -delay_type max -sort_by slack.
+report_timing: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4504.062 ; gain = 0.000 ; free physical = 3065 ; free virtual = 16344
+# report_timing -delay_type min -max_paths 100 -nworst 3 -path_type full_clock_expanded -input_pins -file [file join $run_dir worst_hold_paths_preroute.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 100 -nworst 3 -delay_type min -sort_by slack.
+# report_clock_utilization -file [file join $run_dir clock_utilization.rpt]
+# report_utilization -file [file join $run_dir utilization.rpt]
+# report_utilization -hierarchical -file [file join $run_dir utilization_hierarchical.rpt]
+# if {[catch {report_ram_utilization -file [file join $run_dir ram_utilization.rpt]} message]} {
+#     set f [open [file join $run_dir ram_utilization_status.txt] w]
+#     puts $f "UNAVAILABLE: $message"
+#     close $f
+# }
+report_ram_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4504.062 ; gain = 0.000 ; free physical = 3396 ; free virtual = 16660
+# if {[catch {report_drc -file [file join $run_dir drc.rpt]} message]} {
+#     puts "DRC_REPORT_FAILED=$message"
+# } else { puts "DRC_REPORT_COMPLETE" }
+Command: report_drc -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/drc.rpt.
+report_drc completed successfully
+DRC_REPORT_COMPLETE
+# if {[catch {report_methodology -file [file join $run_dir methodology.rpt]} message]} {
+#     set f [open [file join $run_dir methodology_status.txt] w]
+#     puts $f "UNAVAILABLE: $message"
+#     close $f
+# } else { puts "METHODOLOGY_COMPLETE" }
+Command: report_methodology -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/methodology.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/methodology.rpt.
+report_methodology completed successfully
+report_methodology: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 4504.062 ; gain = 0.000 ; free physical = 3339 ; free virtual = 16604
+METHODOLOGY_COMPLETE
+# set scopes [list \
+#     [list graph_feature {*feature_gen*}] \
+#     [list graph_wrapper {*generate_graph*}] \
+#     [list conv1 {*conv1_stage*}] \
+#     [list conv2 {*conv2_stage*}] \
+#     [list conv3 {*conv3_stage*}] \
+#     [list conv4 {*conv4_stage*}] \
+#     [list pool_all {*pool_stage*}] \
+#     [list pool_divider {*pool_stage*divider*}] \
+#     [list pool_divider_bit_stages {*pool_stage*divider*g_quotient_bit*}] \
+#     [list pool_retirement {*pool_stage*out_features_reg*}]]
+# set status_file [open [file join $run_dir scoped_timing_status.txt] w]
+# foreach scope $scopes {
+#     lassign $scope label pattern
+#     set cells [get_cells -quiet -hier -filter "NAME =~ $pattern"]
+#     if {[llength $cells] == 0} {
+#         puts $status_file "$label: EMPTY_SCOPE pattern=$pattern"
+#         continue
+#     }
+#     if {[catch {set paths [get_timing_paths -quiet -delay_type max -max_paths 10 -through $cells]} message]} {
+#         puts $status_file "$label: QUERY_ERROR $message"
+#         continue
+#     }
+#     if {[llength $paths] == 0} {
+#         puts $status_file "$label: NO_CONSTRAINED_PATHS cells=[llength $cells] pattern=$pattern"
+#         continue
+#     }
+#     set report_file [file join $run_dir "timing_${label}.rpt"]
+#     if {[catch {report_timing -delay_type max -through $cells -max_paths 10 -nworst 1 -path_type full_clock_expanded -input_pins -file $report_file} message]} {
+#         puts $status_file "$label: REPORT_ERROR $message"
+#     } else {
+#         puts $status_file "$label: REPORTED paths=[llength $paths] cells=[llength $cells] file=$report_file"
+#     }
+# }
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -through_pins  -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+# close $status_file
+# puts "CHECKPOINT_REPORTS_COMPLETE"
+CHECKPOINT_REPORTS_COMPLETE
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Fri Jan  1 20:52:04 2027...

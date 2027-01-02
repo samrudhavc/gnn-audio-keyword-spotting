@@ -1,0 +1,28 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Jan  1 11:27:23 2027
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_utilization -hierarchical -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/utilization_hierarchical.rpt
+| Design       : tiny_mean_pool_pipelined
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|           Instance           |             Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| tiny_mean_pool_pipelined     |                          (top) |       2605 |       2605 |       0 |    0 | 2389 |      0 |      0 |    0 |          0 |
+|   (tiny_mean_pool_pipelined) |                          (top) |       1260 |       1260 |       0 |    0 | 1964 |      0 |      0 |    0 |          0 |
+|   divider                    | tiny_bounded_divider_pipelined |       1345 |       1345 |       0 |    0 |  425 |      0 |      0 |    0 |          0 |
++------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+

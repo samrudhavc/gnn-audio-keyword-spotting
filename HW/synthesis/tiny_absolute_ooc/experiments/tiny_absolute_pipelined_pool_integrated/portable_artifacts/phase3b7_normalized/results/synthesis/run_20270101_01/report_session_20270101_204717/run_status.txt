@@ -1,0 +1,5 @@
+runner_exit_status=1
+monitor_exit_status=0
+vmstat_before=pswpin=283 pswpout=164093
+vmstat_after=pswpin=460 pswpout=164093
+session_finished=2027-01-01T15:17:46Z

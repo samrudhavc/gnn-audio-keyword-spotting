@@ -1,0 +1,292 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Jan  1 15:15:39 2027
+# Process ID         : 48587
+# Current directory  : /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing
+# Command line       : vivado -mode gui -log /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/vivado.log -journal /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/vivado.jou -source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/setup_integrated_pool_gui.tcl
+# Log file           : /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/vivado.log
+# Journal file       : /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/vivado.jou
+# Running On         : fedora
+# Platform           : Fedora
+# Operating System   : Fedora Linux 43 (Workstation Edition)
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz
+# CPU Frequency      : 2782.375 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 16437 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 25027 MB
+# Available Virtual  : 20558 MB
+#-----------------------------------------------------------
+start_gui
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:emb-plus-vpr-4616:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/emb-plus-vpr-4616/1.0/board.xml as part xcve2302-sfva784-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:emb-plus-vpr-4616:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/emb-plus-vpr-4616/1.1/board.xml as part xcve2302-sfva784-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kc705:part0:1.6 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kc705/1.6/board.xml as part xc7k325tffg900-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kc705:part0:1.7 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kc705/1.7/board.xml as part xc7k325tffg900-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kcu105:part0:1.6 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kcu105/1.6/board.xml as part xcku040-ffva1156-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kcu105:part0:1.7 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kcu105/1.7/board.xml as part xcku040-ffva1156-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kcu116:part0:1.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kcu116/1.4/board.xml as part xcku5p-ffvb676-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kcu116:part0:1.5 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kcu116/1.5/board.xml as part xcku5p-ffvb676-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:kcu1500:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/kcu1500/1.2/board.xml as part xcku115-flvb2104-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:scu35:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/scu35/1.0/board.xml as part xcsu35p-sbvb625-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:v80:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/v80/1.0/board.xml as part xcv80-lsva4737-2mhp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vc707:part0:1.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vc707/1.4/board.xml as part xc7vx485tffg1761-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vc707:part0:1.5 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vc707/1.5/board.xml as part xc7vx485tffg1761-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vc709:part0:1.8 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vc709/1.8/board.xml as part xc7vx690tffg1761-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190:part0:2.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190/production/2.2/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190:part0:3.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190/production/3.0/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190:part0:3.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190/production/3.1/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190:part0:3.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190/production/3.2/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190:part0:3.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190/production/3.3/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190:part0:3.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190/production/3.4/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190_newl:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190_newl/production/1.0/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190_newl:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190_newl/production/1.1/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190_newl:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190_newl/production/1.2/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vck190_newl:part0:1.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vck190_newl/production/1.3/board.xml as part xcvc1902-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu108:part0:1.6 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu108/1.6/board.xml as part xcvu095-ffva2104-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu108:part0:1.7 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu108/1.7/board.xml as part xcvu095-ffva2104-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu110:part0:1.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu110/1.4/board.xml as part xcvu190-flgc2104-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu118:part0:2.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu118/2.0/board.xml as part xcvu9p-flga2104-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu118:part0:2.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu118/2.3/board.xml as part xcvu9p-flga2104-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu118:part0:2.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu118/2.4/board.xml as part xcvu9p-flga2104-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu128:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu128/production/1.0/board.xml as part xcvu37p-fsvh2892-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu129:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu129/production/1.0/board.xml as part xcvu29p-fsga2577-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vcu1525:part0:1.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vcu1525/1.3/board.xml as part xcvu9p-fsgd2104-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/production/1.0/board.xml as part xcve2802-vsvh1760-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/production/1.1/board.xml as part xcve2802-vsvh1760-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/production/1.2/board.xml as part xcve2802-vsvh1760-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek385:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek385/1.0/board.xml as part xc2ve3858-ssva2112-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek385:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek385/1.1/board.xml as part xc2ve3858-ssva2112-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek385_1:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek385_2/1.0/board.xml as part xc2ve3858-ssva2112-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vermeo_t1_mpsoc:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vermeo_t1_mpsoc/1.0/board.xml as part xczu19eg-ffvd1760-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vermeo_t1_rfsoc:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vermeo_t1_rfsoc/1.0/board.xml as part xczu21dr-ffvd1156-2l-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/production/1.0/board.xml as part xcvh1582-vsva3697-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/production/1.1/board.xml as part xcvh1582-vsva3697-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/production/1.2/board.xml as part xcvh1582-vsva3697-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180:part0:2.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180/production/2.2/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180:part0:3.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180/production/3.0/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180:part0:3.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180/production/3.1/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180:part0:3.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180/production/3.2/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180:part0:3.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180/production/3.3/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180_newl:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180_newl/production/1.0/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vmk180_newl:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vmk180_newl/production/1.1/board.xml as part xcvm1802-vsva2197-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk120:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk120/production/1.0/board.xml as part xcvp1202-vsva2785-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk120:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk120/production/1.1/board.xml as part xcvp1202-vsva2785-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk120:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk120/production/1.2/board.xml as part xcvp1202-vsva2785-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk180:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk180/production/1.0/board.xml as part xcvp1802-lsvc4072-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk180:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk180/production/1.1/board.xml as part xcvp1802-lsvc4072-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vpk180:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vpk180/production/1.2/board.xml as part xcvp1802-lsvc4072-2mp-e-s specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vrk160:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vrk160/1.0/board.xml as part xcvr1602-vsva2488-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vrk160:part0:1.1 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vrk160/1.1/board.xml as part xcvr1602-vsva2488-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zc706:part0:1.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zc706/1.4/board.xml as part xc7z045ffg900-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zc706:part0:1.5 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zc706/1.5/board.xml as part xc7z045ffg900-2 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu102:part0:3.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu102/3.3/board.xml as part xczu9eg-ffvb1156-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu102:part0:3.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu102/3.4/board.xml as part xczu9eg-ffvb1156-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu111:part0:1.2 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu111/1.2/board.xml as part xczu28dr-ffvg1517-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu111:part0:1.3 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu111/1.3/board.xml as part xczu28dr-ffvg1517-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu111:part0:1.4 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu111/1.4/board.xml as part xczu28dr-ffvg1517-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu1275:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu1275/1.0/board.xml as part xczu29dr-ffvf1760-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu1285:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu1285/1.0/board.xml as part xczu39dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208:part0:2.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208/production/2.0/board.xml as part xczu48dr-fsvg1517-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208ld/production/2.0/board.xml as part xczu58dr-fsvg1517-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216:part0:2.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216/production/2.0/board.xml as part xczu49dr-ffvf1760-2-e specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670:part0:2.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670/2.0/board.xml as part xczu67dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at /opt/Xilinx/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/setup_integrated_pool_gui.tcl
+# set script_dir [file dirname [file normalize [info script]]]
+# set root [file normalize [file join $script_dir ../../../../..]]
+# foreach name {TINY_POOL_RUN_DIR TINY_POOL_MODE} {
+#     if {![info exists env($name)]} {error "missing environment variable $name"}
+# }
+# set run_dir [file normalize $env(TINY_POOL_RUN_DIR)]
+# file mkdir $run_dir
+# set project_dir [file join $run_dir project]
+# create_project -force tiny_absolute_pipelined_pool $project_dir -part xczu7ev-ffvc1156-2-e
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+# set rtl_files [list \
+#     [file join $root HW src mnist_pkg.sv] \
+#     [file join $root HW src edges_gen_tiny.sv] \
+#     [file join $root HW src feature_gen_tiny_absolute.sv] \
+#     [file join $root HW src generate_graph_tiny_absolute.sv] \
+#     [file join $root HW src vector_multiplication_tiny.sv] \
+#     [file join $root HW src convolution_tiny_conv1.sv] \
+#     [file join $root HW src tiny_graph_conv1_absolute.sv] \
+#     [file join $root HW src convolution_tiny_int8.sv] \
+#     [file join $root HW src tiny_graph_conv2_absolute.sv] \
+#     [file join $root HW src tiny_graph_conv3_absolute.sv] \
+#     [file join $root HW src tiny_graph_conv4_absolute.sv] \
+#     [file join $root HW src tiny_mean_pool.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments int8_bram_generalized tiny_context_memory_bram_param.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments int8_timing_optimization convolution_tiny_int8_bram_pipelined.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments mean_pool_timing_optimization tiny_bounded_divider_pipelined.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments mean_pool_timing_optimization tiny_mean_pool_pipelined.sv] \
+#     [file join $root HW synthesis tiny_absolute_ooc experiments tiny_absolute_pipelined_integrated tiny_graph_pool_absolute_pipelined.sv] \
+#     [file join $script_dir tiny_graph_pool_absolute_pipelined_pool.sv]]
+# foreach f $rtl_files {
+#     if {![file exists $f]} {error "missing RTL dependency: $f"}
+#     add_files -fileset sources_1 -norecurse $f
+# }
+# foreach f [list \
+#     [file join $script_dir tb_tiny_graph_pool_absolute_pipelined_pool.sv] \
+#     [file join $script_dir tb_tiny_graph_pool_absolute_pipelined_pool_flow_reset.sv] \
+#     [file join $script_dir tb_pool_reset_phases.sv]] {
+#     if {![file exists $f]} {error "missing testbench: $f"}
+#     add_files -fileset sim_1 -norecurse $f
+# }
+# set simfs [get_filesets sim_1]
+# set_property xsim.elaborate.mt_level off $simfs
+# set_property xsim.elaborate.xelab.more_options {} $simfs
+# set_property xsim.simulate.log_all_signals false $simfs
+# set_property xsim.simulate.custom_tcl [file join $script_dir no_wave.tcl] $simfs
+# set_property generic [list \
+#     "W1=[file normalize [file join $root HW mem_tiny conv_1_weights.mem]]" \
+#     "W2=[file normalize [file join $root HW mem_tiny conv_2_weights.mem]]" \
+#     "W3=[file normalize [file join $root HW mem_tiny conv_3_weights.mem]]" \
+#     "W4=[file normalize [file join $root HW mem_tiny conv_4_weights.mem]]"] $simfs
+# if {$env(TINY_POOL_MODE) eq "fixture"} {
+#     set dataset $env(TINY_POOL_DATASET)
+#     set n $env(TINY_POOL_EVENTS)
+#     set samples $env(TINY_POOL_SAMPLES)
+#     set capture [file normalize $env(TINY_POOL_CAPTURE)]
+#     set base [file normalize [file join $root HW verification tiny_absolute_graph $dataset]]
+#     set layers [file normalize [file join $root HW verification tiny_absolute_layers $dataset]]
+#     set pools [file normalize [file join $root HW verification tiny_absolute_pool $dataset]]
+#     set_property top tb_tiny_graph_pool_absolute_pipelined_pool $simfs
+#     set options [list -testplusarg "DATASET=$dataset" -testplusarg "BASE=$base" \
+#         -testplusarg "REFS=$layers" -testplusarg "POOL=$pools" \
+#         -testplusarg "N=$n" -testplusarg "S=$samples" -testplusarg "OUT=$capture"]
+#     set_property -name xsim.simulate.xsim.more_options -value [join $options " "] -objects $simfs
+# } elseif {$env(TINY_POOL_MODE) eq "flow_reset"} {
+#     set_property top tb_tiny_graph_pool_absolute_pipelined_pool_flow_reset $simfs
+#     set_property -name xsim.simulate.xsim.more_options -value {} -objects $simfs
+# } elseif {$env(TINY_POOL_MODE) eq "pool_reset_phases"} {
+#     set_property top tb_pool_reset_phases $simfs
+#     set_property -name xsim.simulate.xsim.more_options -value {} -objects $simfs
+# } else {
+#     error "unsupported TINY_POOL_MODE=$env(TINY_POOL_MODE)"
+# }
+# update_compile_order -fileset sources_1
+# update_compile_order -fileset sim_1
+# puts "Phase 3B.5 isolated XSim project: $project_dir"
+Phase 3B.5 isolated XSim project: /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project
+# launch_simulation -mode behavioral
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host fedora (64) - Fedora Linux 43 (Workstation Edition)
+INFO: [Vivado 12-28535] Process started - Fri Jan  1 15:15:54 2027
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_tiny_graph_pool_absolute_pipelined_pool'
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project/tiny_absolute_pipelined_pool.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/opt/Xilinx/2025.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_tiny_graph_pool_absolute_pipelined_pool' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project/tiny_absolute_pipelined_pool.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj tb_tiny_graph_pool_absolute_pipelined_pool_vlog.prj
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/mnist_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/convolution_tiny_conv1.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module convolution_tiny_conv1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_timing_optimization/convolution_tiny_int8_bram_pipelined.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module convolution_tiny_int8_bram_pipelined
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/edges_gen_tiny.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module edges_gen_tiny
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/feature_gen_tiny_absolute.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module feature_gen_tiny_absolute
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/generate_graph_tiny_absolute.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module generate_graph_tiny_absolute
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_bounded_divider_pipelined
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/int8_bram_generalized/tiny_context_memory_bram_param.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_context_memory_bram_param
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_graph_conv1_absolute.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_graph_conv1_absolute
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_integrated/tiny_graph_pool_absolute_pipelined.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_graph_pool_absolute_pipelined
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/tiny_graph_pool_absolute_pipelined_pool.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_graph_pool_absolute_pipelined_pool
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_mean_pool.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_mean_pool
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tiny_mean_pool_pipelined
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/vector_multiplication_tiny.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module vector_multiplication_tiny
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/tb_tiny_graph_pool_absolute_pipelined_pool.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_tiny_graph_pool_absolute_pipelined_pool
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project/tiny_absolute_pipelined_pool.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project/tiny_absolute_pipelined_pool.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt off -generic_top W1=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem -generic_top W2=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem -generic_top W3=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem -generic_top W4=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_tiny_graph_pool_absolute_pipelined_pool_behav xil_defaultlib.tb_tiny_graph_pool_absolute_pipelined_pool xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt off -generic_top W1=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_1_weights.mem -generic_top W2=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_2_weights.mem -generic_top W3=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_3_weights.mem -generic_top W4=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/mem_tiny/conv_4_weights.mem -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_tiny_graph_pool_absolute_pipelined_pool_behav xil_defaultlib.tb_tiny_graph_pool_absolute_pipelined_pool xil_defaultlib.glbl -log elaborate.log
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'W1' to override [/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project/tiny_absolute_pipelined_pool.sim/sim_1/behav/xsim/glbl.v:6]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.graph_pkg
+Compiling module xil_defaultlib.edges_gen_tiny
+Compiling module xil_defaultlib.feature_gen_tiny_absolute
+Compiling module xil_defaultlib.generate_graph_tiny_absolute
+Compiling module xil_defaultlib.vector_multiplication_tiny
+Compiling module xil_defaultlib.convolution_tiny_conv1(WEIGHTS_P...
+Compiling module xil_defaultlib.tiny_graph_conv1_absolute(WEIGHT...
+Compiling module xil_defaultlib.tiny_context_memory_bram_param(A...
+Compiling module xil_defaultlib.convolution_tiny_int8_bram_pipel...
+Compiling module xil_defaultlib.tiny_context_memory_bram_param(D...
+Compiling module xil_defaultlib.convolution_tiny_int8_bram_pipel...
+Compiling module xil_defaultlib.tiny_context_memory_bram_param(D...
+Compiling module xil_defaultlib.convolution_tiny_int8_bram_pipel...
+Compiling module xil_defaultlib.tiny_mean_pool(COUNT_WIDTH=15,SU...
+Compiling module xil_defaultlib.tiny_graph_pool_absolute_pipelin...
+Compiling module xil_defaultlib.tiny_bounded_divider_pipelined(C...
+Compiling module xil_defaultlib.tiny_mean_pool_pipelined(COUNT_W...
+Compiling module xil_defaultlib.tiny_graph_pool_absolute_pipelin...
+Compiling module xil_defaultlib.tb_tiny_graph_pool_absolute_pipe...
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_tiny_graph_pool_absolute_pipelined_pool_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/project/tiny_absolute_pipelined_pool.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_tiny_graph_pool_absolute_pipelined_pool_behav -key {Behavioral:sim_1:Functional:tb_tiny_graph_pool_absolute_pipelined_pool} -tclbatch {/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/no_wave.tcl} -log {simulate.log} -testplusarg DATASET=sample_0 -testplusarg BASE=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/verification/tiny_absolute_graph/sample_0 -testplusarg REFS=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/verification/tiny_absolute_layers/sample_0 -testplusarg POOL=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/verification/tiny_absolute_pool/sample_0 -testplusarg N=11273 -testplusarg S=1 -testplusarg OUT=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/full_regression/sample_0_retry600/sample_0_pipelined_pool.mem"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/no_wave.tcl
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_tiny_graph_pool_absolute_pipelined_pool_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 10256.148 ; gain = 17.137 ; free physical = 2610 ; free virtual = 19032
+# restart
+INFO: [Wavedata 42-604] Simulation restarted
+# run all
+PIPELINED_INTEGRATION dataset=sample_0 samples=1 events=11273 connected_edges=159422 accepted=11273 gold_c1=11273 gold_c2=11273 gold_c3=11273 gold_c4=11273 pipeline_c1=11273 pipeline_c2=11273 pipeline_c3=11273 pipeline_c4=11273 pooled_baseline=1 pooled_pipeline=1 checks=26149271 errors=0 ready_mismatch_cycles=0
+STAGE=1 latency_gold_min=115 max=115 avg=115.00 latency_pipeline_min=115 max=115 avg=115.00
+STAGE=2 latency_gold_min=159 max=579 avg=441.84 latency_pipeline_min=159 max=579 avg=441.84
+STAGE=3 latency_gold_min=219 max=1395 avg=1010.95 latency_pipeline_min=219 max=1395 avg=1010.95
+STAGE=4 latency_gold_min=311 max=2915 avg=2064.60 latency_pipeline_min=311 max=2915 avg=2064.60
+POOL final_event_to_valid_gold_avg=376.00 pipeline_avg=385.00 sample_first_accept_to_pool_gold_min=23296840 max=23296840 avg=23296840.00 pipeline_min=23296849 max=23296849 avg=23296849.00
+ACCEPT_INTERVAL serialized_driver_min=313 max=2917 avg=2066.76 cycles (not a saturated throughput measurement)
+TOTAL_CYCLES=23296861
+$finish called at time : 232968610 ns : File "/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/tb_tiny_graph_pool_absolute_pipelined_pool.sv" Line 313
+run: Time (s): cpu = 00:00:10 ; elapsed = 00:04:54 . Memory (MB): peak = 10279.117 ; gain = 10.000 ; free physical = 2496 ; free virtual = 18916
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 535932 KB (Peak: 565768 KB), Simulation CPU Usage: 293800 ms
+INFO: [Simtcl 6-16] Simulation closed
+# exit
+INFO: [Common 17-206] Exiting Vivado at Fri Jan  1 15:21:05 2027...

@@ -1,0 +1,27 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Jan  1 11:27:38 2027
+| Host         : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command      : report_design_analysis -logic_level_distribution -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/logic_levels.rpt
+| Design       : tiny_mean_pool_pipelined
+| Device       : xczu7ev
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Logic Level Distribution
+
+1. Logic Level Distribution
+---------------------------
+
++-----------------+-------------+-----+-----+
+| End Point Clock | Requirement |  8  |  9  |
++-----------------+-------------+-----+-----+
+| clk             | 10.000ns    | 488 | 512 |
++-----------------+-------------+-----+-----+
+* Columns represent the logic levels per end point clock
+** Distribution is for top worst 1000 paths

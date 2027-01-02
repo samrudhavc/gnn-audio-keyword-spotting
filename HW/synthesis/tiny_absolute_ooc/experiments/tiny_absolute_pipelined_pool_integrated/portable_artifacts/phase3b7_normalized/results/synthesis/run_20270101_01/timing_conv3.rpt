@@ -1,0 +1,1663 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Jan  1 20:51:52 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -through [get_cells -quiet -hier -filter {NAME =~ *conv3_stage*}] -max_paths 10 -nworst 1 -path_type full_clock_expanded -input_pins -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/timing_conv3.rpt
+| Design            : tiny_graph_pool_absolute_pipelined_pool
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.301ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.680ns  (logic 2.902ns (37.786%)  route 4.778ns (62.214%))
+  Logic Levels:           35  (CARRY8=16 LUT2=4 LUT3=4 LUT4=1 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 f  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[4]_i_139/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.068     1.823 r  conv3_stage/position_channel_reg[4]_i_139/O
+                         net (fo=1, unplaced)         0.205     2.028    conv3_stage/position_channel_reg[4]_i_139_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[4]_i_125/DI[6]
+                         CARRY8 (Prop_CARRY8_DI[6]_CO[7])
+                                                      0.065     2.093 r  conv3_stage/position_channel_reg_reg[4]_i_125/CO[7]
+                         net (fo=1, unplaced)         0.005     2.098    conv3_stage/position_channel_reg_reg[4]_i_125_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[4]_i_136/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.174 r  conv3_stage/position_channel_reg_reg[4]_i_136/O[1]
+                         net (fo=4, unplaced)         0.196     2.370    conv3_stage/position_channel_reg_reg[4]_i_136_n_14
+                                                                      r  conv3_stage/position_channel_reg[4]_i_101/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.074     2.444 r  conv3_stage/position_channel_reg[4]_i_101/O
+                         net (fo=1, unplaced)         0.238     2.682    conv3_stage/position_channel_reg[4]_i_101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[4]_i_69/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.779 r  conv3_stage/position_channel_reg_reg[4]_i_69/CO[7]
+                         net (fo=1, unplaced)         0.005     2.784    conv3_stage/position_channel_reg_reg[4]_i_69_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[4]_i_64/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.851 r  conv3_stage/position_channel_reg_reg[4]_i_64/O[2]
+                         net (fo=3, unplaced)         0.192     3.043    conv3_stage/position_channel_reg_reg[4]_i_64_n_13
+                                                                      r  conv3_stage/position_channel_reg[4]_i_67/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     3.081 r  conv3_stage/position_channel_reg[4]_i_67/O
+                         net (fo=2, unplaced)         0.186     3.267    conv3_stage/position_channel_reg[4]_i_67_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_27/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     3.305 r  conv3_stage/position_channel_reg[4]_i_27/O
+                         net (fo=2, unplaced)         0.186     3.491    conv3_stage/position_channel_reg[4]_i_27_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_35/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.528 r  conv3_stage/position_channel_reg[4]_i_35/O
+                         net (fo=1, unplaced)         0.032     3.560    conv3_stage/position_channel_reg[4]_i_35_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[4]_i_5/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.730 r  conv3_stage/position_channel_reg_reg[4]_i_5/CO[7]
+                         net (fo=1, unplaced)         0.005     3.735    conv3_stage/position_channel_reg_reg[4]_i_5_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[4]_i_4/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.851 r  conv3_stage/position_channel_reg_reg[4]_i_4/O[5]
+                         net (fo=41, unplaced)        0.206     4.057    conv3_stage/position_channel_reg_reg[4]_i_4_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1087/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.108 r  conv3_stage/position_channel_reg[7]_i_1087/O
+                         net (fo=1, unplaced)         0.032     4.140    conv3_stage/position_channel_reg[7]_i_1087_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_973/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.310 r  conv3_stage/position_channel_reg_reg[7]_i_973/CO[7]
+                         net (fo=1, unplaced)         0.005     4.315    conv3_stage/position_channel_reg_reg[7]_i_973_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_835/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.337 r  conv3_stage/position_channel_reg_reg[7]_i_835/CO[7]
+                         net (fo=1, unplaced)         0.005     4.342    conv3_stage/position_channel_reg_reg[7]_i_835_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_622/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     4.458 r  conv3_stage/position_channel_reg_reg[7]_i_622/O[5]
+                         net (fo=3, unplaced)         0.147     4.605    conv3_stage/position_channel_reg_reg[7]_i_622_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_818/I0
+                         LUT3 (Prop_LUT3_I0_O)        0.105     4.710 r  conv3_stage/position_channel_reg[7]_i_818/O
+                         net (fo=2, unplaced)         0.216     4.926    conv3_stage/position_channel_reg[7]_i_818_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_821/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.963 r  conv3_stage/position_channel_reg[7]_i_821/O
+                         net (fo=1, unplaced)         0.023     4.986    conv3_stage/position_channel_reg[7]_i_821_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_546/S[6]
+                         CARRY8 (Prop_CARRY8_S[6]_CO[7])
+                                                      0.124     5.110 r  conv3_stage/position_channel_reg_reg[7]_i_546/CO[7]
+                         net (fo=1, unplaced)         0.005     5.115    conv3_stage/position_channel_reg_reg[7]_i_546_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_370/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.191 r  conv3_stage/position_channel_reg_reg[7]_i_370/O[1]
+                         net (fo=3, unplaced)         0.190     5.381    conv3_stage/position_channel_reg_reg[7]_i_370_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_543/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.419 r  conv3_stage/position_channel_reg[7]_i_543/O
+                         net (fo=2, unplaced)         0.186     5.605    conv3_stage/position_channel_reg[7]_i_543_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_350__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.643 r  conv3_stage/position_channel_reg[7]_i_350__0/O
+                         net (fo=2, unplaced)         0.186     5.829    conv3_stage/position_channel_reg[7]_i_350__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_358__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.866 r  conv3_stage/position_channel_reg[7]_i_358__0/O
+                         net (fo=1, unplaced)         0.032     5.898    conv3_stage/position_channel_reg[7]_i_358__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_176/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     6.047 r  conv3_stage/position_channel_reg_reg[7]_i_176/O[4]
+                         net (fo=3, unplaced)         0.190     6.237    conv3_stage/position_channel_reg_reg[7]_i_176_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_178/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.072     6.309 r  conv3_stage/position_channel_reg[7]_i_178/O
+                         net (fo=1, unplaced)         0.218     6.527    conv3_stage/position_channel_reg[7]_i_178_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_81/DI[1]
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.127     6.654 r  conv3_stage/position_channel_reg_reg[7]_i_81/CO[7]
+                         net (fo=1, unplaced)         0.005     6.659    conv3_stage/position_channel_reg_reg[7]_i_81_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_39/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     6.681 r  conv3_stage/position_channel_reg_reg[7]_i_39/CO[7]
+                         net (fo=1, unplaced)         0.005     6.686    conv3_stage/position_channel_reg_reg[7]_i_39_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_10/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[5])
+                                                      0.077     6.763 r  conv3_stage/position_channel_reg_reg[7]_i_10/CO[5]
+                         net (fo=10, unplaced)        0.128     6.891    conv3_stage/position_channel_reg_reg[7]_i_10_n_2
+                                                                      r  conv3_stage/position_channel_reg[7]_i_9/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     6.961 r  conv3_stage/position_channel_reg[7]_i_9/O
+                         net (fo=4, unplaced)         0.153     7.114    conv3_stage/position_channel_reg[7]_i_9_n_0
+                                                                      r  conv3_stage/position_channel_reg[5]_i_2/I1
+                         LUT6 (Prop_LUT6_I1_O)        0.100     7.214 r  conv3_stage/position_channel_reg[5]_i_2/O
+                         net (fo=2, unplaced)         0.186     7.400    conv3_stage/position_channel_reg[5]_i_2_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_2__0/I2
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.438 r  conv3_stage/position_channel_reg[7]_i_2__0/O
+                         net (fo=1, unplaced)         0.186     7.624    conv3_stage/position_channel_reg[7]_i_2__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1__0/I1
+                         LUT6 (Prop_LUT6_I1_O)        0.038     7.662 r  conv3_stage/position_channel_reg[7]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.710    conv3_stage/p_0_in[7]
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.710
+  -------------------------------------------------------------------
+                         slack                                  2.301
+
+Slack (MET) :             2.364ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.617ns  (logic 2.928ns (38.440%)  route 4.689ns (61.560%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.214     7.561    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[1]_i_1__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     7.599 r  conv3_stage/position_channel_reg[1]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.647    conv3_stage/p_0_in[1]
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[1]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[1]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.647
+  -------------------------------------------------------------------
+                         slack                                  2.364
+
+Slack (MET) :             2.364ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.617ns  (logic 2.928ns (38.440%)  route 4.689ns (61.560%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.214     7.561    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[2]_i_1__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     7.599 r  conv3_stage/position_channel_reg[2]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.647    conv3_stage/position_channel_reg[2]_i_1__0_n_0
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[2]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[2]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.647
+  -------------------------------------------------------------------
+                         slack                                  2.364
+
+Slack (MET) :             2.398ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.583ns  (logic 2.943ns (38.810%)  route 4.640ns (61.190%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=7 LUT6=4)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.165     7.512    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[0]_i_1__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.053     7.565 r  conv3_stage/position_channel_reg[0]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.613    conv3_stage/position_channel_reg[0]_i_1__0_n_0
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[0]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.613
+  -------------------------------------------------------------------
+                         slack                                  2.398
+
+Slack (MET) :             2.398ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.583ns  (logic 2.943ns (38.810%)  route 4.640ns (61.190%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.165     7.512    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[3]_i_1__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.053     7.565 r  conv3_stage/position_channel_reg[3]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.613    conv3_stage/p_0_in[3]
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[3]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[3]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.613
+  -------------------------------------------------------------------
+                         slack                                  2.398
+
+Slack (MET) :             2.398ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.583ns  (logic 2.943ns (38.810%)  route 4.640ns (61.190%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.165     7.512    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_1__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.053     7.565 r  conv3_stage/position_channel_reg[4]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.613    conv3_stage/p_0_in[4]
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.613
+  -------------------------------------------------------------------
+                         slack                                  2.398
+
+Slack (MET) :             2.398ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.583ns  (logic 2.943ns (38.810%)  route 4.640ns (61.190%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.165     7.512    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[5]_i_1__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.053     7.565 r  conv3_stage/position_channel_reg[5]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.613    conv3_stage/position_channel_reg[5]_i_1__0_n_0
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[5]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[5]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.613
+  -------------------------------------------------------------------
+                         slack                                  2.398
+
+Slack (MET) :             2.398ns  (required time - arrival time)
+  Source:                 conv3_stage/slot_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_channel_reg_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.583ns  (logic 2.943ns (38.810%)  route 4.640ns (61.190%))
+  Logic Levels:           36  (CARRY8=16 LUT1=1 LUT2=3 LUT3=3 LUT4=2 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/slot_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/slot_reg[4]/Q
+                         net (fo=61, unplaced)        0.172     0.279    conv3_stage/context_mem/message_word_reg[127][4]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.159     0.438 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_38__0/O
+                         net (fo=1, unplaced)         0.245     0.683    conv3_stage/context_mem/A[1]
+                                                                      r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     0.833 r  conv3_stage/context_mem/payload_mem_reg_bram_0_i_34__0/O[4]
+                         net (fo=17, unplaced)        0.268     1.101    conv3_stage/active_message5[6]
+                                                                      r  conv3_stage/position_channel_reg[7]_i_159/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.125     1.226 r  conv3_stage/position_channel_reg[7]_i_159/O
+                         net (fo=11, unplaced)        0.221     1.447    conv3_stage/position_channel_reg[7]_i_159_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_70__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     1.485 r  conv3_stage/position_channel_reg[7]_i_70__0/O
+                         net (fo=94, unplaced)        0.270     1.755    conv3_stage/position_channel_reg[7]_i_70__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[4]_i_140/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     1.793 r  conv3_stage/position_channel_reg[4]_i_140/O
+                         net (fo=3, unplaced)         0.192     1.985    conv3_stage/position_channel_reg[4]_i_140_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1123/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.037     2.022 r  conv3_stage/position_channel_reg[7]_i_1123/O
+                         net (fo=1, unplaced)         0.029     2.051    conv3_stage/position_channel_reg[7]_i_1123_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1101/S[5]
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.166     2.217 r  conv3_stage/position_channel_reg_reg[7]_i_1101/CO[7]
+                         net (fo=1, unplaced)         0.005     2.222    conv3_stage/position_channel_reg_reg[7]_i_1101_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_1112/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     2.298 r  conv3_stage/position_channel_reg_reg[7]_i_1112/O[1]
+                         net (fo=4, unplaced)         0.196     2.494    conv3_stage/position_channel_reg_reg[7]_i_1112_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_1051/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.074     2.568 r  conv3_stage/position_channel_reg[7]_i_1051/O
+                         net (fo=1, unplaced)         0.238     2.806    conv3_stage/position_channel_reg[7]_i_1051_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_891/DI[5]
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.097     2.903 r  conv3_stage/position_channel_reg_reg[7]_i_891/CO[7]
+                         net (fo=1, unplaced)         0.005     2.908    conv3_stage/position_channel_reg_reg[7]_i_891_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_885/CI
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.067     2.975 r  conv3_stage/position_channel_reg_reg[7]_i_885/O[2]
+                         net (fo=4, unplaced)         0.198     3.173    conv3_stage/position_channel_reg_reg[7]_i_885_n_13
+                                                                      r  conv3_stage/position_channel_reg[7]_i_889/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.038     3.211 r  conv3_stage/position_channel_reg[7]_i_889/O
+                         net (fo=1, unplaced)         0.186     3.397    conv3_stage/position_channel_reg[7]_i_889_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_703/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     3.435 r  conv3_stage/position_channel_reg[7]_i_703/O
+                         net (fo=2, unplaced)         0.186     3.621    conv3_stage/position_channel_reg[7]_i_703_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_711/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     3.658 r  conv3_stage/position_channel_reg[7]_i_711/O
+                         net (fo=1, unplaced)         0.032     3.690    conv3_stage/position_channel_reg[7]_i_711_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_470/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     3.860 r  conv3_stage/position_channel_reg_reg[7]_i_470/CO[7]
+                         net (fo=1, unplaced)         0.005     3.865    conv3_stage/position_channel_reg_reg[7]_i_470_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_287__0/CI
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     3.981 r  conv3_stage/position_channel_reg_reg[7]_i_287__0/O[5]
+                         net (fo=33, unplaced)        0.201     4.182    conv3_stage/position_channel_reg_reg[7]_i_287__0_n_10
+                                                                      r  conv3_stage/position_channel_reg[7]_i_306__0/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.051     4.233 r  conv3_stage/position_channel_reg[7]_i_306__0/O
+                         net (fo=1, unplaced)         0.032     4.265    conv3_stage/position_channel_reg[7]_i_306__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_141/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.435 r  conv3_stage/position_channel_reg_reg[7]_i_141/CO[7]
+                         net (fo=1, unplaced)         0.005     4.440    conv3_stage/position_channel_reg_reg[7]_i_141_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_288/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     4.462 r  conv3_stage/position_channel_reg_reg[7]_i_288/CO[7]
+                         net (fo=1, unplaced)         0.005     4.467    conv3_stage/position_channel_reg_reg[7]_i_288_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_641/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.543 r  conv3_stage/position_channel_reg_reg[7]_i_641/O[1]
+                         net (fo=2, unplaced)         0.184     4.727    conv3_stage/position_channel_reg_reg[7]_i_641_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_687/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.037     4.764 r  conv3_stage/position_channel_reg[7]_i_687/O
+                         net (fo=1, unplaced)         0.032     4.796    conv3_stage/position_channel_reg[7]_i_687_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_461/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     4.966 r  conv3_stage/position_channel_reg_reg[7]_i_461/CO[7]
+                         net (fo=1, unplaced)         0.005     4.971    conv3_stage/position_channel_reg_reg[7]_i_461_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_452/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     5.047 r  conv3_stage/position_channel_reg_reg[7]_i_452/O[1]
+                         net (fo=3, unplaced)         0.190     5.237    conv3_stage/position_channel_reg_reg[7]_i_452_n_14
+                                                                      r  conv3_stage/position_channel_reg[7]_i_458__0/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     5.275 r  conv3_stage/position_channel_reg[7]_i_458__0/O
+                         net (fo=2, unplaced)         0.186     5.461    conv3_stage/position_channel_reg[7]_i_458__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_260__0/I1
+                         LUT5 (Prop_LUT5_I1_O)        0.038     5.499 r  conv3_stage/position_channel_reg[7]_i_260__0/O
+                         net (fo=2, unplaced)         0.186     5.685    conv3_stage/position_channel_reg[7]_i_260__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_267__0/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     5.722 r  conv3_stage/position_channel_reg[7]_i_267__0/O
+                         net (fo=1, unplaced)         0.032     5.754    conv3_stage/position_channel_reg[7]_i_267__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_124/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_O[4])
+                                                      0.149     5.903 r  conv3_stage/position_channel_reg_reg[7]_i_124/O[4]
+                         net (fo=1, unplaced)         0.184     6.087    conv3_stage/position_channel_reg_reg[7]_i_124_n_11
+                                                                      r  conv3_stage/position_channel_reg[7]_i_115/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.039     6.126 r  conv3_stage/position_channel_reg[7]_i_115/O
+                         net (fo=1, unplaced)         0.022     6.148    conv3_stage/position_channel_reg[7]_i_115_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_51/S[7]
+                         CARRY8 (Prop_CARRY8_S[7]_CO[7])
+                                                      0.124     6.272 r  conv3_stage/position_channel_reg_reg[7]_i_51/CO[7]
+                         net (fo=1, unplaced)         0.005     6.277    conv3_stage/position_channel_reg_reg[7]_i_51_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_13/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     6.353 f  conv3_stage/position_channel_reg_reg[7]_i_13/O[1]
+                         net (fo=1, unplaced)         0.184     6.537    conv3_stage/position_channel_reg_reg[7]_i_13_n_14
+                                                                      f  conv3_stage/position_channel_reg[7]_i_50__0/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     6.574 r  conv3_stage/position_channel_reg[7]_i_50__0/O
+                         net (fo=1, unplaced)         0.032     6.606    conv3_stage/position_channel_reg[7]_i_50__0_n_0
+                                                                      r  conv3_stage/position_channel_reg_reg[7]_i_12/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[3])
+                                                      0.133     6.739 r  conv3_stage/position_channel_reg_reg[7]_i_12/CO[3]
+                         net (fo=9, unplaced)         0.122     6.861    conv3_stage/position_channel_reg_reg[7]_i_12_n_4
+                                                                      r  conv3_stage/position_channel_reg[7]_i_61__0/I1
+                         LUT4 (Prop_LUT4_I1_O)        0.038     6.899 r  conv3_stage/position_channel_reg[7]_i_61__0/O
+                         net (fo=1, unplaced)         0.186     7.085    conv3_stage/position_channel_reg[7]_i_61__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[7]_i_17__0/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     7.123 f  conv3_stage/position_channel_reg[7]_i_17__0/O
+                         net (fo=1, unplaced)         0.186     7.309    conv3_stage/position_channel_reg[7]_i_17__0_n_0
+                                                                      f  conv3_stage/position_channel_reg[7]_i_5__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.347 r  conv3_stage/position_channel_reg[7]_i_5__0/O
+                         net (fo=8, unplaced)         0.165     7.512    conv3_stage/position_channel_reg[7]_i_5__0_n_0
+                                                                      r  conv3_stage/position_channel_reg[6]_i_1__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.053     7.565 r  conv3_stage/position_channel_reg[6]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.613    conv3_stage/position_channel_reg[6]_i_1__0_n_0
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_channel_reg_reg[6]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_channel_reg_reg[6]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.613
+  -------------------------------------------------------------------
+                         slack                                  2.398
+
+Slack (MET) :             2.565ns  (required time - arrival time)
+  Source:                 conv3_stage/edges_reg_reg[3][dt][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_time_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.416ns  (logic 2.579ns (34.776%)  route 4.837ns (65.224%))
+  Logic Levels:           32  (CARRY8=9 LUT1=2 LUT3=3 LUT4=3 LUT5=4 LUT6=9 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/edges_reg_reg[3][dt][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/edges_reg_reg[3][dt][1]/Q
+                         net (fo=2, unplaced)         0.154     0.261    conv3_stage/edges_reg_reg[3][dt_n_0_][1]
+                                                                      r  conv3_stage/position_time_reg[3]_i_99/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.145     0.406 r  conv3_stage/position_time_reg[3]_i_99/O
+                         net (fo=1, unplaced)         0.032     0.438    conv3_stage/position_time_reg[3]_i_99_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[3]_i_93/I0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     0.507 r  conv3_stage/position_time_reg_reg[3]_i_93/O
+                         net (fo=1, unplaced)         0.000     0.507    conv3_stage/position_time_reg_reg[3]_i_93_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[3]_i_90/I0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     0.537 r  conv3_stage/position_time_reg_reg[3]_i_90/O
+                         net (fo=1, unplaced)         0.186     0.723    conv3_stage/position_time_reg_reg[3]_i_90_n_0
+                                                                      r  conv3_stage/position_time_reg[3]_i_51/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     0.761 r  conv3_stage/position_time_reg[3]_i_51/O
+                         net (fo=70, unplaced)        0.218     0.979    conv3_stage/position_time_reg[3]_i_51_n_0
+                                                                      r  conv3_stage/position_time_reg[7]_i_102__0/I2
+                         LUT6 (Prop_LUT6_I2_O)        0.100     1.079 r  conv3_stage/position_time_reg[7]_i_102__0/O
+                         net (fo=8, unplaced)         0.214     1.293    conv3_stage/position_time_reg[7]_i_102__0_n_0
+                                                                      r  conv3_stage/position_time_reg[7]_i_36__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.331 r  conv3_stage/position_time_reg[7]_i_36__0/O
+                         net (fo=8, unplaced)         0.214     1.545    conv3_stage/position_time_reg[7]_i_36__0_n_0
+                                                                      r  conv3_stage/position_time_reg[7]_i_61__0/I1
+                         LUT6 (Prop_LUT6_I1_O)        0.038     1.583 r  conv3_stage/position_time_reg[7]_i_61__0/O
+                         net (fo=36, unplaced)        0.248     1.831    conv3_stage/q5__0[47]
+                                                                      r  conv3_stage/position_time_reg[2]_i_297/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.068     1.899 r  conv3_stage/position_time_reg[2]_i_297/O
+                         net (fo=1, unplaced)         0.245     2.144    conv3_stage/position_time_reg[2]_i_297_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_261/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     2.294 r  conv3_stage/position_time_reg_reg[2]_i_261/O[4]
+                         net (fo=4, unplaced)         0.196     2.490    conv3_stage/position_time_reg_reg[2]_i_261_n_11
+                                                                      r  conv3_stage/position_time_reg[2]_i_264/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     2.528 f  conv3_stage/position_time_reg[2]_i_264/O
+                         net (fo=2, unplaced)         0.186     2.714    conv3_stage/position_time_reg[2]_i_264_n_0
+                                                                      f  conv3_stage/position_time_reg[2]_i_220/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     2.752 r  conv3_stage/position_time_reg[2]_i_220/O
+                         net (fo=2, unplaced)         0.186     2.938    conv3_stage/position_time_reg[2]_i_220_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_227/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     2.975 r  conv3_stage/position_time_reg[2]_i_227/O
+                         net (fo=1, unplaced)         0.023     2.998    conv3_stage/position_time_reg[2]_i_227_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_136/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[5])
+                                                      0.237     3.235 r  conv3_stage/position_time_reg_reg[2]_i_136/O[5]
+                         net (fo=27, unplaced)        0.197     3.432    conv3_stage/position_time_reg_reg[2]_i_136_n_10
+                                                                      r  conv3_stage/position_time_reg[2]_i_207/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.099     3.531 r  conv3_stage/position_time_reg[2]_i_207/O
+                         net (fo=1, unplaced)         0.245     3.776    conv3_stage/position_time_reg[2]_i_207_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_135/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     3.926 r  conv3_stage/position_time_reg_reg[2]_i_135/O[4]
+                         net (fo=2, unplaced)         0.184     4.110    conv3_stage/position_time_reg_reg[2]_i_135_n_11
+                                                                      r  conv3_stage/position_time_reg[2]_i_97/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.070     4.180 r  conv3_stage/position_time_reg[2]_i_97/O
+                         net (fo=2, unplaced)         0.219     4.399    conv3_stage/position_time_reg[2]_i_97_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_105/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.436 r  conv3_stage/position_time_reg[2]_i_105/O
+                         net (fo=1, unplaced)         0.023     4.459    conv3_stage/position_time_reg[2]_i_105_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_47/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     4.656 r  conv3_stage/position_time_reg_reg[2]_i_47/CO[7]
+                         net (fo=1, unplaced)         0.005     4.661    conv3_stage/position_time_reg_reg[2]_i_47_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_46/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.737 f  conv3_stage/position_time_reg_reg[2]_i_46/O[1]
+                         net (fo=1, unplaced)         0.184     4.921    conv3_stage/position_time_reg_reg[2]_i_46_n_14
+                                                                      f  conv3_stage/position_time_reg[2]_i_45/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     4.958 r  conv3_stage/position_time_reg[2]_i_45/O
+                         net (fo=1, unplaced)         0.032     4.990    conv3_stage/position_time_reg[2]_i_45_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_18/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     5.160 r  conv3_stage/position_time_reg_reg[2]_i_18/CO[7]
+                         net (fo=1, unplaced)         0.005     5.165    conv3_stage/position_time_reg_reg[2]_i_18_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_25/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     5.221 f  conv3_stage/position_time_reg_reg[2]_i_25/O[0]
+                         net (fo=2, unplaced)         0.186     5.407    conv3_stage/position_time_reg_reg[2]_i_25_n_15
+                                                                      f  conv3_stage/position_time_reg[2]_i_29/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     5.444 r  conv3_stage/position_time_reg[2]_i_29/O
+                         net (fo=1, unplaced)         0.023     5.467    conv3_stage/position_time_reg[2]_i_29_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_13/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     5.664 r  conv3_stage/position_time_reg_reg[2]_i_13/CO[7]
+                         net (fo=1, unplaced)         0.005     5.669    conv3_stage/position_time_reg_reg[2]_i_13_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_12/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[0])
+                                                      0.052     5.721 r  conv3_stage/position_time_reg_reg[2]_i_12/CO[0]
+                         net (fo=7, unplaced)         0.211     5.932    conv3_stage/position_time_reg_reg[2]_i_12_n_7
+                                                                      r  conv3_stage/position_time_reg[2]_i_23/I2
+                         LUT4 (Prop_LUT4_I2_O)        0.038     5.970 r  conv3_stage/position_time_reg[2]_i_23/O
+                         net (fo=2, unplaced)         0.186     6.156    conv3_stage/position_time_reg[2]_i_23_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_15/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.194 r  conv3_stage/position_time_reg[2]_i_15/O
+                         net (fo=1, unplaced)         0.186     6.380    conv3_stage/position_time_reg[2]_i_15_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.418 r  conv3_stage/position_time_reg[2]_i_6/O
+                         net (fo=1, unplaced)         0.186     6.604    conv3_stage/position_time_reg[2]_i_6_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_5/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     6.642 r  conv3_stage/position_time_reg[2]_i_5/O
+                         net (fo=6, unplaced)         0.208     6.850    conv3_stage/q1
+                                                                      r  conv3_stage/position_time_reg[7]_i_3__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.888 f  conv3_stage/position_time_reg[7]_i_3__0/O
+                         net (fo=4, unplaced)         0.198     7.086    conv3_stage/position_time_reg[7]_i_3__0_n_0
+                                                                      f  conv3_stage/position_time_reg[4]_i_2__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.124 r  conv3_stage/position_time_reg[4]_i_2__0/O
+                         net (fo=5, unplaced)         0.204     7.328    conv3_stage/position_time_reg[4]_i_2__0_n_0
+                                                                      r  conv3_stage/position_time_reg[1]_i_1__0/I0
+                         LUT5 (Prop_LUT5_I0_O)        0.070     7.398 r  conv3_stage/position_time_reg[1]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.446    conv3_stage/position_time_reg[1]_i_1__0_n_0
+                         FDRE                                         r  conv3_stage/position_time_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_time_reg_reg[1]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_time_reg_reg[1]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.446
+  -------------------------------------------------------------------
+                         slack                                  2.565
+
+Slack (MET) :             2.597ns  (required time - arrival time)
+  Source:                 conv3_stage/edges_reg_reg[3][dt][1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv3_stage/position_time_reg_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.384ns  (logic 2.547ns (34.494%)  route 4.837ns (65.507%))
+  Logic Levels:           32  (CARRY8=9 LUT1=2 LUT3=3 LUT4=4 LUT5=3 LUT6=9 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/edges_reg_reg[3][dt][1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  conv3_stage/edges_reg_reg[3][dt][1]/Q
+                         net (fo=2, unplaced)         0.154     0.261    conv3_stage/edges_reg_reg[3][dt_n_0_][1]
+                                                                      r  conv3_stage/position_time_reg[3]_i_99/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.145     0.406 r  conv3_stage/position_time_reg[3]_i_99/O
+                         net (fo=1, unplaced)         0.032     0.438    conv3_stage/position_time_reg[3]_i_99_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[3]_i_93/I0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     0.507 r  conv3_stage/position_time_reg_reg[3]_i_93/O
+                         net (fo=1, unplaced)         0.000     0.507    conv3_stage/position_time_reg_reg[3]_i_93_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[3]_i_90/I0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     0.537 r  conv3_stage/position_time_reg_reg[3]_i_90/O
+                         net (fo=1, unplaced)         0.186     0.723    conv3_stage/position_time_reg_reg[3]_i_90_n_0
+                                                                      r  conv3_stage/position_time_reg[3]_i_51/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     0.761 r  conv3_stage/position_time_reg[3]_i_51/O
+                         net (fo=70, unplaced)        0.218     0.979    conv3_stage/position_time_reg[3]_i_51_n_0
+                                                                      r  conv3_stage/position_time_reg[7]_i_102__0/I2
+                         LUT6 (Prop_LUT6_I2_O)        0.100     1.079 r  conv3_stage/position_time_reg[7]_i_102__0/O
+                         net (fo=8, unplaced)         0.214     1.293    conv3_stage/position_time_reg[7]_i_102__0_n_0
+                                                                      r  conv3_stage/position_time_reg[7]_i_36__0/I4
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.331 r  conv3_stage/position_time_reg[7]_i_36__0/O
+                         net (fo=8, unplaced)         0.214     1.545    conv3_stage/position_time_reg[7]_i_36__0_n_0
+                                                                      r  conv3_stage/position_time_reg[7]_i_61__0/I1
+                         LUT6 (Prop_LUT6_I1_O)        0.038     1.583 r  conv3_stage/position_time_reg[7]_i_61__0/O
+                         net (fo=36, unplaced)        0.248     1.831    conv3_stage/q5__0[47]
+                                                                      r  conv3_stage/position_time_reg[2]_i_297/I2
+                         LUT3 (Prop_LUT3_I2_O)        0.068     1.899 r  conv3_stage/position_time_reg[2]_i_297/O
+                         net (fo=1, unplaced)         0.245     2.144    conv3_stage/position_time_reg[2]_i_297_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_261/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     2.294 r  conv3_stage/position_time_reg_reg[2]_i_261/O[4]
+                         net (fo=4, unplaced)         0.196     2.490    conv3_stage/position_time_reg_reg[2]_i_261_n_11
+                                                                      r  conv3_stage/position_time_reg[2]_i_264/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     2.528 f  conv3_stage/position_time_reg[2]_i_264/O
+                         net (fo=2, unplaced)         0.186     2.714    conv3_stage/position_time_reg[2]_i_264_n_0
+                                                                      f  conv3_stage/position_time_reg[2]_i_220/I4
+                         LUT5 (Prop_LUT5_I4_O)        0.038     2.752 r  conv3_stage/position_time_reg[2]_i_220/O
+                         net (fo=2, unplaced)         0.186     2.938    conv3_stage/position_time_reg[2]_i_220_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_227/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     2.975 r  conv3_stage/position_time_reg[2]_i_227/O
+                         net (fo=1, unplaced)         0.023     2.998    conv3_stage/position_time_reg[2]_i_227_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_136/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[5])
+                                                      0.237     3.235 r  conv3_stage/position_time_reg_reg[2]_i_136/O[5]
+                         net (fo=27, unplaced)        0.197     3.432    conv3_stage/position_time_reg_reg[2]_i_136_n_10
+                                                                      r  conv3_stage/position_time_reg[2]_i_207/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.099     3.531 r  conv3_stage/position_time_reg[2]_i_207/O
+                         net (fo=1, unplaced)         0.245     3.776    conv3_stage/position_time_reg[2]_i_207_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_135/DI[2]
+                         CARRY8 (Prop_CARRY8_DI[2]_O[4])
+                                                      0.150     3.926 r  conv3_stage/position_time_reg_reg[2]_i_135/O[4]
+                         net (fo=2, unplaced)         0.184     4.110    conv3_stage/position_time_reg_reg[2]_i_135_n_11
+                                                                      r  conv3_stage/position_time_reg[2]_i_97/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.070     4.180 r  conv3_stage/position_time_reg[2]_i_97/O
+                         net (fo=2, unplaced)         0.219     4.399    conv3_stage/position_time_reg[2]_i_97_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_105/I3
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.436 r  conv3_stage/position_time_reg[2]_i_105/O
+                         net (fo=1, unplaced)         0.023     4.459    conv3_stage/position_time_reg[2]_i_105_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_47/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     4.656 r  conv3_stage/position_time_reg_reg[2]_i_47/CO[7]
+                         net (fo=1, unplaced)         0.005     4.661    conv3_stage/position_time_reg_reg[2]_i_47_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_46/CI
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.076     4.737 f  conv3_stage/position_time_reg_reg[2]_i_46/O[1]
+                         net (fo=1, unplaced)         0.184     4.921    conv3_stage/position_time_reg_reg[2]_i_46_n_14
+                                                                      f  conv3_stage/position_time_reg[2]_i_45/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     4.958 r  conv3_stage/position_time_reg[2]_i_45/O
+                         net (fo=1, unplaced)         0.032     4.990    conv3_stage/position_time_reg[2]_i_45_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_18/S[3]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     5.160 r  conv3_stage/position_time_reg_reg[2]_i_18/CO[7]
+                         net (fo=1, unplaced)         0.005     5.165    conv3_stage/position_time_reg_reg[2]_i_18_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_25/CI
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.056     5.221 f  conv3_stage/position_time_reg_reg[2]_i_25/O[0]
+                         net (fo=2, unplaced)         0.186     5.407    conv3_stage/position_time_reg_reg[2]_i_25_n_15
+                                                                      f  conv3_stage/position_time_reg[2]_i_29/I0
+                         LUT1 (Prop_LUT1_I0_O)        0.037     5.444 r  conv3_stage/position_time_reg[2]_i_29/O
+                         net (fo=1, unplaced)         0.023     5.467    conv3_stage/position_time_reg[2]_i_29_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_13/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     5.664 r  conv3_stage/position_time_reg_reg[2]_i_13/CO[7]
+                         net (fo=1, unplaced)         0.005     5.669    conv3_stage/position_time_reg_reg[2]_i_13_n_0
+                                                                      r  conv3_stage/position_time_reg_reg[2]_i_12/CI
+                         CARRY8 (Prop_CARRY8_CI_CO[0])
+                                                      0.052     5.721 r  conv3_stage/position_time_reg_reg[2]_i_12/CO[0]
+                         net (fo=7, unplaced)         0.211     5.932    conv3_stage/position_time_reg_reg[2]_i_12_n_7
+                                                                      r  conv3_stage/position_time_reg[2]_i_23/I2
+                         LUT4 (Prop_LUT4_I2_O)        0.038     5.970 r  conv3_stage/position_time_reg[2]_i_23/O
+                         net (fo=2, unplaced)         0.186     6.156    conv3_stage/position_time_reg[2]_i_23_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_15/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.194 r  conv3_stage/position_time_reg[2]_i_15/O
+                         net (fo=1, unplaced)         0.186     6.380    conv3_stage/position_time_reg[2]_i_15_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.418 r  conv3_stage/position_time_reg[2]_i_6/O
+                         net (fo=1, unplaced)         0.186     6.604    conv3_stage/position_time_reg[2]_i_6_n_0
+                                                                      r  conv3_stage/position_time_reg[2]_i_5/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     6.642 r  conv3_stage/position_time_reg[2]_i_5/O
+                         net (fo=6, unplaced)         0.208     6.850    conv3_stage/q1
+                                                                      r  conv3_stage/position_time_reg[7]_i_3__0/I3
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.888 f  conv3_stage/position_time_reg[7]_i_3__0/O
+                         net (fo=4, unplaced)         0.198     7.086    conv3_stage/position_time_reg[7]_i_3__0_n_0
+                                                                      f  conv3_stage/position_time_reg[4]_i_2__0/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.124 r  conv3_stage/position_time_reg[4]_i_2__0/O
+                         net (fo=5, unplaced)         0.204     7.328    conv3_stage/position_time_reg[4]_i_2__0_n_0
+                                                                      r  conv3_stage/position_time_reg[0]_i_1__0/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     7.366 r  conv3_stage/position_time_reg[0]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     7.414    conv3_stage/position_time_reg[0]_i_1__0_n_0
+                         FDRE                                         r  conv3_stage/position_time_reg_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    conv3_stage/clk
+                         FDRE                                         r  conv3_stage/position_time_reg_reg[0]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    conv3_stage/position_time_reg_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -7.414
+  -------------------------------------------------------------------
+                         slack                                  2.597

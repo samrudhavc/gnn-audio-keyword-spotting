@@ -1,0 +1,6 @@
+dataset,samples,events,connected_edges,outputs_conv1_each,outputs_conv2_each,outputs_conv3_each,outputs_conv4_each,pooled_outputs_each,checks,errors,total_cycles,pool_latency_golden_avg,pool_latency_pipelined_avg,ready_mismatch_cycles,pool_capture_matches_reference
+directed,5,32,220,32,32,32,32,5,47453,0,37688,921.60,930.60,0,true
+random,20,4671,19427,4671,4671,4671,4671,20,5060930,0,3872518,729.40,738.40,0,true
+sample_0,1,11273,159422,11273,11273,11273,11273,1,26149271,0,23296861,376,385,0,true
+sample_1,1,9386,136625,9386,9386,9386,9386,1,22254401,0,19879402,376,385,0,true
+sample_2,1,10424,138353,10424,10424,10424,10424,1,23056181,0,20418568,376,385,0,true

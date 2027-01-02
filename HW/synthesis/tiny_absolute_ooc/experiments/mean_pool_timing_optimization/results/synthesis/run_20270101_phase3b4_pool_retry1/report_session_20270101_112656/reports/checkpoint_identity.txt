@@ -1,0 +1,4 @@
+checkpoint=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/tiny_mean_pool_pipelined_synth.dcp
+design=checkpoint_tiny_mean_pool_pipelined_synth
+part=xczu7ev-ffvc1156-2-e
+clocks=clk period_ns=10.000

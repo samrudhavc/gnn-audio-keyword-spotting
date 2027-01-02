@@ -1,0 +1,60 @@
+{
+  "divider": {
+    "fixture": "fixtures/divider_cases.mem",
+    "sha256": "bea457916f29b6536f084725cb279977ea794ffeb27781c7566f312695a50814",
+    "denominators_covered": 16384,
+    "quotient_representatives": [
+      0,
+      1,
+      2,
+      127,
+      128,
+      253,
+      254,
+      255
+    ],
+    "deterministic_random_cases": 100000,
+    "records": 747091,
+    "unique_numerator_denominator_cases": 714315,
+    "repeated_numeric_cases": 32776,
+    "all_cases_valid_bound": true,
+    "rounding": "q + (2*r > N or (2*r == N and q is odd))"
+  },
+  "pool_fixture_inventory": {
+    "directed": {
+      "events": 32,
+      "samples": 5,
+      "event_words": 32,
+      "conv4_words": 32,
+      "pooled_reference_vectors": 5
+    },
+    "random": {
+      "events": 4671,
+      "samples": 20,
+      "event_words": 4671,
+      "conv4_words": 4671,
+      "pooled_reference_vectors": 20
+    },
+    "sample_0": {
+      "events": 11273,
+      "samples": 1,
+      "event_words": 11273,
+      "conv4_words": 11273,
+      "pooled_reference_vectors": 1
+    },
+    "sample_1": {
+      "events": 9386,
+      "samples": 1,
+      "event_words": 9386,
+      "conv4_words": 9386,
+      "pooled_reference_vectors": 1
+    },
+    "sample_2": {
+      "events": 10424,
+      "samples": 1,
+      "event_words": 10424,
+      "conv4_words": 10424,
+      "pooled_reference_vectors": 1
+    }
+  }
+}

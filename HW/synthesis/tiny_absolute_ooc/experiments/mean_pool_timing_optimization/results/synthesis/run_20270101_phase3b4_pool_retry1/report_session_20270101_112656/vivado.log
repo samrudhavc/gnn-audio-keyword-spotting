@@ -1,0 +1,223 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Jan  1 11:26:59 2027
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/report_pipelined_pool_checkpoint.tcl
+# if {[llength $argv] != 2} {
+#     error "usage: report_pipelined_pool_checkpoint.tcl <checkpoint.dcp> <report-directory>"
+# }
+# set dcp [file normalize [lindex $argv 0]]
+# set out_dir [file normalize [lindex $argv 1]]
+# if {![file exists $dcp]} {error "checkpoint does not exist: $dcp"}
+# set_param general.maxThreads 1
+# file mkdir $out_dir
+# cd $out_dir
+# open_checkpoint $dcp
+Command: open_checkpoint /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/tiny_mean_pool_pipelined_synth.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1709.938 ; gain = 0.000 ; free physical = 2863 ; free virtual = 19002
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2931.742 ; gain = 0.000 ; free physical = 2063 ; free virtual = 18216
+INFO: [Netlist 29-17] Analyzing 686 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2931.742 ; gain = 0.000 ; free physical = 2066 ; free virtual = 18218
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3515.578 ; gain = 0.000 ; free physical = 1503 ; free virtual = 17674
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 3515.613 ; gain = 1805.676 ; free physical = 1502 ; free virtual = 17673
+# set design_part [get_property PART [current_design]]
+# set design_name [get_property NAME [current_design]]
+# if {$design_part ne "xczu7ev-ffvc1156-2-e"} {
+#     error "checkpoint part mismatch: expected xczu7ev-ffvc1156-2-e, got $design_part"
+# }
+# set clocks [get_clocks -quiet]
+# if {[llength $clocks] == 0} {error "checkpoint has no clocks"}
+# set clock_rows {}
+# foreach clk $clocks {
+#     lappend clock_rows "[get_property NAME $clk] period_ns=[get_property PERIOD $clk]"
+# }
+# set fh [open [file join $out_dir checkpoint_identity.txt] w]
+# puts $fh "checkpoint=$dcp"
+# puts $fh "design=$design_name"
+# puts $fh "part=$design_part"
+# puts $fh "clocks=[join $clock_rows {; }]"
+# close $fh
+# report_utilization -file [file join $out_dir utilization.rpt]
+# report_utilization -hierarchical -file [file join $out_dir utilization_hierarchical.rpt]
+# report_ram_utilization -file [file join $out_dir ram_utilization.rpt]
+report_ram_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3577.203 ; gain = 0.000 ; free physical = 1442 ; free virtual = 17613
+# report_timing_summary -delay_type max -report_unconstrained -file [file join $out_dir timing_summary_setup.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4393.133 ; gain = 815.930 ; free physical = 177 ; free virtual = 16351
+# report_timing_summary -delay_type min -report_unconstrained -file [file join $out_dir timing_summary_hold.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min.
+# report_timing -delay_type max -max_paths 100 -nworst 1 -input_pins -path_type full_clock_expanded \
+#     -file [file join $out_dir worst_setup_paths.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 100 -nworst 1 -delay_type max -sort_by slack.
+# report_timing -delay_type min -max_paths 100 -nworst 1 -input_pins -path_type full_clock_expanded \
+#     -file [file join $out_dir worst_hold_paths.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 100 -nworst 1 -delay_type min -sort_by slack.
+# report_clocks -file [file join $out_dir clocks.rpt]
+# check_timing -verbose -file [file join $out_dir check_timing.rpt]
+# report_drc -file [file join $out_dir drc.rpt]
+Command: report_drc -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/drc.rpt.
+report_drc completed successfully
+# report_methodology -file [file join $out_dir methodology.rpt]
+Command: report_methodology -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/methodology.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/report_session_20270101_112656/reports/methodology.rpt.
+report_methodology completed successfully
+# report_design_analysis -logic_level_distribution -file [file join $out_dir logic_levels.rpt]
+# set fh [open [file join $out_dir sequential_cell_inventory.rpt] w]
+# foreach cell [get_cells -hier -filter {IS_SEQUENTIAL == 1}] {
+#     puts $fh [get_property NAME $cell]
+# }
+# close $fh
+# proc report_scope {label source_pattern destination_pattern out_dir {source_pin Q} {destination_pin D}} {
+#     set source_pins [get_pins -quiet -hier -filter "NAME =~ *${source_pattern}*/${source_pin}"]
+#     set destination_pins [get_pins -quiet -hier -filter "NAME =~ *${destination_pattern}*/${destination_pin}"]
+#     set path [file join $out_dir "scope_${label}.rpt"]
+#     if {[llength $source_pins] == 0 || [llength $destination_pins] == 0} {
+#         set fh [open $path w]
+#         puts $fh "SCOPED_PATH_UNAVAILABLE label=$label source_pins=[llength $source_pins] destination_pins=[llength $destination_pins]"
+#         close $fh
+#         puts "SCOPED_PATH_UNAVAILABLE label=$label source_pins=[llength $source_pins] destination_pins=[llength $destination_pins]"
+#         return
+#     }
+#     if {[catch {
+#         report_timing -delay_type max -from $source_pins -to $destination_pins \
+#             -max_paths 20 -nworst 1 -input_pins -path_type full_clock_expanded -file $path
+#     } message]} {
+#         set fh [open $path w]
+#         puts $fh "SCOPED_PATH_UNAVAILABLE label=$label reason=$message"
+#         close $fh
+#         puts "SCOPED_PATH_UNAVAILABLE label=$label reason=$message"
+#     } else {
+#         set fh [open $path r]
+#         set contents [read $fh]
+#         close $fh
+#         if {[string first "No timing paths found" $contents] >= 0} {
+#             puts "SCOPED_PATH_UNAVAILABLE label=$label reason=no_timing_paths source_pins=[llength $source_pins] destination_pins=[llength $destination_pins]"
+#         } else {
+#             puts "SCOPED_PATH_REPORTED label=$label source_pins=[llength $source_pins] destination_pins=[llength $destination_pins]"
+#         }
+#     }
+# }
+# report_scope accum_to_divider sums_reg remainder_pipe $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=accum_to_divider source_pins=1408 destination_pins=191
+# report_scope sum_accumulation sums_reg sums_reg $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=sum_accumulation source_pins=1408 destination_pins=1408
+# for {set stage 0} {$stage < 8} {incr stage} {
+#     set next_stage [expr {$stage + 1}]
+#     report_scope "divider_stage_${stage}_remainder" "remainder_pipe_reg?${stage}?" "remainder_pipe_reg?${next_stage}?" $out_dir
+#     report_scope "divider_stage_${stage}_denominator" "denominator_pipe_reg?${stage}?" "remainder_pipe_reg?${next_stage}?" $out_dir
+# }
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_0_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_0_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_1_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_1_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_2_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_2_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_3_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_3_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_4_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_4_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_5_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_5_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_6_remainder source_pins=22 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_6_denominator source_pins=15 destination_pins=22
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_7_remainder source_pins=22 destination_pins=15
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_stage_7_denominator source_pins=15 destination_pins=15
+# report_scope divider_to_rounding quotient_pipe out_features_reg $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=divider_to_rounding source_pins=36 destination_pins=512
+# report_scope remainder_to_rounding remainder_pipe out_features_reg $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=remainder_to_rounding source_pins=191 destination_pins=512
+# report_scope denominator_to_rounding denominator_pipe out_features_reg $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=denominator_to_rounding source_pins=135 destination_pins=512
+# report_scope count_to_divider count_reg denominator_pipe_reg?0? $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=count_to_divider source_pins=15 destination_pins=15
+# report_scope channel_issue issue_channel channel_pipe_reg?0? $out_dir
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=channel_issue source_pins=12 destination_pins=6
+# report_scope channel_retirement channel_pipe_reg?8? out_features_reg $out_dir Q CE
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=channel_retirement source_pins=6 destination_pins=512
+# report_scope output_control FSM_sequential_state_reg out_features_reg $out_dir Q CE
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+SCOPED_PATH_REPORTED label=output_control source_pins=15 destination_pins=512
+# puts "REPORTING_COMPLETE checkpoint=$dcp design=$design_name part=$design_part clocks=[join $clock_rows {; }]"
+REPORTING_COMPLETE checkpoint=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/tiny_mean_pool_pipelined_synth.dcp design=checkpoint_tiny_mean_pool_pipelined_synth part=xczu7ev-ffvc1156-2-e clocks=clk period_ns=10.000
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Fri Jan  1 11:27:41 2027...

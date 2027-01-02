@@ -1,0 +1,674 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Jan  1 20:52:04 2027
+| Host              : fedora running 64-bit Fedora Linux 43 (Workstation Edition)
+| Command           : report_timing -delay_type max -through [get_cells -quiet -hier -filter {NAME =~ *pool_stage*divider*g_quotient_bit*}] -max_paths 10 -nworst 1 -path_type full_clock_expanded -input_pins -file /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/tiny_absolute_pipelined_pool_integrated/results/synthesis/run_20270101_01/timing_pool_divider_bit_stages.rpt
+| Design            : tiny_graph_pool_absolute_pipelined_pool
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[0][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=2 LUT3=1 LUT6=4)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_2/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     1.629 r  pool_stage/divider/out_features[0][4]_i_2/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][4]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_1/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][4]_i_1/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_3
+                         FDRE                                         r  pool_stage/out_features_reg[0][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[0][4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[0][4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[0][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_5/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.070     1.629 r  pool_stage/divider/out_features[0][7]_i_5/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][7]_i_5_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_2/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][7]_i_2/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_0
+                         FDRE                                         r  pool_stage/out_features_reg[0][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[0][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[0][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[10][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=2 LUT3=1 LUT6=4)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_2/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     1.629 r  pool_stage/divider/out_features[0][4]_i_2/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][4]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_1/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][4]_i_1/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_3
+                         FDRE                                         r  pool_stage/out_features_reg[10][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[10][4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[10][4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[10][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_5/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.070     1.629 r  pool_stage/divider/out_features[0][7]_i_5/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][7]_i_5_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_2/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][7]_i_2/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_0
+                         FDRE                                         r  pool_stage/out_features_reg[10][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[10][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[10][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[11][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=2 LUT3=1 LUT6=4)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_2/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     1.629 r  pool_stage/divider/out_features[0][4]_i_2/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][4]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_1/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][4]_i_1/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_3
+                         FDRE                                         r  pool_stage/out_features_reg[11][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[11][4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[11][4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[11][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_5/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.070     1.629 r  pool_stage/divider/out_features[0][7]_i_5/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][7]_i_5_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_2/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][7]_i_2/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_0
+                         FDRE                                         r  pool_stage/out_features_reg[11][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[11][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[11][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[12][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=2 LUT3=1 LUT6=4)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_2/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     1.629 r  pool_stage/divider/out_features[0][4]_i_2/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][4]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_1/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][4]_i_1/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_3
+                         FDRE                                         r  pool_stage/out_features_reg[12][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[12][4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[12][4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[12][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_5/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.070     1.629 r  pool_stage/divider/out_features[0][7]_i_5/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][7]_i_5_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_2/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][7]_i_2/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_0
+                         FDRE                                         r  pool_stage/out_features_reg[12][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[12][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[12][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[13][4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=2 LUT3=1 LUT6=4)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_2/I1
+                         LUT2 (Prop_LUT2_I1_O)        0.070     1.629 r  pool_stage/divider/out_features[0][4]_i_2/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][4]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][4]_i_1/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][4]_i_1/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_3
+                         FDRE                                         r  pool_stage/out_features_reg[13][4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[13][4]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[13][4]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110
+
+Slack (MET) :             8.110ns  (required time - arrival time)
+  Source:                 pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            pool_stage/out_features_reg[13][7]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.871ns  (logic 0.519ns (27.739%)  route 1.352ns (72.261%))
+  Logic Levels:           7  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 )
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=15047, unset)        0.030     0.030    pool_stage/divider/clk
+                         FDRE                                         r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.107 r  pool_stage/divider/g_quotient_bit[8].remainder_pipe_reg[8][8]/Q
+                         net (fo=3, unplaced)         0.160     0.267    pool_stage/divider/divider_remainder[8]
+                                                                      r  pool_stage/divider/out_features[0][0]_i_25/I0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.417 r  pool_stage/divider/out_features[0][0]_i_25/O
+                         net (fo=1, unplaced)         0.186     0.603    pool_stage/divider/out_features[0][0]_i_25_n_0
+                                                                      r  pool_stage/divider/out_features[0][0]_i_6/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.641 f  pool_stage/divider/out_features[0][0]_i_6/O
+                         net (fo=1, unplaced)         0.186     0.827    pool_stage/divider/out_features[0][0]_i_6_n_0
+                                                                      f  pool_stage/divider/out_features[0][0]_i_2/I5
+                         LUT6 (Prop_LUT6_I5_O)        0.038     0.865 r  pool_stage/divider/out_features[0][0]_i_2/O
+                         net (fo=2, unplaced)         0.186     1.051    pool_stage/divider/p_1_out
+                                                                      r  pool_stage/divider/out_features[0][2]_i_2/I0
+                         LUT2 (Prop_LUT2_I0_O)        0.070     1.121 r  pool_stage/divider/out_features[0][2]_i_2/O
+                         net (fo=3, unplaced)         0.192     1.313    pool_stage/divider/out_features[0][2]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][3]_i_2/I1
+                         LUT3 (Prop_LUT3_I1_O)        0.038     1.351 r  pool_stage/divider/out_features[0][3]_i_2/O
+                         net (fo=6, unplaced)         0.208     1.559    pool_stage/divider/out_features[0][3]_i_2_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_5/I2
+                         LUT5 (Prop_LUT5_I2_O)        0.070     1.629 r  pool_stage/divider/out_features[0][7]_i_5/O
+                         net (fo=1, unplaced)         0.186     1.815    pool_stage/divider/out_features[0][7]_i_5_n_0
+                                                                      r  pool_stage/divider/out_features[0][7]_i_2/I0
+                         LUT4 (Prop_LUT4_I0_O)        0.038     1.853 r  pool_stage/divider/out_features[0][7]_i_2/O
+                         net (fo=64, unplaced)        0.048     1.901    pool_stage/divider_n_0
+                         FDRE                                         r  pool_stage/out_features_reg[13][7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=15047, unset)        0.021    10.021    pool_stage/clk
+                         FDRE                                         r  pool_stage/out_features_reg[13][7]/C
+                         clock pessimism              0.000    10.021
+                         clock uncertainty           -0.035     9.986
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    pool_stage/out_features_reg[13][7]
+  -------------------------------------------------------------------
+                         required time                         10.011
+                         arrival time                          -1.901
+  -------------------------------------------------------------------
+                         slack                                  8.110

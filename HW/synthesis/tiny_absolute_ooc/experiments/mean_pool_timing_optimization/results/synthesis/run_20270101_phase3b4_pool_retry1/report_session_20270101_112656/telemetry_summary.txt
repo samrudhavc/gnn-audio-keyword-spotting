@@ -1,0 +1,1 @@
+telemetry_samples=44 peak_aggregate_vms_kib=5429312 peak_aggregate_rss_kib=3619932 peak_aggregate_pss_kib=3601792

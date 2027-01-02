@@ -1,0 +1,69 @@
+mode=synth
+run_id=run_20270101_phase3b4_pool_retry1
+run_dir=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1
+session_dir=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/synthesis_session
+TMPDIR=/home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/results/synthesis/run_20270101_phase3b4_pool_retry1/synthesis_session/tmp
+vivado_version=vivado v2025.2 (64-bit)
+part=xczu7ev-ffvc1156-2-e
+top=tiny_mean_pool_pipelined
+clock_period_ns=10.000
+threads=1
+virtual_address_limit_kib=6291456
+timeout_seconds=600
+mem_available_before_kib=10889328
+swap_free_before_kib=8387064
+disk_free_before_kib=54152568
+inodes_free=0
+
+--- memory ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       4.9Gi       1.3Gi       641Mi        10Gi        10Gi
+Swap:          8.0Gi       1.5Mi       8.0Gi
+
+--- swap ---
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition   8G 1.5M  100
+
+--- repository and TMPDIR filesystems ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p8  279G  225G   52G  82% /home
+/dev/nvme0n1p8  279G  225G   52G  82% /home
+
+--- inode availability ---
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/nvme0n1p8      0     0     0     - /home
+/dev/nvme0n1p8      0     0     0     - /home
+
+--- process limits before batch cap ---
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 62475
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 524288
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 62475
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+--- active Vivado/XSim processes ---
+
+--- timing constraint ---
+create_clock -name clk -period 10.000 [get_ports clk]
+
+--- source and verification hashes ---
+3a3bd409a5f7419e2de3c3bc8f27ae3391e4c037e60803c1fa8ce49d5ce64a2f  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_mean_pool_pipelined.sv
+1728ad99a673ca09d544e9c1574f2e824347a61263806ff0e7c89001f65da613  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/tiny_bounded_divider_pipelined.sv
+f3af633911597a015274ac82b23ea325ad591bbc8417cfcdbf827d88cddad37c  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/src/tiny_mean_pool.sv
+e40b660c623a53d4bdcb584dc75e36c3a44f7d3a46b5cdfa164154edf04a9af6  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/clock_10ns.xdc
+33ff8d22a4323396653d98579c118c15adad23df16bd2a7a87374db0453322af  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/results/tiny_mean_pool/run_20261228_01/utilization.rpt
+7b75ddc08435f8f1c278821b501f6b58362b2ae0d4b862ae19394c2f1c62dc19  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/results/tiny_mean_pool/run_20261228_01/timing_summary.rpt
+c0363443f3868f55c3889ee98a980aef91637c50713554a92f1c4c213708dbac  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/POOL_PIPELINE_VERIFICATION_SUMMARY.md
+c93bd841d0dbda4d9ace2a4d97b7a125c38ec0f096de794339f5eb0f870f83ca  /home/sam/MAINPROJECT/RepoGNN/gcnn-audio-fpga-timing/HW/synthesis/tiny_absolute_ooc/experiments/mean_pool_timing_optimization/PHASE3B3_SHA256SUMS.txt
